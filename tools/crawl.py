@@ -37,6 +37,7 @@ SEEDS = [
     "/anfe", "/rosario-enfermos", "/tour", "/tv-grande", "/tv-movil", "/confesion", "/ayúdanos",
     "/contacto", "/casarme/-bautizar-a-mi-hijo/a", "/casarme/cursillos",
     "/horarios", "/noticias", "/macroboda-form", "/macroboda-ayuda",
+    "/horarios-especiales", "/información", "/camino---confirmación",
 ]
 
 # Páginas ocultas del editor de IONOS (nombres tal cual); se prueban varias formas de URL
