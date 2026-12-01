@@ -161,7 +161,7 @@ def layout(title, body, path="/", description="", image="", extra_head="", body_
 
 
 # ---------------------------------------------------------------- contenido
-def transform_forms(html, page):
+def transform_forms(html, page, next_url=None):
     """Los formularios de IONOS dejan de funcionar fuera de IONOS: se envían con FormSubmit."""
     forms = page.get("forms") or []
     idx = [0]
@@ -193,7 +193,7 @@ def transform_forms(html, page):
         action = SITE["forms"]["action"]
         return (f'<form class="form" action="{action}" method="POST">'
                 f'<input type="hidden" name="_subject" value="{esc(subject)}">'
-                f'<input type="hidden" name="_next" value="{DOMAIN}/gracias">'
+                f'<input type="hidden" name="_next" value="{next_url or DOMAIN + '/gracias'}">'
                 f'<input type="hidden" name="_template" value="table">'
                 f'<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">'
                 f'{inner}<button type="submit">Enviar</button>'
@@ -411,6 +411,10 @@ def kiosk_page(page):
     # el primer bloque de la web antigua solo ocultaba la cabecera/pie de IONOS
     html = re.sub(r'<div class="custom-html">\s*<style>/\* Ocultar cabecera y pie \*/.*?</style>\s*</div>', "", html, count=1, flags=re.S)
     html = re.sub(r'<div class="custom-html">', '<div class="k-block">', html)
+    # formularios de IONOS -> FormSubmit; tras enviar vuelve a la portada del kiosco
+    html = transform_forms(html, page, next_url=DOMAIN + "/kiosk")
+    html = re.sub(r"(\w)<(strong|b)>", r"\1 <\2>", html)
+    html = re.sub(r"</(strong|b)>(\w)", r"</\1> \2", html)
     html = re.sub(r'\sid="\d+"', "", html)
     title = page.get("title") or "Kiosco"
     return f"""<!doctype html>
@@ -437,6 +441,10 @@ body{{background:#fff}}
 .k-body>h1{{margin:.3em 20px .1em;font-size:clamp(1.6rem,3.5vw,2.8rem)}}
 .k-body>p{{margin:0 20px .4em}}
 .k-body>a.btn{{align-self:flex-start;margin:16px 20px 0}}
+.k-body>p,.k-body>ul,.k-body>ol,.k-body>h2,.k-body>h3,.k-body>h4{{margin-left:20px;margin-right:20px}}
+.k-body>h2,.k-body>h3,.k-body>h4{{margin-top:.6em;margin-bottom:.3em}}
+.k-body>.form{{margin:12px 20px;max-width:720px;width:calc(100% - 40px);align-self:center}}
+.k-body>.form textarea{{min-height:110px}}
 img{{-webkit-user-drag:none}}
 </style>
 </head>
