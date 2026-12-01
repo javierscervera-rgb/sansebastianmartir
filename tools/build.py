@@ -444,7 +444,10 @@ body{{background:#fff}}
 .k-body>p,.k-body>ul,.k-body>ol,.k-body>h2,.k-body>h3,.k-body>h4{{margin-left:20px;margin-right:20px}}
 .k-body>h2,.k-body>h3,.k-body>h4{{margin-top:.6em;margin-bottom:.3em}}
 .k-body>.form{{margin:12px 20px;max-width:720px;width:calc(100% - 40px);align-self:center}}
-.k-body>.form textarea{{min-height:110px}}
+.kiosk .form{{grid-template-columns:max-content 1fr;gap:8px 16px;padding:16px 20px;align-items:center;max-width:760px;margin:10px auto;width:calc(100% - 40px)}}
+.kiosk .form label{{margin:0}}
+.kiosk .form textarea{{min-height:80px}}
+.kiosk .form button,.kiosk .form .form-note{{grid-column:1/-1;justify-self:center;margin:4px 0 0}}
 img{{-webkit-user-drag:none}}
 </style>
 </head>
