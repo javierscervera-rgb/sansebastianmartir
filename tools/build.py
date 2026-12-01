@@ -411,17 +411,25 @@ def kiosk_page(page):
     # el primer bloque de la web antigua solo ocultaba la cabecera/pie de IONOS
     html = re.sub(r'<div class="custom-html">\s*<style>/\* Ocultar cabecera y pie \*/.*?</style>\s*</div>', "", html, count=1, flags=re.S)
     html = re.sub(r'<div class="custom-html">', '<div class="k-block">', html)
+    # restos sueltos de la web antigua («>» o «1>» entre etiquetas)
+    html = re.sub(r'(</(?:style|div|title)>|<meta[^>]*>)\s*\d?(?:>|&gt;)\s*(?=<)', r"\1\n", html)
     # formularios de IONOS -> FormSubmit; tras enviar vuelve a la portada del kiosco
     html = transform_forms(html, page, next_url=DOMAIN + "/kiosk")
     html = re.sub(r"(\w)<(strong|b)>", r"\1 <\2>", html)
     html = re.sub(r"</(strong|b)>(\w)", r"</\1> \2", html)
     html = re.sub(r'\sid="\d+"', "", html)
     title = page.get("title") or "Kiosco"
+    tpl = os.path.join(ROOT, "templates", "kiosk", page["final"].strip("/") + ".html")
+    if os.path.exists(tpl):
+        html = open(tpl, encoding="utf-8").read().replace("{action}", SITE["forms"]["action"]).replace("{domain}", DOMAIN)
+        blocks = []
     # ¿la última pieza ya está pensada para llenar la pantalla (iframe / 100vh)?
     blocks = html.split('<div class="k-block">')
     fill = len(blocks) > 1 and ("100vh" in blocks[-1] or "100dvh" in blocks[-1])
     mode = "k-fill"
-    if not fill:
+    if os.path.exists(tpl):
+        mode = "k-fitmode"
+    elif not fill:
         # contenido normal: cabecera fija (REGRESAR + título) y el resto se ajusta a la pantalla
         m = re.match(r"\s*((?:<div class=\"k-block\">(?:(?!<div class=\"k-block\">).)*?</script>\s*</div>\s*)*)"
                      r"((?:<a [^>]*class=\"btn\"[^>]*>.*?</a>\s*)?(?:<h1[^>]*>.*?</h1>)?)", html, flags=re.S)
@@ -475,6 +483,28 @@ img{{-webkit-user-drag:none}}
 .k-cols li{{break-inside:avoid}}
 .k-fitmode #noticias-contenedor{{max-width:none!important;display:grid!important;grid-template-columns:repeat(2,1fr);gap:16px!important}}
 .k-fitmode .k-block body,.k-fitmode .tab-container{{padding:0!important;max-width:none!important}}
+/* Ayúdanos (kiosco) */
+.ka-top{{display:flex;gap:24px;align-items:flex-start;padding:14px 24px 6px}}
+.ka-top .btn{{flex:none;margin-top:10px}}
+.ka-top h1{{margin:0 0 .15em;font-size:clamp(1.8rem,3.2vw,2.8rem)}}
+.ka-top p{{margin:0;color:#5f5a5a;max-width:1100px}}
+.ka-grid{{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:20px;align-items:start}}
+.ka-col{{background:#faf8f6;border:1px solid #ece7e4;border-radius:18px;padding:16px 18px}}
+.ka-col h2{{margin:0 0 .4em;font-size:1.35rem;color:#7a0006}}
+.ka-col p{{margin:0 0 .6em;font-size:.95rem}}
+.ka-form{{grid-template-columns:1fr 1fr!important;gap:6px 12px!important;padding:12px!important;margin:8px 0 0!important;background:#fff}}
+.ka-form label{{display:flex;flex-direction:column;gap:3px;font-size:.8rem;margin:0}}
+.ka-form label.wide{{grid-column:1/-1}}
+.ka-form input,.ka-form select{{padding:8px 10px!important;font-size:.95rem}}
+.ka-form button{{grid-column:1/-1;justify-self:center}}
+.ka-iban{{background:#fff;border:1px solid #ece7e4;border-radius:14px;padding:10px 14px}}
+.ka-donorbox{{width:100%;height:400px;border:0;border-radius:12px;background:#fff}}
+.ka-col .bizum{{max-width:none;margin:0 0 10px;padding:12px 18px}}
+.ka-col .bizum img{{width:110px;height:auto;margin:0;box-shadow:none;border-radius:0}}
+.ka-col .bizum span{{font-size:1.25rem}}
+.ka-obj{{margin:0}}
+.ka-obj dt{{font-weight:700;color:#1d1a1a;margin-top:.55em}}
+.ka-obj dd{{margin:.1em 0 0;font-size:.9rem;color:#5f5a5a}}
 </style>
 </head>
 <body class="kiosk {mode}">
