@@ -1,6 +1,9 @@
 /* Parroquia San Sebastián Mártir — JS ligero: animaciones, carruseles, pestañas, ubicación y noticias */
 (function () {
   "use strict";
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); });
+  }
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- Aparición al hacer scroll ---------- */
