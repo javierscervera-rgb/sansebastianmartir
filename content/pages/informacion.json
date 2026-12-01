@@ -1,0 +1,14 @@
+{
+ "path": "/información",
+ "requested": "/información",
+ "final": "/información",
+ "title": "Parroquia San Sebastián Mártir",
+ "description": "En San Sebastián de los Reyes desde hace más de 500 años para llevar la luz de Cristo a nuestro pueblo y al mundo entero.",
+ "og_image": "/assets/media/imagen-135-293081fc-1920w-756962.jpeg",
+ "backgrounds": [],
+ "forms": [],
+ "is_post": false,
+ "date": "",
+ "html": "<h1 id=\"1645481310\">Información general</h1>\n <a href=\"/aviso-legal\" id=\"1318611305\" class=\"btn\">    Información Legal </a> \n <a href=\"/contacto\" id=\"1788393301\" class=\"btn\">    Contacto </a> \n <a href=\"/horarios\" id=\"1229305695\" class=\"btn\">    Horarios </a>",
+ "hidden": true
+}
