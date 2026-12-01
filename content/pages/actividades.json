@@ -1,0 +1,19 @@
+{
+ "path": "/actividades",
+ "requested": "/actividades",
+ "final": "/actividades",
+ "title": "Parroquia San Sebastián Mártir",
+ "description": "En San Sebastián de los Reyes desde hace más de 500 años para llevar la luz de Cristo a nuestro pueblo y al mundo entero.",
+ "og_image": "/assets/media/imagen-135-293081fc-1920w-756962.jpeg",
+ "backgrounds": [
+  "/assets/media/e913c3fe-ebd8-4e29-9e18-797215d08292-640w-7af2df.jpeg",
+  "/assets/media/58a1a1b5-4bdf-42cf-8550-3111ad1808c0-640w-41b398.jpeg",
+  "/assets/media/0488c34d-46ab-43f4-9ddc-763608d9bfbf-640w-f50497.jpeg",
+  "/assets/media/a71f7d85-cf45-4409-b471-7fdd9617c3ec-640w-5c9a96.jpg"
+ ],
+ "forms": [],
+ "is_post": false,
+ "date": "",
+ "html": "<a><img alt id=\"1998428276\"></a> \n  <h3 id=\"1899507177\">Hermandad del Stmo. Cristo de los Remedios</h3> \n<p>Descubre más acerca de la Hermandad</p>\n <a href=\"https://hermandadcristodelosremedios.org/\" target=\"_blank\" id=\"1729659398\">    saber más </a>  \n <a><img alt id=\"1884384101\"></a> \n  <h3 id=\"1952599460\">Hermandad del Rocío</h3> \n<p>Conoce a nuestro personal creativo que trabaja tras bastidores</p>\n <a href=\"https://es-es.facebook.com/pages/category/Religious-Organization/Hermandad-del-Rocio-de-San-Sebastian-de-los-Reyes-170967186317608/\" target=\"_blank\" id=\"1072415982\">    Saber más </a>  \n <a><img alt id=\"1297663806\"></a> \n  <h3 id=\"1141832866\">Escuela de Familias</h3> \n<p>Conoce nuestra Escuela de Familias y sus actividades</p>\n <a href=\"/escuela-de-familias\" target=\"_blank\" id=\"1585650613\">    Conoce más </a>  \n <a><img alt id=\"1708657074\"></a>",
+ "hidden": true
+}

@@ -1,0 +1,14 @@
+{
+ "path": "/preguntas-frecuentes",
+ "requested": "/preguntas-frecuentes",
+ "final": "/preguntas-frecuentes",
+ "title": "Parroquia San Sebastián Mártir",
+ "description": "En San Sebastián de los Reyes desde hace más de 500 años para llevar la luz de Cristo a nuestro pueblo y al mundo entero.",
+ "og_image": "/assets/media/imagen-135-293081fc-1920w-756962.jpeg",
+ "backgrounds": [],
+ "forms": [],
+ "is_post": false,
+ "date": "",
+ "html": "<h1 id=\"1370244306\">Preguntas frecuentes</h1> \n <a href=\"/contacto\" id=\"1731763506\" class=\"btn\">    Hablar con un sacerdote </a> <a href=\"/casarme/-bautizar-a-mi-hijo/a\" id=\"1770079099\" class=\"btn\">    Bautizar a mi hijo/a </a> <a href=\"/casarme/cursillos\" id=\"1857154337\" class=\"btn\">    Para casarme / cursillos </a> <a href=\"/horarios\" id=\"1323673245\" class=\"btn\">    ¿A qué hora hay misa? </a> <a href=\"/ayúdanos\" id=\"1657566830\" class=\"btn\">    Quisiera ayudar en algo </a> <a href=\"/macroboda\" id=\"1350176854\" class=\"btn\">    Saber de la Macroboda </a>",
+ "hidden": true
+}

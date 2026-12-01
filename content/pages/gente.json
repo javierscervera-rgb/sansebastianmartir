@@ -1,0 +1,14 @@
+{
+ "path": "/gente",
+ "requested": "/gente",
+ "final": "/gente",
+ "title": "",
+ "description": "",
+ "og_image": "",
+ "backgrounds": [],
+ "forms": [],
+ "is_post": false,
+ "date": "",
+ "html": "<h1> Esta página está protegida con contraseña</h1> \n  <h1>Esta página está protegida con contraseña</h1> <h3>Introduzca la contraseña para visualizar esta página</h3> \n <input type=\"password\" id=\"pwd\"> La contraseña debe contener al menos 1 carácter  La contraseña es incorrecta. Inténtelo de nuevo. \n<p><input type=\"button\" value=\"Cancelar\" id=\"cancel\"> <input type=\"button\" value=\"Aceptar\" id=\"ok\"></p>",
+ "hidden": true
+}
