@@ -96,9 +96,14 @@ def log(*a):
     print(*a, flush=True)
 
 
-def is_internal(u, host):
+EXTRA_HOSTS = set()
+
+
+def is_internal(u, host=""):
     h = urlparse(u).hostname or ""
-    return h.endswith("sansebastianmartir.es") and not h.startswith("noticias.")
+    if h in EXTRA_HOSTS:
+        return True
+    return h.endswith("sansebastianmartir.es") and not h.startswith(("noticias.", "antigua."))
 
 
 def is_cdn(u):
@@ -266,6 +271,7 @@ def crawl(base, only_new=False, probe=False):
     os.makedirs(PAGES_DIR, exist_ok=True)
     os.makedirs(MEDIA_DIR, exist_ok=True)
     host = urlparse(base).hostname
+    EXTRA_HOSTS.add(host)
     extra = sitemap_paths(base)
     if probe:
         for n in HIDDEN_NAMES:

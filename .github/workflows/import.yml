@@ -6,9 +6,12 @@ name: Importar web antigua (IONOS)
 on:
   workflow_dispatch:
     inputs:
+      base:
+        description: "Dirección de la web antigua"
+        default: "https://s842464786.websitebuilder.online/"
       ip:
         description: "IP del servidor antiguo de IONOS (vacío = usar el DNS normal)"
-        default: "217.160.0.89"
+        default: ""
       only_new:
         description: "Importar solo páginas nuevas (no sobrescribir las ya importadas)"
         type: boolean
@@ -16,7 +19,7 @@ on:
       probe:
         description: "Probar también las páginas ocultas conocidas"
         type: boolean
-        default: true
+        default: false
 
 permissions:
   contents: write
@@ -41,7 +44,7 @@ jobs:
           ARGS=""
           if [ "${{ inputs.only_new }}" = "true" ]; then ARGS="$ARGS --only-new"; fi
           if [ "${{ inputs.probe }}" = "true" ]; then ARGS="$ARGS --probe"; fi
-          python tools/crawl.py --base https://www.sansebastianmartir.es/ $ARGS
+          python tools/crawl.py --base "${{ inputs.base }}" $ARGS
       - name: Guardar en el repositorio
         run: |
           git config user.name "github-actions[bot]"
