@@ -1,0 +1,147 @@
+<section class="hero" aria-label="Portada">
+  <img src="{{media:IMG_5803-1920w.png|/og.jpg}}" alt="Parroquia San Sebastián Mártir" fetchpriority="high" decoding="async">
+</section>
+<div class="wrap">
+  <div class="hero-card">
+    <span class="eyebrow">Bienvenido a nuestra parroquia</span>
+    <h1>¡Eres bienvenido!</h1>
+    <p>En San Sebastián de los Reyes desde hace más de 500 años para llevar la luz de Cristo a nuestro pueblo y al mundo entero.</p>
+  </div>
+  <nav class="quick" aria-label="Accesos rápidos">
+    <a href="{{noticias}}" target="_blank" rel="noopener">{{icon:news}}Recibe noticias</a>
+    <a href="tel:+34916510258">{{icon:phone}}Llámanos</a>
+    <a href="/tour">{{icon:tour}}Tour virtual</a>
+    <a href="{{map_home}}" target="_blank" rel="noopener">{{icon:map}}Ubicación</a>
+    <a href="mailto:{{email}}">{{icon:mail}}Escríbenos</a>
+    <a href="{{whatsapp}}" target="_blank" rel="noopener">{{icon:chat}}WhatsApp</a>
+    <a href="{{instagram}}" target="_blank" rel="noopener">{{icon:instagram}}Instagram</a>
+    <a href="{{youtube}}" target="_blank" rel="noopener">{{icon:youtube}}YouTube</a>
+  </nav>
+</div>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="section-title">Destacados</h2>
+    <div class="cards">
+      <a class="card" href="https://www.alphaensanse.es/me-quiero-apuntar" target="_blank" rel="noopener">
+        <img src="{{media:IMG_5168-1920w.jpeg|}}" alt="Inscripciones Alpha 2027" loading="lazy" decoding="async" width="800" height="600">
+        <div class="card-body"><h3>Inscripciones Alpha 2027</h3><p>¿Y si te haces grandes preguntas? Comienza el martes 12 de enero de 2027 a las 21:00 h.</p><span class="more">Apúntate →</span></div>
+      </a>
+      <a class="card" href="/confesion">
+        <img src="{{media:125685-1920w.jpeg|}}" alt="Confesión" loading="lazy" decoding="async" width="800" height="600">
+        <div class="card-body"><h3>¿Te quieres confesar?</h3><p>Recursos y ayudas para recibir el sacramento de la confesión.</p><span class="more">Ir →</span></div>
+      </a>
+      <a class="card" href="/ayúdanos">
+        <img src="{{media:116568-1920w.jpeg|}}" alt="Ayúdanos" loading="lazy" decoding="async" width="800" height="600">
+        <div class="card-body"><h3>¡Ayúdanos!</h3><p>La parroquia necesita tu ayuda.</p><span class="more">Más →</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="parroquia">
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="Información de la parroquia">
+      <button class="tab" role="tab" id="tab-noticias" aria-controls="noticias" aria-selected="true">📰 Noticias</button>
+      <button class="tab" role="tab" id="tab-horarios" aria-controls="horarios" aria-selected="false">🕒 Horarios</button>
+      <button class="tab" role="tab" id="tab-preguntas" aria-controls="preguntas" aria-selected="false">❓ Preguntas</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="noticias" aria-labelledby="tab-noticias">
+      <div class="news" id="noticias-contenedor" data-sheet="{{sheet}}" data-range="A2:G5" data-link="/noticias">
+        <div id="noticias-estado">Cargando noticias…</div>
+      </div>
+      <p style="text-align:center;margin-top:24px"><a class="btn ghost" href="/noticias">Ver todas las noticias</a></p>
+    </div>
+
+    <div class="panel" role="tabpanel" id="horarios" aria-labelledby="tab-horarios" hidden>
+      <div class="sched">
+        <div class="box">
+          <h3>Santa Misa</h3>
+          <div data-season="invierno">
+            <h4>Horario de invierno</h4>
+            <dl>
+              <dt>Lunes a sábado</dt><dd>09:00 · 19:30</dd>
+              <dt>Domingos y festivos</dt><dd>09:30 · 11:00 · 12:30 · 19:30</dd>
+            </dl>
+          </div>
+          <div data-season="verano" hidden>
+            <h4>Horario de verano · julio y agosto</h4>
+            <dl>
+              <dt>Lunes a sábado</dt><dd>09:00 · 20:00</dd>
+              <dt>Domingos y festivos</dt><dd>09:30 · 11:00 · 20:00</dd>
+            </dl>
+          </div>
+        </div>
+        <div class="box">
+          <h3>Adoración</h3>
+          <h4>Adoración cantada y meditada</h4>
+          <dl><dt>Jueves</dt><dd>20:00 – 21:15</dd></dl>
+          <h4>Exposición del Santísimo</h4>
+          <dl><dt>Jueves</dt><dd>17:00 – 19:30</dd><dt>Domingo</dt><dd>18:30 – 19:30</dd></dl>
+        </div>
+        <div class="box">
+          <h3>Apertura del templo</h3>
+          <div data-season="invierno">
+            <h4>Horario de invierno</h4>
+            <dl>
+              <dt>Lunes a sábado</dt><dd>08:00 – 13:00 · 17:00 – 21:00</dd>
+              <dt>Domingos y festivos</dt><dd>08:30 – 13:30 · 17:00 – 21:00</dd>
+            </dl>
+          </div>
+          <div data-season="verano" hidden>
+            <h4>Horario de verano · julio y agosto</h4>
+            <dl><dt>Lunes a sábado</dt><dd>08:00 – 13:00 · 18:00 – 21:00</dd></dl>
+          </div>
+        </div>
+        <div class="box">
+          <h3>Confesiones</h3>
+          <p>Antes y durante las misas.<br>Siempre que se solicite.</p>
+          <h3 style="margin-top:1.2em">Despacho parroquial</h3>
+          <div data-season="invierno">
+            <h4>Horario de invierno</h4>
+            <dl>
+              <dt>Lunes</dt><dd>10:15 – 12:00</dd>
+              <dt>Martes</dt><dd>10:15 – 12:00 · 17:00 – 19:00</dd>
+              <dt>Jueves</dt><dd>10:15 – 12:00</dd>
+              <dt>Viernes</dt><dd>10:15 – 12:00 · 17:00 – 19:00</dd>
+            </dl>
+          </div>
+          <div data-season="verano" hidden>
+            <h4>Horario de verano · julio y agosto</h4>
+            <dl>
+              <dt>Martes</dt><dd>10:15 – 12:00 · 18:00 – 19:30</dd>
+              <dt>Viernes</dt><dd>10:15 – 12:00 · 18:00 – 19:30</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+      <p class="season-note" id="season-note"></p>
+    </div>
+
+    <div class="panel" role="tabpanel" id="preguntas" aria-labelledby="tab-preguntas" hidden>
+      <div class="faq">
+        <a href="/contacto">Hablar con un sacerdote</a>
+        <a href="/catequesis">Apuntar a Catequesis</a>
+        <a href="/casarme/-bautizar-a-mi-hijo/a">Bautizar a mi hijo/a</a>
+        <a href="/casarme/cursillos">Para casarme / cursillos</a>
+        <a href="/macroboda">Saber de la Macroboda</a>
+        <a href="/horarios">¿A qué hora hay misa?</a>
+        <a href="{{map_parroquia}}" target="_blank" rel="noopener">¿Dónde está la Parroquia?</a>
+        <a href="{{map_centro}}" target="_blank" rel="noopener">¿Dónde está el Centro Parroquial?</a>
+        <a href="/ayúdanos">Quisiera ayudar en algo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap" style="text-align:center">
+    <h2 class="section-title">Formación y oración</h2>
+    <div class="cards" style="text-align:left">
+      <a class="card" href="https://www.alphaensanse.es" target="_blank" rel="noopener"><div class="card-body"><h3>Ven a Alpha</h3><p>¿Y si te haces grandes preguntas? Inicia el martes 12 de enero de 2027 a las 21:00 h.</p><span class="more">Saber más →</span></div></a>
+      <a class="card" href="/my-post"><div class="card-body"><h3>Aula de Teología</h3><p>Todos los martes: 6, 13, 20, 27 de octubre; 3, 10, 17, 24 de noviembre y 1, 15 de diciembre.</p><span class="more">Saber más →</span></div></a>
+      <a class="card" href="{{whatsapp}}" target="_blank" rel="noopener"><div class="card-body"><h3>¿Quieres que recemos por ti?</h3><p>Tlf. 916 51 02 58 · Móvil 644 70 63 54 · Escríbenos y rezaremos por tus intenciones.</p><span class="more">Escríbenos →</span></div></a>
+    </div>
+  </div>
+</section>

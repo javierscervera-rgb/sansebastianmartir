@@ -1,0 +1,384 @@
+#!/usr/bin/env python3
+"""Genera la web estática en _site/ a partir de content/ y static/.
+
+  python tools/build.py            # genera _site/
+  python -m http.server -d _site   # para verla en local
+"""
+import html as H
+import json
+import os
+import re
+import shutil
+import sys
+from datetime import date
+from urllib.parse import quote
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "_site")
+SITE = json.load(open(os.path.join(ROOT, "site.json"), encoding="utf-8"))
+DOMAIN = SITE["url"].rstrip("/")
+MEDIA = {}
+mp = os.path.join(ROOT, "content", "media.json")
+if os.path.exists(mp):
+    MEDIA = json.load(open(mp, encoding="utf-8"))
+BY_NAME = {}
+for k, v in MEDIA.items():
+    BY_NAME.setdefault(os.path.basename(k).lower(), v)
+
+ICONS = {
+    "news": '<path d="M4 5h13v14H6a2 2 0 0 1-2-2V5Zm13 4h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5M8 17h3"/>',
+    "phone": '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+    "tour": '<path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 0c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3ZM3.5 9h17M3.5 15h17"/>',
+    "map": '<path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    "mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    "chat": '<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12Z"/><path d="M9 10.5c.5 2 2 3.5 4.5 4.5l1.2-1.2"/>',
+    "instagram": '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/>',
+    "youtube": '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor"/>',
+}
+
+
+def icon(name):
+    return ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + "</svg>")
+
+
+def media(name, fallback=""):
+    """Ruta local de una imagen importada a partir de su nombre original."""
+    return BY_NAME.get(name.lower(), fallback)
+
+
+def esc(s):
+    return H.escape(s or "", quote=True)
+
+
+# ---------------------------------------------------------------- plantilla
+def nav_html(current):
+    items = []
+    for it in SITE["nav"]:
+        if "children" in it:
+            sub = "".join(f'<li><a href="{esc(c["href"])}"{ext(c["href"])}>{esc(c["label"])}</a></li>' for c in it["children"])
+            items.append(f'<li><details><summary>{esc(it["label"])}</summary><ul>{sub}</ul></details></li>')
+        else:
+            cur = ' aria-current="page"' if it["href"] == current else ""
+            items.append(f'<li><a href="{esc(it["href"])}"{cur}{ext(it["href"])}>{esc(it["label"])}</a></li>')
+    return "<ul>" + "".join(items) + "</ul>"
+
+
+def ext(href):
+    return ' target="_blank" rel="noopener"' if href.startswith("http") else ""
+
+
+def layout(title, body, path="/", description="", image="", extra_head="", body_class=""):
+    c = SITE["contact"]
+    full_title = SITE["name"] if title in ("", SITE["name"]) else f"{title} · {SITE['name']}"
+    desc = description or SITE["description"]
+    og = image or media("IMG_5803-1920w.png", SITE["og_image"])
+    if og.startswith("/"):
+        og = DOMAIN + og
+    canonical = DOMAIN + quote(path)
+    social = "".join(
+        f'<a href="{esc(u)}" target="_blank" rel="noopener" aria-label="{esc(l)}">{icon(i)}</a>'
+        for i, l, u in (("instagram", "Instagram", c["instagram"]), ("youtube", "YouTube", c["youtube"]),
+                        ("chat", "WhatsApp", c["whatsapp"]), ("news", "Grupo de noticias", c["noticias"])))
+    return f"""<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(full_title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{esc(canonical)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{esc(SITE['name'])}">
+<meta property="og:title" content="{esc(full_title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:image" content="{esc(og)}">
+<meta property="og:url" content="{esc(canonical)}">
+<meta name="theme-color" content="#7a0006">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/site.css?v={SITE['_v']}">
+{extra_head}
+</head>
+<body class="{body_class}">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+ <div class="wrap">
+  <a class="brand" href="/"><span class="brand-mark">S</span><span><strong>Parroquia San Sebastián Mártir</strong><small>San Sebastián de los Reyes, Madrid</small></span></a>
+  <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+  <label for="nav-toggle" class="menu-btn" aria-label="Abrir menú"><span></span></label>
+  <nav class="nav" aria-label="Principal">{nav_html(path)}</nav>
+ </div>
+</header>
+<main id="contenido">
+{body}
+</main>
+<footer class="site-footer">
+ <div class="wrap">
+  <div class="footer-grid">
+   <div>
+    <h3>Parroquia San Sebastián Mártir</h3>
+    <p>En San Sebastián de los Reyes desde hace más de 500 años para llevar la luz de Cristo a nuestro pueblo y al mundo entero.</p>
+    <div class="social">{social}</div>
+   </div>
+   <div>
+    <h3>Contacto</h3>
+    <ul>
+     <li><a href="tel:+34916510258">916 51 02 58</a></li>
+     <li><a href="tel:+34644706354">644 70 63 54</a></li>
+     <li><a href="mailto:{c['email']}">{c['email']}</a></li>
+     <li><a href="mailto:{c['email2']}">{c['email2']}</a></li>
+    </ul>
+   </div>
+   <div>
+    <h3>Dónde estamos</h3>
+    <ul>
+     <li><a href="{c['map_parroquia']}" target="_blank" rel="noopener">La Parroquia</a></li>
+     <li><a href="{c['map_centro']}" target="_blank" rel="noopener">Centro Parroquial</a></li>
+     <li><a href="/tour">Tour virtual</a></li>
+    </ul>
+   </div>
+   <div>
+    <h3>Parroquia</h3>
+    <ul>
+     <li><a href="/#horarios">Horarios</a></li>
+     <li><a href="/contacto">Hablar con un sacerdote</a></li>
+     <li><a href="/ayúdanos">Ayúdanos</a></li>
+     <li><a href="/noticias">Noticias</a></li>
+    </ul>
+   </div>
+  </div>
+  <div class="legal"><span>© {date.today().year} Parroquia San Sebastián Mártir</span><span>Esta web no utiliza cookies de seguimiento.</span></div>
+ </div>
+</footer>
+</body>
+</html>
+"""
+
+
+# ---------------------------------------------------------------- contenido
+def transform_forms(html, page):
+    """Los formularios de IONOS dejan de funcionar fuera de IONOS: se envían con FormSubmit."""
+    forms = page.get("forms") or []
+    idx = [0]
+
+    def rep(m):
+        inner = m.group(1)
+        meta = forms[idx[0]] if idx[0] < len(forms) else {}
+        idx[0] += 1
+        subject = meta.get("subject") or f"Mensaje desde la web ({page.get('title','')})"
+        # quitar campos ocultos propios de IONOS
+        inner = re.sub(r'<input type="hidden"[^>]*>', "", inner)
+        # nombres de campo legibles a partir de la etiqueta anterior
+        def name_field(mm):
+            tag = mm.group(0)
+            return tag
+        inner = re.sub(r'<input type="submit"[^>]*>', "", inner)
+        inner = re.sub(r"<button[^>]*>.*?</button>", "", inner, flags=re.S)
+        labels = re.findall(r"<label[^>]*>(.*?)</label>", inner, flags=re.S)
+        n = [0]
+
+        def rename(mm):
+            tag = mm.group(0)
+            lab = labels[n[0]] if n[0] < len(labels) else f"campo {n[0]+1}"
+            n[0] += 1
+            lab = re.sub(r"<[^>]+>", "", lab).strip().rstrip(":") or f"campo {n[0]}"
+            tag = re.sub(r'\sname="[^"]*"', "", tag)
+            return tag.replace("<" + mm.group(1), f'<{mm.group(1)} name="{esc(lab)}" aria-label="{esc(lab)}"', 1)
+        inner = re.sub(r'<(input|textarea|select)(?![^>]*type="(?:submit|hidden)")[^>]*>', rename, inner)
+        action = SITE["forms"]["action"]
+        return (f'<form class="form" action="{action}" method="POST">'
+                f'<input type="hidden" name="_subject" value="{esc(subject)}">'
+                f'<input type="hidden" name="_next" value="{DOMAIN}/gracias">'
+                f'<input type="hidden" name="_template" value="table">'
+                f'<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">'
+                f'{inner}<button type="submit">Enviar</button>'
+                f'<p class="form-note">Tus datos solo se usarán para responder a tu mensaje.</p></form>')
+    return re.sub(r"<form[^>]*>(.*?)</form>", rep, html, flags=re.S)
+
+
+def enhance(html):
+    html = re.sub(r"<img(?![^>]*loading=)", '<img loading="lazy" decoding="async"', html)
+    html = re.sub(r"<iframe(?![^>]*loading=)", '<iframe loading="lazy"', html)
+    html = re.sub(r"<table", '<div class="table-wrap"><table', html).replace("</table>", "</table></div>")
+    # enlaces vacíos (iconos sin texto de la web antigua)
+    html = re.sub(r'<a [^>]*>\s*</a>', "", html)
+    # enlaces absolutos a la propia web -> relativos
+    html = re.sub(r'href="https?://(?:www\.)?sansebastianmartir\.es(/[^"]*)?"', lambda m: f'href="{m.group(1) or "/"}"', html)
+    # nuevas pestañas seguras
+    html = re.sub(r'target="_blank"(?![^>]*rel=)', 'target="_blank" rel="noopener"', html)
+    return html
+
+
+def first_heading(html):
+    m = re.search(r"<h1[^>]*>(.*?)</h1>", html, flags=re.S)
+    return re.sub(r"<[^>]+>", "", m.group(1)).strip() if m else ""
+
+
+def page_body(page, crumbs):
+    html = enhance(transform_forms(page["html"], page))
+    title = page.get("title") or ""
+    has_h1 = "<h1" in html
+    is_custom = "custom-html" in html and len(re.sub(r"<[^>]+>", "", html)) < 200
+    wide = " wide" if ("custom-html" in html or "<iframe" in html) else ""
+    head = ""
+    if not has_h1 and title and title != SITE["name"]:
+        head = f"<h1>{esc(title)}</h1>"
+    crumb = ""
+    if crumbs:
+        crumb = '<nav class="crumbs" aria-label="Migas"><a href="/">Inicio</a>' + "".join(
+            f' / <a href="{esc(h)}">{esc(l)}</a>' for l, h in crumbs) + "</nav>"
+    return f'<div class="page-hero"><div class="wrap">{crumb}</div></div><article class="prose{wide}">{head}{html}</article>'
+
+
+def out_path(path):
+    p = path.strip("/")
+    return os.path.join(OUT, p, "index.html") if p else os.path.join(OUT, "index.html")
+
+
+def write(path, content):
+    fp = out_path(path)
+    os.makedirs(os.path.dirname(fp), exist_ok=True)
+    with open(fp, "w", encoding="utf-8") as f:
+        f.write(content)
+
+
+def redirect(to):
+    return (f'<!doctype html><meta charset="utf-8"><title>Redirigiendo…</title>'
+            f'<link rel="canonical" href="{esc(to)}"><meta name="robots" content="noindex">'
+            f'<meta http-equiv="refresh" content="0;url={esc(to)}">'
+            f'<p>Esta página se ha movido a <a href="{esc(to)}">{esc(to)}</a>.</p>')
+
+
+def crumbs_for(path):
+    for it in SITE["nav"]:
+        for c in it.get("children", []):
+            if c["href"].lower() == path.lower() and it.get("href"):
+                return [(it["label"], it["href"])]
+    if re.match(r"^/\d", path) or path.startswith("/-sagrario"):
+        return [("Tour virtual", "/tour")]
+    return []
+
+
+# ---------------------------------------------------------------- portada
+def home():
+    tpl = open(os.path.join(ROOT, "templates", "home.html"), encoding="utf-8").read()
+    tpl = re.sub(r"\{\{icon:(\w+)\}\}", lambda m: icon(m.group(1)), tpl)
+    tpl = re.sub(r"\{\{media:([^|}]+)\|([^}]*)\}\}", lambda m: media(m.group(1), m.group(2)), tpl)
+    for k, v in SITE["contact"].items():
+        tpl = tpl.replace("{{" + k + "}}", v)
+    tpl = tpl.replace("{{sheet}}", SITE["news_sheet"])
+    script = f'<script src="/js/site.js?v={SITE["_v"]}" defer></script>'
+    hero = media("IMG_5803-1920w.png", "")
+    pre = f'<link rel="preload" as="image" href="{hero}">' if hero else ""
+    return layout("", tpl, "/", extra_head=pre + script, body_class="home")
+
+
+# ---------------------------------------------------------------- imágenes
+def optimize_media():
+    src = os.path.join(ROOT, "assets", "media")
+    dst = os.path.join(OUT, "assets", "media")
+    os.makedirs(dst, exist_ok=True)
+    if not os.path.isdir(src):
+        return
+    try:
+        from PIL import Image
+    except ImportError:
+        Image = None
+    for name in os.listdir(src):
+        s, d = os.path.join(src, name), os.path.join(dst, name)
+        low = name.lower()
+        if Image and low.endswith((".jpg", ".jpeg", ".png", ".webp")):
+            try:
+                im = Image.open(s)
+                im.load()
+                if im.width > 1600:
+                    im = im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS)
+                if low.endswith((".jpg", ".jpeg")):
+                    im.convert("RGB").save(d, "JPEG", quality=80, optimize=True, progressive=True)
+                elif low.endswith(".png"):
+                    im.save(d, "PNG", optimize=True)
+                else:
+                    im.save(d, "WEBP", quality=80)
+                if os.path.getsize(d) > os.path.getsize(s):
+                    shutil.copy2(s, d)
+                continue
+            except Exception as e:  # noqa
+                print("  aviso imagen", name, e)
+        shutil.copy2(s, d)
+
+
+# ---------------------------------------------------------------- main
+def main():
+    if os.path.exists(OUT):
+        shutil.rmtree(OUT)
+    os.makedirs(OUT)
+    SITE["_v"] = str(abs(hash(open(os.path.join(ROOT, "static", "css", "site.css")).read())) % 10**6)
+    shutil.copytree(os.path.join(ROOT, "static"), OUT, dirs_exist_ok=True)
+    optimize_media()
+
+    pages_dir = os.path.join(ROOT, "content", "pages")
+    variants = {}
+    vp = os.path.join(ROOT, "content", "variants.json")
+    if os.path.exists(vp):
+        variants = json.load(open(vp, encoding="utf-8"))
+    urls = ["/"]
+    written = {"/"}
+    pages = []
+    for fn in sorted(os.listdir(pages_dir)) if os.path.isdir(pages_dir) else []:
+        if fn.startswith("_") or not fn.endswith(".json"):
+            continue
+        pages.append(json.load(open(os.path.join(pages_dir, fn), encoding="utf-8")))
+
+    for p in pages:
+        path = p["final"]
+        if path == "/" or path in SITE.get("skip", []):
+            continue
+        override = os.path.join(ROOT, "templates", "pages", path.strip("/").replace("/", "__") + ".html")
+        if os.path.exists(override):
+            body = open(override, encoding="utf-8").read()
+        else:
+            body = page_body(p, crumbs_for(path))
+        title = p.get("title") or first_heading(p["html"])
+        write(path, layout(title, body, path, p.get("description"), p.get("og_image")))
+        written.add(path)
+        urls.append(path)
+
+    # variantes de mayúsculas/minúsculas y redirecciones (Duda no distingue)
+    for p in pages:
+        for v in [p["requested"]] + variants.get(p["requested"].lower(), []) + variants.get(p["path"], []):
+            v = v.rstrip("/") or "/"
+            if v not in written and v != p["final"]:
+                write(v, redirect(p["final"]))
+                written.add(v)
+    for src, to in SITE.get("redirects", {}).items():
+        if src not in written:
+            write(src, redirect(to))
+            written.add(src)
+
+    write("/", home())
+    gracias = ('<div class="page-hero"></div><article class="prose" style="text-align:center">'
+               '<h1>¡Gracias!</h1><p>Hemos recibido tu mensaje. Te responderemos lo antes posible.</p>'
+               '<p><a class="btn" href="/">Volver al inicio</a></p></article>')
+    write("/gracias", layout("Gracias", gracias, "/gracias"))
+    nf = ('<div class="page-hero"></div><article class="prose" style="text-align:center">'
+          '<h1>Página no encontrada</h1><p>La página que buscas no existe o ha cambiado de dirección.</p>'
+          '<p><a class="btn" href="/">Ir al inicio</a> <a class="btn ghost" href="/contacto">Contactar</a></p></article>')
+    with open(os.path.join(OUT, "404.html"), "w", encoding="utf-8") as f:
+        f.write(layout("Página no encontrada", nf, "/404"))
+
+    with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+        for u in urls:
+            f.write(f"<url><loc>{DOMAIN}{quote(u)}</loc></url>\n")
+        f.write("</urlset>\n")
+    with open(os.path.join(OUT, "robots.txt"), "w") as f:
+        f.write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
+    with open(os.path.join(OUT, "CNAME"), "w") as f:
+        f.write(SITE["cname"] + "\n")
+    open(os.path.join(OUT, ".nojekyll"), "w").close()
+    print(f"Generadas {len(written)} rutas en _site/")
+
+
+if __name__ == "__main__":
+    main()
