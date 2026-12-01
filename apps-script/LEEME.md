@@ -6,19 +6,25 @@ mediante un pequeño script. Se instala una sola vez:
 1. Crea una hoja de cálculo nueva en Google Drive (por ejemplo «Nuevos vecinos»).
 2. En la hoja: **Extensiones → Apps Script**. Borra lo que haya y pega el contenido de
    `nuevos-vecinos.gs`.
-3. Cambia la línea `var CLAVE_ADMIN = 'cambia-esta-clave';` por la clave que quieras para el panel.
-4. Guarda (icono del disquete). En el desplegable de funciones elige **configurar** y pulsa
+3. Guarda (icono del disquete). En el desplegable de funciones elige **configurar** y pulsa
    **Ejecutar**. Google pedirá permisos: acéptalos (es tu propio script). Se crean las pestañas
-   *Registros* y *Manzanas*.
-5. **Implementar → Nueva implementación** → tipo **Aplicación web**:
+   *Registros*, *Manzanas* y *Panel* (con la clave del panel, generada al azar).
+4. **Implementar → Nueva implementación** → tipo **Aplicación web**:
    - Ejecutar como: **Yo**
    - Quién tiene acceso: **Cualquier usuario**
    - Pulsa *Implementar* y copia la URL que termina en `/exec`.
-6. En el repositorio, edita `site.json` y pega esa URL en `"nuevos_vecinos_endpoint"`.
+5. En el repositorio, edita `site.json` y pega esa URL en `"nuevos_vecinos_endpoint"`.
    Al guardar, la web se publica sola.
 
 Si más adelante cambias el script, usa **Implementar → Gestionar implementaciones → editar (lápiz)
 → Versión: nueva** para que la URL siga siendo la misma.
+
+## Instalación actual
+
+- Hoja: https://docs.google.com/spreadsheets/d/1biYtKwFyMdsm9nUupd_D1ie58EkhwQTOqy4WMHNsXh8/edit
+- Script: proyecto independiente «Web - Nuevos vecinos» en script.google.com
+  (cuenta sansebastianmartir@gmail.com); escribe en la hoja por su ID (`HOJA_ID`).
+- La clave del panel está en la pestaña **Panel** de la hoja.
 
 ## Uso
 

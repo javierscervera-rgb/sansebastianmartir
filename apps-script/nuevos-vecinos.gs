@@ -4,14 +4,16 @@
  * https://www.sansebastianmartir.es/nuevos-vecinos
  *
  * Instalación (una sola vez): ver apps-script/LEEME.md en el repositorio.
- *   1. Cambia la CLAVE_ADMIN de abajo.
- *   2. Ejecuta la función "configurar" (crea las pestañas).
- *   3. Implementar → Nueva implementación → Aplicación web
+ *   1. Ejecuta la función "configurar": crea las pestañas y una clave para el panel,
+ *      que queda escrita en la pestaña "Panel" (para cambiarla, escribe otra en B2
+ *      y vuelve a ejecutar "configurar").
+ *   2. Implementar → Nueva implementación → Aplicación web
  *        Ejecutar como: Yo · Quién tiene acceso: Cualquier usuario
- *   4. Copia la URL que acaba en /exec en site.json → "nuevos_vecinos_endpoint".
+ *   3. Copia la URL que acaba en /exec en site.json → "nuevos_vecinos_endpoint".
  */
 
-var CLAVE_ADMIN = 'cambia-esta-clave';
+// Hoja de cálculo donde se guardan los datos (vacío = la hoja a la que está unido el script)
+var HOJA_ID = '1biYtKwFyMdsm9nUupd_D1ie58EkhwQTOqy4WMHNsXh8';
 
 var HOJA_REG = 'Registros';
 var HOJA_MZ = 'Manzanas';
@@ -20,8 +22,12 @@ var COLS = ['id', 'fecha', 'nombre', 'apellidos', 'direccion', 'telefono',
 var COLS_MZ = ['manzana', 'numero', 'viviendas', 'seleccionable', 'nota'];
 
 /* ------------------------------------------------------------------ util */
+function libro_() {
+  return HOJA_ID ? SpreadsheetApp.openById(HOJA_ID) : SpreadsheetApp.getActiveSpreadsheet();
+}
+
 function hoja_(nombre, cabecera) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = libro_();
   var h = ss.getSheetByName(nombre);
   if (!h) {
     h = ss.insertSheet(nombre);
@@ -35,6 +41,22 @@ function hoja_(nombre, cabecera) {
 function configurar() {
   hoja_(HOJA_REG, COLS);
   hoja_(HOJA_MZ, COLS_MZ);
+  var ss = libro_();
+  var p = ss.getSheetByName('Panel') || ss.insertSheet('Panel');
+  var clave = String(p.getRange('B2').getValue() || '').trim();
+  if (clave.length < 8) {
+    var abc = 'abcdefghijkmnpqrstuvwxyz23456789';
+    clave = '';
+    for (var i = 0; i < 12; i++) clave += abc.charAt(Math.floor(Math.random() * abc.length));
+  }
+  p.getRange('A1:B3').setValues([
+    ['Panel de administración', 'https://www.sansebastianmartir.es/nuevos-vecinos/admin'],
+    ['Clave del panel', clave],
+    ['Para cambiarla', 'escribe otra en B2 (mínimo 8 caracteres) y vuelve a ejecutar «configurar» en Apps Script']
+  ]);
+  p.getRange('A1:A3').setFontWeight('bold');
+  p.setColumnWidth(1, 200); p.setColumnWidth(2, 520);
+  PropertiesService.getScriptProperties().setProperty('CLAVE_ADMIN', clave);
 }
 
 function json_(o) {
@@ -104,7 +126,8 @@ function compruebaClave_(clave) {
   var cache = CacheService.getScriptCache();
   var fallos = Number(cache.get('fallos') || 0);
   if (fallos >= 10) throw new Error('Demasiados intentos. Espera unos minutos.');
-  if (clave !== CLAVE_ADMIN) {
+  var buena = PropertiesService.getScriptProperties().getProperty('CLAVE_ADMIN');
+  if (!buena || clave !== buena) {
     cache.put('fallos', String(fallos + 1), 600);
     Utilities.sleep(1500);
     throw new Error('Clave incorrecta');
@@ -149,7 +172,7 @@ function doPost(e) {
 
     if (d.accion === 'admin_lista') {
       return json_({ ok: true, registros: registros_(), ajustes: manzanas_(),
-                     hoja: SpreadsheetApp.getActiveSpreadsheet().getUrl() });
+                     hoja: libro_().getUrl() });
     }
 
     if (d.accion === 'admin_guardar') {
