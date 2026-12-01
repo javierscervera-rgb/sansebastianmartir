@@ -168,17 +168,37 @@
     return fetch(url).then(function (r) { return r.json(); }).catch(function () { return []; });
   }
 
+  /* Callejero oficial (CartoCiudad · IGN): tiene los números de portal */
+  function cartociudad(calle, num) {
+    var dentroMapa = function (r) {
+      var p = mapa.lonlat(r.lng, r.lat);
+      return p.x >= 0 && p.y >= 0 && p.x <= mapa.full.w && p.y <= mapa.full.h;
+    };
+    var pedir = function (muni) {
+      return fetch("https://www.cartociudad.es/geocoder/api/geocoder/find?q=" +
+        encodeURIComponent(calle + " " + num + ", " + muni))
+        .then(function (r) { return r.text(); })
+        .then(function (t) { var r = t ? JSON.parse(t) : null; return r && r.type === "portal" && r.lat && dentroMapa(r) ? r : null; })
+        .catch(function () { return null; });
+    };
+    return pedir("San Sebastián de los Reyes").then(function (r) { return r || pedir("Alcobendas"); });
+  }
+
   function buscarCasa() {
     var f = $("nv-form"), calle = f.calle.value.trim(), num = f.numero.value.trim();
     if (casa) { mapa.irAManzanas([casa].concat(buz), 200); return; }
     setModo("casa");
     $("nv-ayuda").textContent = "Buscando tu dirección…";
-    nominatim(calle + " " + num).then(function (res) {
-      var r = res && res[0], id = null, pt = null;
-      if (r) {
-        pt = mapa.lonlat(Number(r.lon), Number(r.lat));
-        if (r.address && r.address.house_number) id = mapa.manzanaEn(pt.x, pt.y, 40);
-      }
+    cartociudad(calle, num).then(function (cc) {
+      if (cc) return { pt: mapa.lonlat(cc.lng, cc.lat), exacto: true };
+      return nominatim(calle + " " + num).then(function (res) {
+        var r = res && res[0];
+        if (!r) return null;
+        return { pt: mapa.lonlat(Number(r.lon), Number(r.lat)), exacto: !!(r.address && r.address.house_number) };
+      });
+    }).then(function (g) {
+      var id = null, pt = g && g.pt;
+      if (g && g.exacto) id = mapa.manzanaEn(pt.x, pt.y, 40);
       if (id) {
         casa = id; pintar(); setModo("buz");
         mapa.irA(datos.manzanas[id].c[0], datos.manzanas[id].c[1], window.innerWidth < 700 ? 380 : 650);
