@@ -417,6 +417,21 @@ def kiosk_page(page):
     html = re.sub(r"</(strong|b)>(\w)", r"</\1> \2", html)
     html = re.sub(r'\sid="\d+"', "", html)
     title = page.get("title") or "Kiosco"
+    # ¿la última pieza ya está pensada para llenar la pantalla (iframe / 100vh)?
+    blocks = html.split('<div class="k-block">')
+    fill = len(blocks) > 1 and ("100vh" in blocks[-1] or "100dvh" in blocks[-1])
+    mode = "k-fill"
+    if not fill:
+        # contenido normal: cabecera fija (REGRESAR + título) y el resto se ajusta a la pantalla
+        m = re.match(r"\s*((?:<div class=\"k-block\">(?:(?!<div class=\"k-block\">).)*?</script>\s*</div>\s*)*)"
+                     r"((?:<a [^>]*class=\"btn\"[^>]*>.*?</a>\s*)?(?:<h1[^>]*>.*?</h1>)?)", html, flags=re.S)
+        head = (m.group(1) + m.group(2)) if m else ""
+        rest = html[len(head):] if m else html
+        text_only = '<div class="k-block">' not in rest or not re.search(r'<div class="k-block">(?:(?!</script>).)*?<(?:div|section|ul|a|img)', rest, flags=re.S)
+        plain = re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>", "", rest, flags=re.S)
+        cols = " k-cols" if len(plain.strip()) > 1500 else ""
+        html = f'{head}<div class="k-fit"><div class="k-inner{cols}">{rest}</div></div>'
+        mode = "k-fitmode"
     return f"""<!doctype html>
 <html lang="es">
 <head>
@@ -449,9 +464,20 @@ body{{background:#fff}}
 .kiosk .form textarea{{min-height:80px}}
 .kiosk .form button,.kiosk .form .form-note{{grid-column:1/-1;justify-self:center;margin:4px 0 0}}
 img{{-webkit-user-drag:none}}
+/* modo ajuste: todo el contenido cabe en la pantalla */
+.k-fitmode .k-fit{{flex:1 1 auto;min-height:0;overflow:hidden;position:relative}}
+.k-fitmode .k-inner{{padding:4px 20px 12px;transform-origin:top center}}
+.k-cols{{column-width:340px;column-gap:36px;column-fill:balance}}
+.k-cols>*,.k-cols .k-block{{break-inside:avoid}}
+.k-cols iframe{{max-width:100%}}
+.k-cols h1,.k-cols h2,.k-cols h3,.k-cols h4{{break-after:avoid;margin-top:.4em}}
+.k-cols ul,.k-cols ol{{padding-left:1.2em}}
+.k-cols li{{break-inside:avoid}}
+.k-fitmode #noticias-contenedor{{max-width:none!important;display:grid!important;grid-template-columns:repeat(2,1fr);gap:16px!important}}
+.k-fitmode .k-block body,.k-fitmode .tab-container{{padding:0!important;max-width:none!important}}
 </style>
 </head>
-<body class="kiosk">
+<body class="kiosk {mode}">
 <main class="k-body">
 {html}
 </main>
@@ -464,6 +490,23 @@ img{{-webkit-user-drag:none}}
   document.addEventListener("wheel",function(e){{if(e.ctrlKey)e.preventDefault();}},{{passive:false}});
   document.addEventListener("keydown",function(e){{if((e.ctrlKey||e.metaKey)&&["+","-","=","0"].indexOf(e.key)>-1)e.preventDefault();}});
   document.addEventListener("contextmenu",function(e){{e.preventDefault();}});
+  /* Ajustar el contenido para que quepa entero en la pantalla */
+  var fit=document.querySelector(".k-fit"), inner=fit&&fit.querySelector(".k-inner");
+  if(!inner)return;
+  var busy=false;
+  function ajustar(){{
+    if(busy)return;busy=true;
+    var H=fit.clientHeight, lo=0.3, hi=1, z=1;
+    inner.style.zoom=1;
+    if(inner.scrollHeight<=H){{busy=false;return;}}
+    for(var i=0;i<12;i++){{z=(lo+hi)/2;inner.style.zoom=z;
+      if(inner.scrollHeight*z<=H)lo=z;else hi=z;}}
+    inner.style.zoom=lo;busy=false;
+  }}
+  window.addEventListener("load",ajustar);window.addEventListener("resize",ajustar);
+  new MutationObserver(function(){{clearTimeout(window.__kt);window.__kt=setTimeout(ajustar,150);}}).observe(inner,{{childList:true,subtree:true}});
+  inner.addEventListener("load",function(){{clearTimeout(window.__kt);window.__kt=setTimeout(ajustar,150);}},true);
+  ajustar();
 }})();
 </script>
 </body>
