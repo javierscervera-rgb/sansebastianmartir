@@ -239,6 +239,8 @@ def crawl(base):
         if r.status_code != 200:
             continue
         soup = BeautifulSoup(r.text, "html.parser")
+        if path == SEEDS[0] and not soup.select_one(".dmContent"):
+            sys.exit("La web de origen ya no es la de IONOS (¿DNS ya cambiadas?). Importación cancelada para no sobrescribir nada.")
         final_path = unquote(urlparse(r.url).path).rstrip("/") or "/"
         for a in soup.find_all("a", href=True):
             h = a["href"].strip()

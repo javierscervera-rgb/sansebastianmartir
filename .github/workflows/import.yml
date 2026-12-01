@@ -3,9 +3,6 @@ name: Importar web antigua (IONOS)
 # Ejecutar a mano desde la pestaña Actions mientras la web antigua siga en IONOS.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: [tools/crawl.py, .github/workflows/import.yml]
 
 permissions:
   contents: write
