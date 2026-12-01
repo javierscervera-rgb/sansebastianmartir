@@ -39,6 +39,38 @@ SEEDS = [
     "/horarios", "/noticias", "/macroboda-form", "/macroboda-ayuda",
 ]
 
+# Páginas ocultas del editor de IONOS (nombres tal cual); se prueban varias formas de URL
+HIDDEN_NAMES = [
+    "kiosk", "kiosk_historia", "kiosk_contacta", "kiosk_horarios", "kiosk_noticias",
+    "kiosk_detalle_noticias", "kiosk_preguntas", "kiosk_ Ayúdanos", "kiosk_ayudanos",
+    "Información", "Horarios de verano", "Horarios especiales", "Contacto", "Preguntas frecuentes",
+    "NAVIDAD", "CUARESMA", "SEMANA SANTA 2025", "semana-santa", "CRISTO", "FIESTA San Sebastián",
+    "Mes de mayo", "Aviso legal",
+    "1º ORATORIO + ALPHA", "2º ORATORIO", "3º ORATORIO", "POSTCOMUNIÓN", "JUNIORS", "LIFETEEN",
+    "Confirmación 1ºALPHA", "Confirmación LIFE TEEN", "Life Teen info", "CANCIONES",
+    "oratorio", "1-oratorio", "2-oratorio", "3-oratorio", "postcomunion", "confirmacion",
+    "Escuela de familias", "Moscatelares", "Mercadillo Benéfico", "SVE", "Tierra Santa", "Candeleda",
+    "Camino Santiago", "Camino Santiago - confirmación", "Camino Lebaniego", "Camino Lebaniego JOVENES",
+    "Medjugorje", "lebaniego", "camino-lebaniego-jovenes", "camino-santiago-confirmacion",
+]
+
+
+def name_variants(n):
+    out = set()
+    base = n.strip()
+    for v in (base, base.lower()):
+        out.add(v)
+        out.add(re.sub(r"\s+", "-", v))
+        out.add(re.sub(r"[\s_]+", "-", v))
+        a = unicodedata.normalize("NFKD", v).encode("ascii", "ignore").decode()
+        out.add(re.sub(r"\s+", "-", a))
+        out.add(re.sub(r"[^A-Za-z0-9_-]+", "-", a).strip("-"))
+        out.add(re.sub(r"[^A-Za-z0-9_-]+", "-", a).strip("-").lower())
+        out.add(re.sub(r"[^\w-]+", "-", v, flags=re.U).strip("-"))
+        out.add(re.sub(r"[^\w-]+", "-", v, flags=re.U).strip("-").lower())
+    return ["/" + x for x in out if x]
+
+
 CDN_HOSTS = ("website-editor.net", "cdn-website.com", "multiscreensite.com",
              "mywebsite-editor.com", "cloudfront.net")
 DOC_EXT = (".pdf", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx", ".mp3", ".mp4", ".zip")
@@ -215,11 +247,31 @@ def form_meta(soup):
     return forms
 
 
-def crawl(base):
+def sitemap_paths(base):
+    paths = []
+    for sm in ("sitemap.xml", "sitemap"):
+        try:
+            r = session.get(urljoin(base, sm), timeout=60)
+            if r.status_code == 200 and "<loc>" in r.text:
+                for loc in re.findall(r"<loc>([^<]+)</loc>", r.text):
+                    paths.append(unquote(urlparse(loc.strip()).path) or "/")
+                log(f"sitemap: {len(paths)} rutas")
+                break
+        except Exception as e:  # noqa
+            log("sitemap error", e)
+    return paths
+
+
+def crawl(base, only_new=False, probe=False):
     os.makedirs(PAGES_DIR, exist_ok=True)
     os.makedirs(MEDIA_DIR, exist_ok=True)
     host = urlparse(base).hostname
-    q = deque(SEEDS)
+    extra = sitemap_paths(base)
+    if probe:
+        for n in HIDDEN_NAMES:
+            extra += name_variants(n)
+    q = deque(SEEDS + extra)
+    probing = set(extra)
     seen = set()
     variants = {}
     while q:
@@ -235,9 +287,11 @@ def crawl(base):
         except Exception as e:
             log("!!", path, e)
             continue
-        log(r.status_code, path)
         if r.status_code != 200:
+            if path not in probing:
+                log(r.status_code, path)
             continue
+        log(r.status_code, path)
         soup = BeautifulSoup(r.text, "html.parser")
         if path == SEEDS[0] and not soup.select_one(".dmContent"):
             sys.exit("La web de origen ya no es la de IONOS (¿DNS ya cambiadas?). Importación cancelada para no sobrescribir nada.")
@@ -270,10 +324,19 @@ def crawl(base):
             "html": html,
         }
         fname = slugify(final_path.strip("/").replace("/", "__")) or "index"
+        if only_new and os.path.exists(os.path.join(PAGES_DIR, fname + ".json")):
+            log("   (ya importada, no se toca)")
+            continue
+        page["hidden"] = only_new
         with open(os.path.join(PAGES_DIR, fname + ".json"), "w", encoding="utf-8") as f:
             json.dump(page, f, ensure_ascii=False, indent=1)
         time.sleep(0.2)
 
+    if only_new:
+        with open(MEDIA_MAP, "w", encoding="utf-8") as f:
+            json.dump(media_map, f, ensure_ascii=False, indent=1, sort_keys=True)
+        log(f"Hecho (solo nuevas): {len(seen)} rutas revisadas, {len(media_map)} archivos multimedia")
+        return
     # Página del pie y cabecera (una vez, desde la portada)
     r = session.get(base, timeout=60)
     soup = BeautifulSoup(r.text, "html.parser")
@@ -293,7 +356,9 @@ def crawl(base):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default="https://www.sansebastianmartir.es/")
+    ap.add_argument("--only-new", action="store_true", help="no sobrescribir páginas ya importadas")
+    ap.add_argument("--probe", action="store_true", help="probar también las páginas ocultas conocidas")
     args = ap.parse_args()
     if os.path.exists(MEDIA_MAP):
         media_map.update(json.load(open(MEDIA_MAP, encoding="utf-8")))
-    crawl(args.base)
+    crawl(args.base, args.only_new, args.probe)

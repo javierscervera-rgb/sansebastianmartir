@@ -422,7 +422,7 @@ def ordered_posts(pages):
             chain.append(by[cur])
             cur = older.get(cur)
     is_tour = lambda p: re.match(r"^/(\d|-sagrario)", p["final"])
-    return [p for p in chain if p.get("is_post") and not is_tour(p)]
+    return [p for p in chain if p.get("is_post") and not is_tour(p) and not p.get("hidden")]
 
 
 def post_card(p):
@@ -551,7 +551,8 @@ def main():
             title = re.sub(r"<[^>]+>|\s+", " ", m.group(1)).strip().capitalize() if m else title
         write(path, layout(title, body, path, p.get("description"), p.get("og_image")))
         written.add(path)
-        urls.append(path)
+        if not p.get("hidden"):
+            urls.append(path)
 
     # variantes de mayúsculas/minúsculas y redirecciones (Duda no distingue)
     for p in pages:

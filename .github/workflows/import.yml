@@ -1,8 +1,22 @@
 name: Importar web antigua (IONOS)
 
-# Ejecutar a mano desde la pestaña Actions mientras la web antigua siga en IONOS.
+# Ejecutar a mano desde la pestaña Actions.
+# Desde que el dominio apunta a GitHub, la web antigua solo se puede leer
+# pidiéndosela directamente al servidor de IONOS (campo "ip").
 on:
   workflow_dispatch:
+    inputs:
+      ip:
+        description: "IP del servidor antiguo de IONOS (vacío = usar el DNS normal)"
+        default: "217.160.0.89"
+      only_new:
+        description: "Importar solo páginas nuevas (no sobrescribir las ya importadas)"
+        type: boolean
+        default: true
+      probe:
+        description: "Probar también las páginas ocultas conocidas"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -16,12 +30,23 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests beautifulsoup4
+      - name: Apuntar el dominio al servidor antiguo (solo dentro de esta ejecución)
+        if: ${{ inputs.ip != '' }}
+        run: |
+          echo "${{ inputs.ip }} www.sansebastianmartir.es sansebastianmartir.es" | sudo tee -a /etc/hosts
+          curl -s -o /tmp/home.html -w "HTTP %{http_code}\n" https://www.sansebastianmartir.es/ || true
+          grep -c dmContent /tmp/home.html || echo "AVISO: el servidor antiguo no devuelve la web de IONOS"
       - name: Rastrear la web antigua y descargar imágenes
-        run: python tools/crawl.py --base https://www.sansebastianmartir.es/
+        run: |
+          ARGS=""
+          if [ "${{ inputs.only_new }}" = "true" ]; then ARGS="$ARGS --only-new"; fi
+          if [ "${{ inputs.probe }}" = "true" ]; then ARGS="$ARGS --probe"; fi
+          python tools/crawl.py --base https://www.sansebastianmartir.es/ $ARGS
       - name: Guardar en el repositorio
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add content assets/media
-          git commit -m "Importar contenido e imágenes de la web antigua" || echo "Sin cambios"
+          git commit -m "Importar páginas ocultas de la web antigua" || echo "Sin cambios"
+          git pull --rebase
           git push
