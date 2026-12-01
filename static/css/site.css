@@ -303,3 +303,28 @@ main{display:block}
   .nav-faq details a{color:var(--granate);font-weight:600}
   .nav-faq details a:hover{background:#fff}
 }
+/* Menú móvil: botones en dos columnas con entrada animada */
+@media (max-width:960px){
+  .nav>ul{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+  .nav>ul>li.nav-faq,.nav>ul>li:has(details[open]){grid-column:1/-1}
+  .nav>ul>li:not(.nav-faq)>a,.nav>ul>li:not(.nav-faq)>details>summary{display:flex;align-items:center;justify-content:center;min-height:50px;padding:10px 12px;border:1.5px solid var(--linea);border-radius:14px;background:#fff;text-align:center;font-weight:600;box-shadow:0 2px 8px rgba(40,10,10,.05);transition:border-color .2s,background .2s,transform .15s}
+  .nav>ul>li:not(.nav-faq)>a:active,.nav>ul>li:not(.nav-faq)>details>summary:active{transform:scale(.97)}
+  .nav>ul>li:not(.nav-faq)>a[aria-current]{border-color:var(--granate);background:var(--granate-50)}
+  .nav>ul>li:not(.nav-faq)>details[open]>summary{border-color:var(--granate);background:var(--granate-50);color:var(--granate)}
+  .nav>ul>li:not(.nav-faq)>details ul{padding:6px 4px 2px}
+  .nav-faq{margin:0}
+  /* animación al abrir */
+  .nav-toggle:checked~.nav>ul>li{animation:menuin .42s cubic-bezier(.2,.8,.2,1) both}
+  .nav-toggle:checked~.nav>ul>li:nth-child(1){animation-delay:0s}
+  .nav-toggle:checked~.nav>ul>li:nth-child(2){animation-delay:.05s}
+  .nav-toggle:checked~.nav>ul>li:nth-child(3){animation-delay:.09s}
+  .nav-toggle:checked~.nav>ul>li:nth-child(4){animation-delay:.13s}
+  .nav-toggle:checked~.nav>ul>li:nth-child(5){animation-delay:.17s}
+  .nav-toggle:checked~.nav>ul>li:nth-child(6){animation-delay:.21s}
+  .nav-toggle:checked~.nav>ul>li:nth-child(7){animation-delay:.25s}
+  .nav-toggle:checked~.nav>ul>li:nth-child(8){animation-delay:.29s}
+  .nav-toggle:checked~.nav{animation:menudrop .3s ease both}
+}
+@keyframes menuin{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes menudrop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.nav-toggle:checked~.nav,.nav-toggle:checked~.nav>ul>li{animation:none}}
