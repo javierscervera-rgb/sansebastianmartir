@@ -406,7 +406,7 @@ def noticias(pages):
 </div></div>
 <section class="section tight"><div class="wrap">
 <h2 class="section-title">Últimas noticias</h2>
-<div class="news news-full" id="noticias-contenedor" data-sheet="{SITE['news_sheet']}" data-range="A2:G200" data-max="12" data-full>
+<div class="news news-full carousel" id="noticias-contenedor" data-sheet="{SITE['news_sheet']}" data-range="A2:G200" data-max="12" data-full>
 <div id="noticias-estado">Cargando noticias…</div></div>
 </div></section>
 <section class="section alt tight"><div class="wrap">
