@@ -18,6 +18,8 @@
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
     els.forEach(function (el) {
       if (el.classList.contains("rv")) return;
+      // lo que ya se ve al cargar no se anima (aparece al instante)
+      if (!root && el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
       // retraso escalonado entre hermanos de la misma rejilla
       var sibs = el.parentElement ? Array.prototype.filter.call(el.parentElement.children, function (c) { return c.matches(sel); }) : [];
       var i = sibs.indexOf(el);
