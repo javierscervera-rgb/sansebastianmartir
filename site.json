@@ -2,6 +2,7 @@
   "name": "Parroquia San Sebastián Mártir",
   "url": "https://www.sansebastianmartir.es",
   "cname": "www.sansebastianmartir.es",
+  "base_path": "/sansebastianmartir",
   "description": "En San Sebastián de los Reyes desde hace más de 500 años para llevar la luz de Cristo a nuestro pueblo y al mundo entero.",
   "og_image": "/og.jpg",
   "news_sheet": "1ZLPpaRnMDkBUFZsOL1Y5GR9TTzO-Efuk7rp_e2xcrsA",
@@ -20,26 +21,81 @@
     "map_home": "https://maps.app.goo.gl/kh1adCwfDeWiwPKd7"
   },
   "nav": [
-    {"label": "Historia", "href": "/historia", "children": [
-      {"label": "Historia de la Parroquia", "href": "/historia"},
-      {"label": "D. Ramón 1912-1936", "href": "/dramon"},
-      {"label": "D. Euniciano 1939-1946", "href": "/deuniciano"},
-      {"label": "D. Hipólito 1957-2007", "href": "/dhipolito"}
-    ]},
-    {"label": "Mensajes", "href": "/mensajes"},
-    {"label": "Macroboda", "href": "/macroboda"},
-    {"label": "Catequesis", "href": "/catequesis"},
-    {"label": "Actividades", "children": [
-      {"label": "Hdad. Stmo. Cristo de los Remedios", "href": "https://hermandadcristodelosremedios.org"},
-      {"label": "Hdad. del Rocío", "href": "https://es-es.facebook.com/pages/category/Religious-Organization/Hermandad-del-Rocio-de-San-Sebastian-de-los-Reyes-170967186317608/"},
-      {"label": "Cursos Alpha", "href": "https://www.alphaensanse.es"},
-      {"label": "Curso de capacitación Servicio del Hogar", "href": "/sh"},
-      {"label": "Asociación de la Medalla Milagrosa", "href": "/asociación-de-la-medalla-milagrosa"},
-      {"label": "ANFE, Adoración nocturna femenina", "href": "/anfe"},
-      {"label": "Rosario enfermos", "href": "/rosario-enfermos"}
-    ]},
-    {"label": "Noticias", "href": "/noticias"},
-    {"label": "Tour Virtual", "href": "/tour"}
+    {
+      "label": "Historia",
+      "href": "/historia",
+      "children": [
+        {
+          "label": "Historia de la Parroquia",
+          "href": "/historia"
+        },
+        {
+          "label": "D. Ramón 1912-1936",
+          "href": "/dramon"
+        },
+        {
+          "label": "D. Euniciano 1939-1946",
+          "href": "/deuniciano"
+        },
+        {
+          "label": "D. Hipólito 1957-2007",
+          "href": "/dhipolito"
+        }
+      ]
+    },
+    {
+      "label": "Mensajes",
+      "href": "/mensajes"
+    },
+    {
+      "label": "Macroboda",
+      "href": "/macroboda"
+    },
+    {
+      "label": "Catequesis",
+      "href": "/catequesis"
+    },
+    {
+      "label": "Actividades",
+      "children": [
+        {
+          "label": "Hdad. Stmo. Cristo de los Remedios",
+          "href": "https://hermandadcristodelosremedios.org"
+        },
+        {
+          "label": "Hdad. del Rocío",
+          "href": "https://es-es.facebook.com/pages/category/Religious-Organization/Hermandad-del-Rocio-de-San-Sebastian-de-los-Reyes-170967186317608/"
+        },
+        {
+          "label": "Cursos Alpha",
+          "href": "https://www.alphaensanse.es"
+        },
+        {
+          "label": "Curso de capacitación Servicio del Hogar",
+          "href": "/sh"
+        },
+        {
+          "label": "Asociación de la Medalla Milagrosa",
+          "href": "/asociación-de-la-medalla-milagrosa"
+        },
+        {
+          "label": "ANFE, Adoración nocturna femenina",
+          "href": "/anfe"
+        },
+        {
+          "label": "Rosario enfermos",
+          "href": "/rosario-enfermos"
+        }
+      ]
+    },
+    {
+      "label": "Noticias",
+      "href": "/noticias"
+    },
+    {
+      "label": "Tour Virtual",
+      "href": "/tour"
+    }
   ],
   "redirects": {
     "/Catequesis": "/catequesis",

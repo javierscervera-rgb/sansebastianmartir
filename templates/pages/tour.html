@@ -1,0 +1,17 @@
+<div class="page-hero"></div>
+<article class="prose" style="text-align:center">
+<h1>Tour virtual</h1>
+<p>Un momento, te estamos llevando al tour virtual…</p>
+<p><a class="btn" id="enlace-tour" href="/tv-grande">Entrar al tour virtual</a></p>
+</article>
+<script>
+(function () {
+  var movil = (navigator.userAgentData && typeof navigator.userAgentData.mobile === "boolean")
+    ? navigator.userAgentData.mobile
+    : /iPhone|iPod|Android.*Mobile|Windows Phone|BlackBerry|Opera Mini|IEMobile/i.test(navigator.userAgent || "");
+  var a = document.getElementById("enlace-tour");
+  var destino = a.getAttribute("href").replace(/tv-grande$/, movil ? "tv-movil" : "tv-grande");
+  a.href = destino;
+  location.replace(destino);
+})();
+</script>

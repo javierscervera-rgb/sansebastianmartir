@@ -34,7 +34,7 @@ MEDIA_MAP = os.path.join(ROOT, "content", "media.json")
 SEEDS = [
     "/", "/historia", "/dramon", "/deuniciano", "/dhipolito", "/mensajes",
     "/macroboda", "/catequesis", "/sh", "/asociación-de-la-medalla-milagrosa",
-    "/anfe", "/rosario-enfermos", "/tour", "/tv-grande", "/confesion", "/ayúdanos",
+    "/anfe", "/rosario-enfermos", "/tour", "/tv-grande", "/tv-movil", "/confesion", "/ayúdanos",
     "/contacto", "/casarme/-bautizar-a-mi-hijo/a", "/casarme/cursillos",
     "/horarios", "/noticias", "/macroboda-form", "/macroboda-ayuda",
 ]

@@ -154,3 +154,5 @@ main{display:block}
 @media (max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.footer-grid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.prose iframe.widget{min-height:120px;border-radius:0;background:transparent;margin:1em 0;overflow:hidden}
+.prose iframe.widget.app{height:calc(100vh - 140px);min-height:520px;border:1px solid var(--linea);border-radius:14px}

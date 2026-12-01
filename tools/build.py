@@ -151,6 +151,7 @@ def layout(title, body, path="/", description="", image="", extra_head="", body_
   <div class="legal"><span>© {date.today().year} Parroquia San Sebastián Mártir</span><span>Esta web no utiliza cookies de seguimiento.</span></div>
  </div>
 </footer>
+<script>document.querySelectorAll("iframe.widget:not(.app)").forEach(function(f){{function fit(){{try{{var d=f.contentDocument;if(d&&d.body){{f.style.height=Math.max(d.body.scrollHeight,d.documentElement.scrollHeight)+"px"}}}}catch(e){{}}}}f.addEventListener("load",function(){{fit();try{{new ResizeObserver(fit).observe(f.contentDocument.body)}}catch(e){{}}setTimeout(fit,1000)}})}})</script>
 </body>
 </html>
 """
@@ -198,6 +199,10 @@ def transform_forms(html, page):
 
 
 def enhance(html):
+    html = re.sub(r'\sid="\d+"', "", html)
+    html = re.sub(r'(<a\b[^>]*?)\svalue="[^"]*"', r"\1", html)
+    html = html.replace("Escriba su subtítulo aquí", "")
+    html = re.sub(r"<p>\s*</p>", "", html)
     html = re.sub(r"<img(?![^>]*loading=)", '<img loading="lazy" decoding="async"', html)
     html = re.sub(r"<iframe(?![^>]*loading=)", '<iframe loading="lazy"', html)
     html = re.sub(r"<table", '<div class="table-wrap"><table', html).replace("</table>", "</table></div>")
@@ -210,13 +215,59 @@ def enhance(html):
     return html
 
 
+WIDGETS = []  # (ruta del archivo, html)
+
+
+def isolate_widgets(html, path):
+    """Los bloques de HTML personalizado son mini-documentos con estilos globales
+    (body, *, etc.). Se sirven como archivo propio dentro de un iframe que se
+    ajusta solo a su altura, para que no rompan el diseño general."""
+    n = [0]
+
+    def rep(raw):
+        raw = raw.strip()
+        if "<style" not in raw and "<script" not in raw and "<link" not in raw:
+            return f'<div class="custom-html">{raw}</div>'
+        n[0] += 1
+        raw = re.sub(r'https?://(?:www\.)?sansebastianmartir\.es(?=/|")', "", raw)
+        name = f"/w/{(path.strip('/').replace('/', '__') or 'inicio')}-{n[0]}.html"
+        doc = ('<!doctype html><html lang="es"><head><meta charset="utf-8">'
+               '<meta name="viewport" content="width=device-width,initial-scale=1">'
+               '<base target="_top"><style>html,body{margin:0}</style></head><body>' + raw + "</body></html>")
+        WIDGETS.append((name, doc))
+        title = re.search(r"<title>(.*?)</title>", raw, flags=re.S)
+        t = esc(title.group(1).strip()) if title else "Contenido"
+        if "100vh" in raw or "100dvh" in raw:
+            return f'<iframe class="widget app" src="{name}" title="{t}"></iframe>'
+        return f'<iframe class="widget" src="{name}" title="{t}" loading="lazy" scrolling="no"></iframe>'
+    out, i, tag = [], 0, '<div class="custom-html">'
+    while True:
+        j = html.find(tag, i)
+        if j < 0:
+            out.append(html[i:])
+            break
+        out.append(html[i:j])
+        k, depth = j + len(tag), 1
+        for m in re.finditer(r"<div\b|</div>", html[k:]):
+            depth += 1 if m.group(0) == "<div" else -1
+            if depth == 0:
+                end = k + m.start()
+                break
+        else:
+            end = len(html)
+        out.append(rep(html[k:end]))
+        i = end + len("</div>")
+    return "".join(out)
+
+
 def first_heading(html):
     m = re.search(r"<h1[^>]*>(.*?)</h1>", html, flags=re.S)
     return re.sub(r"<[^>]+>", "", m.group(1)).strip() if m else ""
 
 
 def page_body(page, crumbs):
-    html = enhance(transform_forms(page["html"], page))
+    html = isolate_widgets(page["html"], page["final"])
+    html = enhance(transform_forms(html, page))
     title = page.get("title") or ""
     has_h1 = "<h1" in html
     is_custom = "custom-html" in html and len(re.sub(r"<[^>]+>", "", html)) < 200
@@ -236,7 +287,20 @@ def out_path(path):
     return os.path.join(OUT, p, "index.html") if p else os.path.join(OUT, "index.html")
 
 
+BASE = os.environ.get("BASE_PATH", SITE.get("base_path", "")).rstrip("/")
+
+
+def rebase(content):
+    if not BASE:
+        return content
+    content = re.sub(r'((?:href|src|action|data-link|content="0;url)=["\']?)/(?!/)', r"\1" + BASE + "/", content)
+    content = re.sub(r'url=/(?!/)', "url=" + BASE + "/", content)
+    content = content.replace('"/tv-grande"', f'"{BASE}/tv-grande"').replace('"/tv-movil"', f'"{BASE}/tv-movil"')
+    return content
+
+
 def write(path, content):
+    content = rebase(content)
     fp = out_path(path)
     os.makedirs(os.path.dirname(fp), exist_ok=True)
     with open(fp, "w", encoding="utf-8") as f:
@@ -357,6 +421,11 @@ def main():
             written.add(src)
 
     write("/", home())
+    for name, doc in WIDGETS:
+        fp = os.path.join(OUT, name.lstrip("/"))
+        os.makedirs(os.path.dirname(fp), exist_ok=True)
+        with open(fp, "w", encoding="utf-8") as f:
+            f.write(rebase(doc))
     gracias = ('<div class="page-hero"></div><article class="prose" style="text-align:center">'
                '<h1>¡Gracias!</h1><p>Hemos recibido tu mensaje. Te responderemos lo antes posible.</p>'
                '<p><a class="btn" href="/">Volver al inicio</a></p></article>')
