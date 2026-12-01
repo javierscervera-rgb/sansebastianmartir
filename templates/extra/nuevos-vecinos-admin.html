@@ -1,0 +1,52 @@
+<div class="page-hero"></div>
+<section class="nv nv-adm" id="nva" data-endpoint="{{endpoint}}" data-mapa="/nuevos-vecinos/mapa.svg?v={{v}}" data-datos="/nuevos-vecinos/manzanas.json?v={{v}}">
+ <div class="nv-cab"><h1>Nuevos vecinos · administración</h1></div>
+
+ <form class="form nv-login" id="nva-login">
+  <label for="nva-clave">Clave</label>
+  <input id="nva-clave" type="password" autocomplete="current-password" required>
+  <p class="nv-error" id="nva-err-login" hidden></p>
+  <button type="submit">Entrar</button>
+ </form>
+
+ <div id="nva-app" hidden>
+  <div class="nv-stats" id="nva-stats"></div>
+  <div class="nv-zona">
+   <div class="nv-map" id="nva-mapa"></div>
+   <aside class="nv-panel">
+    <div class="nv-btns" style="margin:0">
+     <button type="button" class="nv-mini" id="nva-recargar">↻ Actualizar</button>
+     <label class="nv-mini" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="nva-numeros"> Ver números</label>
+     <a class="nv-mini" id="nva-hoja" target="_blank" rel="noopener" style="text-decoration:none">Abrir hoja</a>
+    </div>
+    <div id="nva-edicion" class="nv-edicion" hidden></div>
+    <div id="nva-info"><p class="form-note" style="margin:0">Pulsa una zona naranja o verde para ver quién la cubre. Pulsa una zona sin color para ver o corregir su estimación de viviendas.</p></div>
+    <div class="nv-leyenda">
+     <span><i class="nv-pt v"></i> Alguien vive aquí</span>
+     <span><i class="nv-pt n"></i> Alguien lo va a buzonear</span>
+    </div>
+   </aside>
+  </div>
+  <div class="nv-tabla-wrap"><table class="nv-tabla" id="nva-tabla"></table></div>
+ </div>
+
+ <dialog class="nv-dlg" id="nva-dlg">
+  <form class="form" method="dialog" id="nva-form">
+   <h3 style="margin:0">Editar registro</h3>
+   <label>Nombre<input name="nombre"></label>
+   <label>Apellidos<input name="apellidos"></label>
+   <label>Dirección<input name="direccion"></label>
+   <label>Teléfono<input name="telefono"></label>
+   <label>Notas<textarea name="notas" style="min-height:70px"></textarea></label>
+   <p class="nv-error" id="nva-err-dlg" hidden></p>
+   <div class="nv-btns">
+    <button type="submit" value="guardar">Guardar</button>
+    <button type="button" class="nv-mini" id="nva-zonas">Editar zonas en el mapa</button>
+    <button type="button" class="nv-mini" value="cancelar" id="nva-cancelar">Cancelar</button>
+   </div>
+  </form>
+ </dialog>
+</section>
+<link rel="stylesheet" href="/nuevos-vecinos/nv.css?v={{v}}">
+<script src="/nuevos-vecinos/nv-mapa.js?v={{v}}" defer></script>
+<script src="/nuevos-vecinos/nv-admin.js?v={{v}}" defer></script>

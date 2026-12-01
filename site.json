@@ -9,7 +9,8 @@
   "forms": {
     "action": "https://formsubmit.co/secretaria@sansebastianmartir.es",
     "macroboda_endpoint": "https://script.google.com/macros/s/AKfycbwJY8aYVnBlQoYK2I7vdqHiknw83Jf9y3zPwOWnar5eBqxvrjvFObzQtOz_A3coCXAi/exec",
-    "macroboda_sheet": "https://docs.google.com/spreadsheets/d/1x_i6Q-B_bGTockGO6oOTF7VXLkgi0HaxoUqfg-7mmhw/edit"
+    "macroboda_sheet": "https://docs.google.com/spreadsheets/d/1x_i6Q-B_bGTockGO6oOTF7VXLkgi0HaxoUqfg-7mmhw/edit",
+    "nuevos_vecinos_endpoint": ""
   },
   "contact": {
     "email": "sansebastianmartir@gmail.com",

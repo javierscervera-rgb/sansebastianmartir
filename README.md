@@ -13,6 +13,8 @@ Web estática de [sansebastianmartir.es](https://www.sansebastianmartir.es), mig
 | `assets/media/` | Imágenes y documentos descargados de la web antigua |
 | `static/` | CSS, JS, favicon |
 | `tools/build.py` | Genera la web en `_site/` |
+| `templates/extra/` | Páginas ocultas hechas a mano (p. ej. `/nuevos-vecinos`) |
+| `apps-script/` | Scripts de Google Sheets (ver `apps-script/LEEME.md`) |
 | `tools/crawl.py` | Importador de la web antigua (solo útil mientras siga en IONOS) |
 
 ## Editar contenidos

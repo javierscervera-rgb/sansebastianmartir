@@ -1,0 +1,89 @@
+<div class="page-hero"></div>
+<section class="nv" id="nv" data-endpoint="{{endpoint}}" data-mapa="/nuevos-vecinos/mapa.svg?v={{v}}" data-datos="/nuevos-vecinos/manzanas.json?v={{v}}">
+
+ <!-- PANTALLA 1 · registro -->
+ <div id="nv-p1">
+  <div class="nv-cab">
+   <h1>Nuevos vecinos</h1>
+   <p class="nv-sub">Ayúdanos a llegar a todos.</p>
+   <p>Desde la parroquia tenemos la ilusión de llegar a todos los vecinos de las zonas nuevas de la parroquia para felicitarles y enviarles información de nuestras actividades. Con la ayuda de todos podríamos conseguirlo, ¿nos ayudas?</p>
+   <p>Regístrate y luego selecciona los bloques de vivienda que podrías buzonear de nuestra parte.</p>
+   <p>Al terminar envía los datos, cuando tengamos las felicitaciones de navidad listas te avisaremos para que pases a buscarlas.</p>
+  </div>
+  <form class="form" id="nv-form" novalidate>
+   <div class="fila">
+    <div><label for="nv-nombre">Nombre</label><input id="nv-nombre" name="nombre" autocomplete="given-name" required maxlength="80"></div>
+    <div><label for="nv-apellidos">Apellidos</label><input id="nv-apellidos" name="apellidos" autocomplete="family-name" required maxlength="120"></div>
+   </div>
+   <div class="fila dir">
+    <div><label for="nv-calle">Calle</label><input id="nv-calle" name="calle" list="nv-calles" autocomplete="off" required maxlength="120" placeholder="Empieza a escribir…"></div>
+    <div><label for="nv-numero">Número</label><input id="nv-numero" name="numero" inputmode="numeric" required maxlength="10"></div>
+    <div><label for="nv-piso">Piso / puerta <span class="form-note">(opcional)</span></label><input id="nv-piso" name="piso" maxlength="30"></div>
+   </div>
+   <datalist id="nv-calles"></datalist>
+   <div class="fila">
+    <div><label for="nv-tel">Teléfono</label><input id="nv-tel" name="telefono" type="tel" autocomplete="tel" required maxlength="20" placeholder="600 000 000"></div>
+    <div></div>
+   </div>
+   <input type="text" name="web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <label class="check"><input type="checkbox" id="nv-ok" required> <span>Acepto que la Parroquia San Sebastián Mártir guarde estos datos solo para organizar este reparto y avisarme cuando estén listas las felicitaciones. Puedes pedir que los borremos cuando quieras en <a href="mailto:secretaria@sansebastianmartir.es">secretaria@sansebastianmartir.es</a>.</span></label>
+   <p class="nv-error" id="nv-err1" hidden></p>
+   <div class="nv-btns"><button type="submit" class="btn" id="nv-sig">Siguiente</button></div>
+  </form>
+ </div>
+
+ <!-- PANTALLA 2 · mapa -->
+ <div id="nv-p2" hidden>
+  <div class="nv-cab">
+   <h1>Nuevos vecinos</h1>
+   <p class="nv-sub">Selecciona los bloques que puedes buzonear.</p>
+   <p>Además de la zona en la que vives sería genial si pudieras buzonear otras casas. Pulsa sobre los bloques de viviendas que puedes hacer y luego al botón enviar.</p>
+  </div>
+  <div class="nv-zona">
+   <div class="nv-map" id="nv-mapa"></div>
+   <aside class="nv-panel">
+    <div class="nv-modo" role="group" aria-label="Qué marcar al pulsar">
+     <button type="button" data-modo="casa" aria-pressed="false"><span class="nv-pt v"></span>Mi casa</button>
+     <button type="button" data-modo="buz" aria-pressed="true"><span class="nv-pt n"></span>Para buzonear</button>
+    </div>
+    <p id="nv-ayuda" class="form-note" style="margin:0"></p>
+    <div class="nv-buscar"><input id="nv-ir" list="nv-calles" placeholder="Buscar una calle en el mapa"><button type="button" id="nv-ir-btn">Ir</button></div>
+    <div>
+     <h3>Tu casa</h3>
+     <ul class="nv-lista" id="nv-lista-casa"></ul>
+    </div>
+    <div>
+     <h3>Bloques que vas a buzonear</h3>
+     <ul class="nv-lista" id="nv-lista-buz"></ul>
+    </div>
+    <div class="nv-leyenda">
+     <span><i class="nv-pt v"></i> Donde vives</span>
+     <span><i class="nv-pt n"></i> Lo que vas a buzonear</span>
+     <span><i class="nv-pt v2"></i><i class="nv-pt n2"></i> Ya lo cubre otra persona</span>
+    </div>
+   </aside>
+  </div>
+  <div class="nv-barra">
+   <span class="nv-total" id="nv-total"></span>
+   <span class="nv-btns" style="margin:0">
+    <button type="button" class="btn ghost" id="nv-atras">Atrás</button>
+    <button type="button" class="btn" id="nv-enviar">Enviar</button>
+   </span>
+  </div>
+  <p class="nv-error" id="nv-err2" hidden></p>
+ </div>
+
+ <!-- PANTALLA 3 · gracias -->
+ <div id="nv-p3" class="nv-gracias" hidden>
+  <div class="nv-corazon" aria-hidden="true">♥</div>
+  <div class="nv-cab">
+   <h1>Nuevos vecinos</h1>
+   <p class="nv-sub">Muchísimas gracias.</p>
+   <p>En cuanto tengamos las felicitaciones listas te enviamos un mensaje para que vengas a buscarlas. Mil gracias!!!</p>
+  </div>
+  <p><a class="btn ghost" href="/">Ir a la web de la parroquia</a></p>
+ </div>
+</section>
+<link rel="stylesheet" href="/nuevos-vecinos/nv.css?v={{v}}">
+<script src="/nuevos-vecinos/nv-mapa.js?v={{v}}" defer></script>
+<script src="/nuevos-vecinos/nv.js?v={{v}}" defer></script>

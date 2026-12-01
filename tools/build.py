@@ -509,6 +509,29 @@ def optimize_media():
         shutil.copy2(s, d)
 
 
+# ---------------------------------------------------------------- páginas sueltas
+# Páginas ocultas (sin enlace en el menú ni en el sitemap) hechas a mano en templates/extra/.
+EXTRA_PAGES = [
+    ("/nuevos-vecinos", "nuevos-vecinos.html", "Nuevos vecinos",
+     "Ayúdanos a llegar a todos los vecinos de las zonas nuevas de la parroquia."),
+    ("/nuevos-vecinos/admin", "nuevos-vecinos-admin.html", "Nuevos vecinos · administración", ""),
+]
+
+
+def extra_pages():
+    import hashlib
+    d = os.path.join(ROOT, "static", "nuevos-vecinos")
+    h = hashlib.sha1()
+    for fn in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        h.update(open(os.path.join(d, fn), "rb").read())
+    v = h.hexdigest()[:8]
+    endpoint = SITE.get("forms", {}).get("nuevos_vecinos_endpoint", "")
+    for path, tpl, title, desc in EXTRA_PAGES:
+        body = open(os.path.join(ROOT, "templates", "extra", tpl), encoding="utf-8").read()
+        body = body.replace("{{endpoint}}", esc(endpoint)).replace("{{v}}", v)
+        write(path, layout(title, body, path, desc, extra_head='<meta name="robots" content="noindex,nofollow">'))
+
+
 # ---------------------------------------------------------------- main
 def main():
     if os.path.exists(OUT):
@@ -578,6 +601,7 @@ def main():
                '<h1>¡Gracias!</h1><p>Hemos recibido tu mensaje. Te responderemos lo antes posible.</p>'
                '<p><a class="btn" href="/">Volver al inicio</a></p></article>')
     write("/gracias", layout("Gracias", gracias, "/gracias"))
+    extra_pages()
     nf = ('<div class="page-hero"></div><article class="prose" style="text-align:center">'
           '<h1>Página no encontrada</h1><p>La página que buscas no existe o ha cambiado de dirección.</p>'
           '<p><a class="btn" href="/">Ir al inicio</a> <a class="btn ghost" href="/contacto">Contactar</a></p></article>')
