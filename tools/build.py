@@ -215,7 +215,7 @@ def enhance(html):
     # enlaces vacíos (iconos sin texto de la web antigua)
     html = re.sub(r'<a [^>]*>\s*</a>', "", html)
     # enlaces absolutos a la propia web -> relativos
-    html = re.sub(r'href="https?://(?:www\.)?sansebastianmartir\.es(/[^"]*)?"', lambda m: f'href="{m.group(1) or "/"}"', html)
+    html = re.sub(r'href="https?://(?:(?:www\.)?sansebastianmartir\.es|s842464786\.websitebuilder\.online)(/[^"]*)?"', lambda m: f'href="{m.group(1) or "/"}"', html)
     # navegación entre entradas del blog antiguo
     html = re.sub(r'<a href="([^"]+)"[^>]*>\s*<p>&lt; Entrada más antigua</p>\s*</a>', r'<a class="post-prev" href="\1">← Entrada anterior</a>', html)
     html = re.sub(r'<a href="([^"]+)"[^>]*>\s*<p>Entrada más reciente &gt;</p>\s*</a>', r'<a class="post-next" href="\1">Entrada siguiente →</a>', html)
@@ -242,7 +242,7 @@ def isolate_widgets(html, path):
         if "<style" not in raw and "<script" not in raw and "<link" not in raw:
             return f'<div class="custom-html">{raw}</div>'
         n[0] += 1
-        raw = re.sub(r'https?://(?:www\.)?sansebastianmartir\.es(?=/|")', "", raw)
+        raw = re.sub(r'https?://(?:(?:www\.)?sansebastianmartir\.es|s842464786\.websitebuilder\.online)(?=/|")', "", raw)
         name = f"/w/{(path.strip('/').replace('/', '__') or 'inicio')}-{n[0]}.html"
         doc = ('<!doctype html><html lang="es"><head><meta charset="utf-8">'
                '<meta name="viewport" content="width=device-width,initial-scale=1">'

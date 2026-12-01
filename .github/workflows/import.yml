@@ -32,13 +32,25 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install requests beautifulsoup4
+      - run: pip install requests beautifulsoup4 certifi
       - name: Apuntar el dominio al servidor antiguo (solo dentro de esta ejecución)
         if: ${{ inputs.ip != '' }}
         run: |
           echo "${{ inputs.ip }} www.sansebastianmartir.es sansebastianmartir.es" | sudo tee -a /etc/hosts
           curl -s -o /tmp/home.html -w "HTTP %{http_code}\n" https://www.sansebastianmartir.es/ || true
           grep -c dmContent /tmp/home.html || echo "AVISO: el servidor antiguo no devuelve la web de IONOS"
+      - name: Completar la cadena de certificados de la web antigua (verificación intacta)
+        run: |
+          HOST=$(python -c "from urllib.parse import urlparse; print(urlparse('${{ inputs.base }}').hostname)")
+          echo | openssl s_client -connect "$HOST:443" -servername "$HOST" 2>/dev/null | openssl x509 -outform PEM > /tmp/leaf.pem
+          AIA=$(openssl x509 -in /tmp/leaf.pem -noout -text | grep -A2 "Authority Information Access" | grep -o "CA Issuers - URI:[^ ]*" | sed 's/CA Issuers - URI://')
+          echo "Intermedio: $AIA"
+          cp "$(python -c 'import certifi; print(certifi.where())')" /tmp/ca.pem
+          if [ -n "$AIA" ]; then
+            curl -sSL "$AIA" -o /tmp/inter.der
+            (openssl x509 -inform DER -in /tmp/inter.der -outform PEM 2>/dev/null || openssl x509 -in /tmp/inter.der -outform PEM) >> /tmp/ca.pem
+          fi
+          echo "REQUESTS_CA_BUNDLE=/tmp/ca.pem" >> "$GITHUB_ENV"
       - name: Rastrear la web antigua y descargar imágenes
         run: |
           ARGS=""
