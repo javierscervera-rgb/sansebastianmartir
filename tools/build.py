@@ -61,6 +61,9 @@ def nav_html(current):
         else:
             cur = ' aria-current="page"' if it["href"] == current else ""
             items.append(f'<li><a href="{esc(it["href"])}"{cur}{ext(it["href"])}>{esc(it["label"])}</a></li>')
+    faq = "".join(f'<li><a href="{esc(h)}"{ext(h)}>{esc(l)}</a></li>' for l, h in SITE.get("faq", []))
+    if faq:
+        items.append(f'<li class="mobile-only"><details><summary>Preguntas</summary><ul>{faq}</ul></details></li>')
     return "<ul>" + "".join(items) + "</ul>"
 
 
@@ -203,6 +206,9 @@ def enhance(html):
     html = re.sub(r'(<a\b[^>]*?)\svalue="[^"]*"', r"\1", html)
     html = html.replace("Escriba su subtítulo aquí", "")
     html = re.sub(r"<p>\s*</p>", "", html)
+    # negritas pegadas al texto ("lleven<strong>5 años</strong>casados")
+    html = re.sub(r"(\w)<(strong|b)>", r"\1 <\2>", html)
+    html = re.sub(r"</(strong|b)>(\w)", r"</\1> \2", html)
     html = re.sub(r"<img(?![^>]*loading=)", '<img loading="lazy" decoding="async"', html)
     html = re.sub(r"<iframe(?![^>]*loading=)", '<iframe loading="lazy"', html)
     html = re.sub(r"<table", '<div class="table-wrap"><table', html).replace("</table>", "</table></div>")
@@ -272,9 +278,54 @@ def first_heading(html):
     return re.sub(r"<[^>]+>", "", m.group(1)).strip() if m else ""
 
 
+def banner_html(path, html):
+    b = SITE.get("banners", {}).get(path)
+    if not b:
+        return None, html
+    title = b.get("title")
+    if title:
+        html = re.sub(r"<h1([^>]*)>(.*?)</h1>", r"<h2\1>\2</h2>", html, count=1, flags=re.S)
+    else:
+        m = re.search(r"<h1[^>]*>(.*?)</h1>", html, flags=re.S)
+        title = re.sub(r"<[^>]+>", "", m.group(1)).strip() if m else ""
+        if m:
+            html = html.replace(m.group(0), "", 1)
+    sub = f'<p>{esc(b["sub"])}</p>' if b.get("sub") else ""
+    img = media(b["img"], b["img"])
+    cls = "page-banner low" if b.get("low") else "page-banner"
+    out = (f'<header class="{cls}"><img src="{esc(img)}" alt="" fetchpriority="high" decoding="async" '
+           f'style="object-position:{esc(b.get("pos", "center"))}"><div class="wrap"><h1>{esc(title)}</h1>{sub}</div></header>')
+    return out, html
+
+
+MACRO_FORM = """<form class="form" id="form-macroboda" action="{action}" method="POST" data-sheet="{endpoint}">
+<input type="hidden" name="_subject" value="Inscripción 4ª Macroboda">
+<input type="hidden" name="_next" value="{domain}/gracias">
+<input type="hidden" name="_template" value="table">
+<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<h3 style="margin-top:0">Formulario de inscripción</h3>
+<label for="mb1">Nombre y apellidos (contrayente 1)</label><input id="mb1" name="Nombre y apellidos (contrayente 1)" required autocomplete="name">
+<label for="mb2">Nombre y apellidos (contrayente 2)</label><input id="mb2" name="Nombre y apellidos (contrayente 2)" required>
+<label for="mb3">Teléfono</label><input id="mb3" type="tel" name="Teléfono" required autocomplete="tel">
+<label for="mb4">Correo electrónico</label><input id="mb4" type="email" name="Correo electrónico" required autocomplete="email">
+<label for="mb5">Localidad de residencia</label><input id="mb5" name="Localidad de residencia" required>
+<label for="mb6">Situación actual</label><select id="mb6" name="Situación actual" required><option value="">Elige una opción</option><option>Casados por lo civil</option><option>Viviendo juntos</option><option>Otra</option></select>
+<label for="mb7">Años de convivencia</label><input id="mb7" type="number" min="0" max="80" name="Años de convivencia" required>
+<label for="mb8">¿Quién está bautizado?</label><select id="mb8" name="¿Quién está bautizado?" required><option value="">Elige una opción</option><option>Los dos</option><option>Solo uno de los dos</option><option>Ninguno</option></select>
+<label for="mb9">Parroquia y localidad de bautismo</label><input id="mb9" name="Parroquia y localidad de bautismo">
+<label for="mb10">Comentarios</label><textarea id="mb10" name="Comentarios"></textarea>
+<button type="submit">Enviar inscripción</button>
+<p class="form-note">Tus datos solo se usarán para gestionar tu inscripción en la Macroboda.</p>
+<p class="form-ok" hidden>¡Gracias! Hemos recibido vuestra inscripción. Nos pondremos en contacto con vosotros.</p>
+</form>"""
+
+
 def page_body(page, crumbs):
     html = isolate_widgets(page["html"], page["final"])
     html = enhance(transform_forms(html, page))
+    html = html.replace("<!--FORM:macroboda-->", MACRO_FORM.format(
+        action=SITE["forms"]["action"], endpoint=SITE["forms"].get("macroboda_endpoint", ""), domain=DOMAIN))
+    banner, html = banner_html(page["final"], html)
     title = page.get("title") or ""
     has_h1 = "<h1" in html
     is_custom = "custom-html" in html and len(re.sub(r"<[^>]+>", "", html)) < 200
@@ -289,6 +340,10 @@ def page_body(page, crumbs):
     if crumbs:
         crumb = '<nav class="crumbs" aria-label="Migas"><a href="/">Inicio</a>' + "".join(
             f' / <a href="{esc(h)}">{esc(l)}</a>' for l, h in crumbs) + "</nav>"
+    if banner:
+        if crumb:
+            banner = banner.replace('<div class="wrap">', '<div class="wrap">' + crumb, 1)
+        return f'{banner}<article class="prose{wide}">{html}</article>'
     return f'<div class="page-hero"><div class="wrap">{crumb}</div></div><article class="prose{wide}">{head}{html}</article>'
 
 

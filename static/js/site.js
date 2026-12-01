@@ -90,6 +90,26 @@
     dlg.querySelectorAll("[data-close]").forEach(function (c) { c.addEventListener("click", function () { dlg.close(); }); });
   });
 
+  /* ---------- Formularios que guardan en Google Sheets ---------- */
+  document.querySelectorAll("form[data-sheet]").forEach(function (f) {
+    var url = f.getAttribute("data-sheet");
+    if (!url) return; // sin hoja configurada: se envía por correo (FormSubmit)
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (f.querySelector('[name="_honey"]').value) return;
+      var btn = f.querySelector('[type="submit"]');
+      btn.disabled = true; btn.textContent = "Enviando…";
+      var data = new URLSearchParams();
+      new FormData(f).forEach(function (v, k) { if (k.charAt(0) !== "_") data.append(k, v); });
+      fetch(url, { method: "POST", mode: "no-cors", body: data })
+        .then(function () {
+          f.querySelectorAll("input,select,textarea,label,button,h3,.form-note").forEach(function (el) { el.hidden = true; el.style.display = "none"; });
+          var ok = f.querySelector(".form-ok"); ok.hidden = false; ok.style.display = "";
+        })
+        .catch(function () { btn.disabled = false; btn.textContent = "Enviar inscripción"; alert("No se pudo enviar. Inténtalo de nuevo o llámanos al 916 51 02 58."); });
+    });
+  });
+
   /* ---------- Horario de invierno / verano (julio y agosto) ---------- */
   var mes = new Date().getMonth() + 1;
   var verano = mes === 7 || mes === 8;

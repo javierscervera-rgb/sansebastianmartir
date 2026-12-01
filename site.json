@@ -7,7 +7,9 @@
   "og_image": "/og.jpg",
   "news_sheet": "1ZLPpaRnMDkBUFZsOL1Y5GR9TTzO-Efuk7rp_e2xcrsA",
   "forms": {
-    "action": "https://formsubmit.co/secretaria@sansebastianmartir.es"
+    "action": "https://formsubmit.co/secretaria@sansebastianmartir.es",
+    "macroboda_endpoint": "",
+    "macroboda_sheet": "https://docs.google.com/spreadsheets/d/1x_i6Q-B_bGTockGO6oOTF7VXLkgi0HaxoUqfg-7mmhw/edit"
   },
   "contact": {
     "email": "sansebastianmartir@gmail.com",
@@ -107,5 +109,74 @@
     "/copia-de-inicio": "/",
     "/tour_historia": "/tour"
   },
-  "skip": []
+  "skip": [],
+  "banners": {
+    "/rosario-enfermos": {
+      "img": "125685-1920w.jpeg",
+      "pos": "center 45%"
+    },
+    "/catequesis": {
+      "img": "125342-1920w.jpeg",
+      "pos": "center 35%"
+    },
+    "/macroboda": {
+      "img": "123343-1920w.jpeg",
+      "pos": "center 55%",
+      "low": true,
+      "title": "Macroboda",
+      "sub": "Próxima celebración: 29 de agosto de 2027"
+    },
+    "/macroboda-form": {
+      "img": "123343-1920w.jpeg",
+      "pos": "center 55%",
+      "low": true,
+      "title": "Macroboda",
+      "sub": "Inscripción para la 4ª Macroboda"
+    },
+    "/macroboda-ayuda": {
+      "img": "123343-1920w.jpeg",
+      "pos": "center 55%",
+      "low": true,
+      "title": "Macroboda",
+      "sub": "¿Puedes echarnos una mano?"
+    }
+  },
+  "faq": [
+    [
+      "Hablar con un sacerdote",
+      "/contacto"
+    ],
+    [
+      "Apuntar a Catequesis",
+      "/catequesis"
+    ],
+    [
+      "Bautizar a mi hijo/a",
+      "/casarme/-bautizar-a-mi-hijo/a"
+    ],
+    [
+      "Para casarme / cursillos",
+      "/casarme/cursillos"
+    ],
+    [
+      "Saber de la Macroboda",
+      "/macroboda"
+    ],
+    [
+      "¿A qué hora hay misa?",
+      "/horarios"
+    ],
+    [
+      "¿Dónde está la Parroquia?",
+      "https://maps.app.goo.gl/XEVwLj4MDQFPa8386"
+    ],
+    [
+      "¿Dónde está el Centro Parroquial?",
+      "https://maps.app.goo.gl/gJ9fqDojBYBCo1Ya7"
+    ],
+    [
+      "Quisiera ayudar en algo",
+      "/ayúdanos"
+    ]
+  ]
 }
