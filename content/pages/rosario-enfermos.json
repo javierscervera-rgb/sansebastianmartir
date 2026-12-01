@@ -1,0 +1,17 @@
+{
+ "path": "/rosario-enfermos",
+ "requested": "/rosario-enfermos",
+ "final": "/rosario-enfermos",
+ "title": "Parroquia San Sebastián Mártir",
+ "description": "En San Sebastián de los Reyes desde hace más de 500 años para llevar la luz de Cristo a nuestro pueblo y al mundo entero.",
+ "og_image": "/assets/media/imagen-135-293081fc-1920w-756962.jpeg",
+ "backgrounds": [],
+ "forms": [
+  {
+   "subject": null
+  }
+ ],
+ "is_post": false,
+ "date": "",
+ "html": "<h1 id=\"1471354086\">¿Quieres que recemos por ti?</h1>\n<p>Todos los jueves rezamos el rosario ante el Santísimo, por todos los enfermos de la Parroquia. Si nos dejas aquí tus datos podemos rezar también por ti o por tus seres queridos. </p><p><br></p><p>La fuerza de la oración es impresionante.</p>\n  <h4 id=\"1754100418\">Formulario de contacto</h4> \n <h3 id=\"1826007611\">Envíanos un mensaje</h3> \n <form method=\"post\" id=\"1326100870\"> \n<p><label id=\"1653226823\" for=\"1177452198\">Nombre:</label> <input type=\"text\" name=\"dmform-0\" id=\"1177452198\"><input type=\"hidden\" name=\"label-dmform-0\" value=\"Name\" id=\"1227679268\"></p>\n<p><label id=\"1349785159\" for=\"1934746026\">Teléfono:</label> <input type=\"tel\" name=\"dmform-2\" id=\"1934746026\"><input type=\"hidden\" name=\"label-dmform-2\" value=\"Phone\" id=\"1969732727\"></p>\n<p><label id=\"1959336092\" for=\"1118005942\">Inteción por la que quieres que recemos</label> <textarea name=\"dmform-3\" id=\"1118005942\"></textarea> <input type=\"hidden\" name=\"label-dmform-3\" value=\"Inteción por la que quieres que recemos\" id=\"1488769608\"></p>\n<p><input type=\"submit\" name=\"submit\" value=\"Enviar\" id=\"1712629695\"></p>\n <input type=\"hidden\" name=\"dmformsendto\" value=\"O0wrseIfFLtxBiHEZYCcfYTnSmcVPy+GUHLfMO2dKTH9qzMEcmcbJEqpP9S3HElUZKiiOt24XmE=\" id=\"1305299479\"><input type=\"hidden\" name=\"action\" value=\"/_dm/s/rt/widgets/dmform.submit.jsp\" id=\"1902348034\"><input type=\"hidden\" name=\"dmformsubject\" id=\"1168242861\"><input type=\"hidden\" name=\"spreadsheetId\" value=\"1qAq3dMiM1eLh60qlhVKidT9w-lV_XLqzCJlpAtZFaMg\" id=\"1298540104\"><input type=\"hidden\" name=\"googleIntegrationUUID\" value=\"6a8c9afa3c1e4668a41779bcb3f5a9d6\" id=\"1042067818\"><input type=\"hidden\" name=\"dmformsubmitparams\" value=\"8mpKnCSiNQXK/d9M7IDrSxTMRsFZNSUHnbF7IQI2ttdOX/2wdOLRj5NjakHnvcHy43/YWQ+zg3CKsGBXqTfIR42+isJBr5JoFBrw0HaOW+flrPk0dwXvH03G65C+/Gue9sUsCP6+/NWshAgdwtpkXZ0ObxTNP7sZLTXWAQuRvVYJhl4lhOap+aQ5OjP8JzdS\"><input type=\"hidden\" name=\"page_uuid\" value=\"58390dc459354f39bc5b61045f52905e\"></form>"
+}

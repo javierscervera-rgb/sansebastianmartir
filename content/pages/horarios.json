@@ -1,0 +1,13 @@
+{
+ "path": "/horarios",
+ "requested": "/horarios",
+ "final": "/horarios",
+ "title": "Parroquia San Sebastián Mártir",
+ "description": "En San Sebastián de los Reyes desde hace más de 500 años para llevar la luz de Cristo a nuestro pueblo y al mundo entero.",
+ "og_image": "/assets/media/imagen-135-293081fc-1920w-756962.jpeg",
+ "backgrounds": [],
+ "forms": [],
+ "is_post": false,
+ "date": "",
+ "html": "<h1>Horarios de la Parroquia</h1> <p>pulsa para desplegar los menús</p>\n<div class=\"custom-html\">\n<meta/>\n<meta content=\"width=device-width, initial-scale=1.0\" name=\"viewport\"/>\n<title>Horarios - San Sebastián Mártir (28701)</title>\n<style>* {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n        html, body {\n            height: 100%;\n            width: 100%;\n            font-family: Arial, sans-serif;\n        }\n        iframe {\n            width: 100%;\n            height: 100vh;           /* Alto completo de la ventana */\n            border: none;\n            display: block;\n        }\n        /* Opcional: si quieres que crezca automáticamente según el contenido */\n        .container {\n            max-width: 100%;\n            margin: 0 auto;\n            overflow: hidden;\n        }</style>\n<div class=\"container\"> <iframe allowfullscreen=\"\" src=\"https://comunica.archimadrid.org/public/san-sebastian-martir/28701/schedule\" title=\"Horarios Públicos - San Sebastián Mártir\"></iframe>\n</div>\n<script>\n        // Script opcional para intentar ajustar la altura automáticamente\n        const iframe = document.querySelector('iframe');\n        function adjustIframeHeight() {\n            try {\n                // Si el sitio permite comunicación (postMessage), puedes mejorarlo\n                iframe.style.height = '100vh';\n            } catch(e) {}\n        }\n        window.addEventListener('load', adjustIframeHeight);\n        window.addEventListener('resize', adjustIframeHeight);\n                  </script>\n</div>"
+}
