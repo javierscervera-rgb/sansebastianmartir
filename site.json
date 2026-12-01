@@ -107,9 +107,12 @@
     "/tour_virtual": "/tour",
     "/home": "/",
     "/copia-de-inicio": "/",
-    "/tour_historia": "/tour"
+    "/tour_historia": "/tour",
+    "/horarios-de-verano": "/horariosverano"
   },
-  "skip": [],
+  "skip": [
+    "/gente"
+  ],
   "banners": {
     "/rosario-enfermos": {
       "img": "125685-1920w.jpeg",

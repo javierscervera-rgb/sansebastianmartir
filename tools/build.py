@@ -549,7 +549,8 @@ def main():
         if title in ("", SITE["name"]):
             m = re.search(r"<h[1-4][^>]*>(.*?)</h[1-4]>", p["html"], flags=re.S)
             title = re.sub(r"<[^>]+>|\s+", " ", m.group(1)).strip().capitalize() if m else title
-        write(path, layout(title, body, path, p.get("description"), p.get("og_image")))
+        robots = '<meta name="robots" content="noindex">' if p.get("hidden") else ""
+        write(path, layout(title, body, path, p.get("description"), p.get("og_image"), extra_head=robots))
         written.add(path)
         if not p.get("hidden"):
             urls.append(path)
