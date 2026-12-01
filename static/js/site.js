@@ -1,15 +1,76 @@
-/* Parroquia San Sebastián Mártir — JS mínimo (portada: pestañas, horarios y noticias) */
+/* Parroquia San Sebastián Mártir — JS ligero: animaciones, carruseles, pestañas, ubicación y noticias */
 (function () {
   "use strict";
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Pestañas accesibles */
+  /* ---------- Aparición al hacer scroll ---------- */
+  function reveal(root) {
+    var sel = [
+      ".prose > *:not(.page-hero)", ".section-title", ".card", ".sched .box", ".faq a",
+      ".cta", ".hero-card", ".news .noticia", ".post-card", ".site-footer .footer-grid > div"
+    ].join(",");
+    var els = (root || document).querySelectorAll(sel);
+    if (reduce || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    els.forEach(function (el) {
+      if (el.classList.contains("rv")) return;
+      // retraso escalonado entre hermanos de la misma rejilla
+      var sibs = el.parentElement ? Array.prototype.filter.call(el.parentElement.children, function (c) { return c.matches(sel); }) : [];
+      var i = sibs.indexOf(el);
+      if (i > 0 && sibs.length > 1 && !el.parentElement.classList.contains("prose")) el.style.transitionDelay = Math.min(i, 6) * 70 + "ms";
+      el.classList.add("rv");
+      io.observe(el);
+    });
+  }
+  /* Iconos de accesos rápidos: aparecen uno tras otro */
+  var quick = document.querySelectorAll(".quick a");
+  quick.forEach(function (a, i) { a.style.animationDelay = (reduce ? 0 : 120 + i * 60) + "ms"; a.classList.add("pop"); });
+  reveal();
+
+  /* ---------- Carruseles (móvil): puntos indicadores ---------- */
+  function dots(track) {
+    if (track.nextElementSibling && track.nextElementSibling.classList.contains("dots")) track.nextElementSibling.remove();
+    var items = Array.prototype.filter.call(track.children, function (c) { return c.offsetParent !== null && c.id !== "noticias-estado"; });
+    if (items.length < 2) return;
+    var nav = document.createElement("div");
+    nav.className = "dots";
+    nav.setAttribute("aria-hidden", "true");
+    items.forEach(function (it, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.tabIndex = -1;
+      b.addEventListener("click", function () { track.scrollTo({ left: it.offsetLeft - track.offsetLeft - 20, behavior: reduce ? "auto" : "smooth" }); });
+      nav.appendChild(b);
+    });
+    track.after(nav);
+    function upd() {
+      var c = track.scrollLeft + track.clientWidth / 2, best = 0, bd = 1e9;
+      items.forEach(function (it, i) {
+        var m = it.offsetLeft - track.offsetLeft + it.offsetWidth / 2, d = Math.abs(m - c);
+        if (d < bd) { bd = d; best = i; }
+      });
+      Array.prototype.forEach.call(nav.children, function (d, i) { d.classList.toggle("on", i === best); });
+    }
+    track.addEventListener("scroll", upd, { passive: true });
+    upd();
+  }
+  window.__dots = dots;
+  document.querySelectorAll(".carousel").forEach(dots);
+
+  /* ---------- Pestañas ---------- */
   var tabs = document.querySelectorAll('[role="tab"]');
   tabs.forEach(function (tab) {
     tab.addEventListener("click", function () {
       tabs.forEach(function (t) {
         var on = t === tab;
         t.setAttribute("aria-selected", on);
-        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+        var p = document.getElementById(t.getAttribute("aria-controls"));
+        p.hidden = !on;
+        if (on) { reveal(p); p.querySelectorAll(".carousel").forEach(dots); }
       });
       if (history.replaceState) history.replaceState(null, "", "#" + tab.id.replace("tab-", ""));
     });
@@ -18,7 +79,16 @@
   var initial = h && document.getElementById("tab-" + h);
   if (initial) initial.click();
 
-  /* Horario de invierno / verano (julio y agosto) */
+  /* ---------- Selector de ubicación ---------- */
+  document.querySelectorAll("[data-dialog]").forEach(function (btn) {
+    var dlg = document.getElementById(btn.getAttribute("data-dialog"));
+    if (!dlg || !dlg.showModal) return;
+    btn.addEventListener("click", function (e) { e.preventDefault(); dlg.showModal(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.querySelectorAll("[data-close]").forEach(function (c) { c.addEventListener("click", function () { dlg.close(); }); });
+  });
+
+  /* ---------- Horario de invierno / verano (julio y agosto) ---------- */
   var mes = new Date().getMonth() + 1;
   var verano = mes === 7 || mes === 8;
   document.querySelectorAll("[data-season]").forEach(function (el) {
@@ -29,12 +99,14 @@
     ? "Mostrando horario de verano (julio y agosto)."
     : "Mostrando horario de invierno. En julio y agosto se aplica el horario de verano.";
 
-  /* Noticias desde Google Sheets (misma hoja que la web anterior) */
+  /* ---------- Noticias desde Google Sheets ---------- */
   var cont = document.getElementById("noticias-contenedor");
   if (!cont) return;
   var SHEET_ID = cont.getAttribute("data-sheet");
   var RANGO = cont.getAttribute("data-range") || "A2:G5";
   var DESTINO = cont.getAttribute("data-link") || "/noticias";
+  var MAX = parseInt(cont.getAttribute("data-max") || "4", 10);
+  var FULL = cont.hasAttribute("data-full");
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -49,23 +121,30 @@
     return v;
   }
   function estado(msg) { cont.innerHTML = '<div id="noticias-estado">' + msg + "</div>"; }
+  function val(c, i) { return c[i] && c[i].v != null ? String(c[i].v) : ""; }
 
   window.gsheetCallback = function (resp) {
     try {
-      var filas = (resp && resp.table && resp.table.rows) || [];
+      var filas = ((resp && resp.table && resp.table.rows) || []).filter(function (f) {
+        var c = f.c || []; return val(c, 1) || val(c, 2) || val(c, 6);
+      });
+      filas = filas.slice(-MAX).reverse();
       cont.innerHTML = "";
-      filas.slice().reverse().forEach(function (fila) {
+      filas.forEach(function (fila) {
         var c = fila.c || [];
-        var titulo = c[1] && c[1].v ? c[1].v : "";
-        var desc = c[2] && c[2].v ? c[2].v : "";
-        var img = imagenDrive(c[6] && c[6].v ? c[6].v : "");
-        if (!titulo && !desc && !img) return;
+        var titulo = val(c, 1), desc = val(c, 2), cuerpo = val(c, 3), btnTxt = val(c, 4), btnUrl = val(c, 5);
+        var img = imagenDrive(val(c, 6));
+        var link = FULL ? (btnUrl || "") : DESTINO;
         var el = document.createElement("article");
         el.className = "noticia";
+        var media = img ? '<img src="' + esc(img) + '" alt="" loading="lazy" decoding="async">' : "";
         el.innerHTML =
-          '<a class="noticia-img" href="' + DESTINO + '" aria-label="' + esc(titulo) + '">' +
-          (img ? '<img src="' + esc(img) + '" alt="' + esc(titulo) + '" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block">' : "") +
-          '</a><div class="noticia-texto"><p>' + esc(titulo) + "</p><p>" + esc(desc) + "</p></div>";
+          (link ? '<a class="noticia-img" href="' + esc(link) + '" aria-label="' + esc(titulo) + '">' + media + "</a>" : '<div class="noticia-img">' + media + "</div>") +
+          '<div class="noticia-texto"><h3>' + esc(titulo) + "</h3>" +
+          (desc ? "<p>" + esc(desc) + "</p>" : "") +
+          (FULL && cuerpo ? "<details><summary>Leer más</summary><p>" + esc(cuerpo).replace(/\n/g, "<br>") + "</p></details>" : "") +
+          (FULL && btnTxt && btnUrl ? '<a class="btn small" href="' + esc(btnUrl) + '">' + esc(btnTxt) + "</a>" : "") +
+          "</div>";
         var im = el.querySelector("img");
         if (im) {
           var intentos = 0;
@@ -77,6 +156,8 @@
         cont.appendChild(el);
       });
       if (!cont.children.length) estado("No hay noticias en este momento.");
+      reveal(cont.parentElement);
+      if (cont.classList.contains("carousel")) dots(cont);
     } catch (e) { estado("No se pudieron mostrar las noticias."); }
   };
   var s = document.createElement("script");

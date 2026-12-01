@@ -11,7 +11,7 @@
     <a href="{{noticias}}" target="_blank" rel="noopener">{{icon:news}}Recibe noticias</a>
     <a href="tel:+34916510258">{{icon:phone}}Llámanos</a>
     <a href="/tour">{{icon:tour}}Tour virtual</a>
-    <a href="{{map_home}}" target="_blank" rel="noopener">{{icon:map}}Ubicación</a>
+    <a href="{{map_parroquia}}" data-dialog="ubicacion" target="_blank" rel="noopener">{{icon:map}}Ubicación</a>
     <a href="mailto:{{email}}">{{icon:mail}}Escríbenos</a>
     <a href="{{whatsapp}}" target="_blank" rel="noopener">{{icon:chat}}WhatsApp</a>
     <a href="{{instagram}}" target="_blank" rel="noopener">{{icon:instagram}}Instagram</a>
@@ -22,7 +22,7 @@
 <section class="section">
   <div class="wrap">
     <h2 class="section-title">Destacados</h2>
-    <div class="cards">
+    <div class="cards carousel">
       <a class="card" href="https://www.alphaensanse.es/me-quiero-apuntar" target="_blank" rel="noopener">
         <img src="{{media:IMG_5168-1920w.jpeg|}}" alt="Inscripciones Alpha 2027" loading="lazy" decoding="async" width="800" height="600">
         <div class="card-body"><h3>Inscripciones Alpha 2027</h3><p>¿Y si te haces grandes preguntas? Comienza el martes 12 de enero de 2027 a las 21:00 h.</p><span class="more">Apúntate →</span></div>
@@ -48,7 +48,7 @@
     </div>
 
     <div class="panel" role="tabpanel" id="noticias" aria-labelledby="tab-noticias">
-      <div class="news" id="noticias-contenedor" data-sheet="{{sheet}}" data-range="A2:G5" data-link="/noticias">
+      <div class="news carousel" id="noticias-contenedor" data-sheet="{{sheet}}" data-range="A2:G5" data-max="4" data-link="/noticias">
         <div id="noticias-estado">Cargando noticias…</div>
       </div>
       <p style="text-align:center;margin-top:24px"><a class="btn ghost" href="/noticias">Ver todas las noticias</a></p>
@@ -149,3 +149,13 @@
     </div>
   </div>
 </section>
+
+<dialog id="ubicacion" class="dlg" aria-labelledby="ubicacion-t">
+  <h2 id="ubicacion-t">¿A dónde quieres ir?</h2>
+  <p>Elige y te abrimos la ubicación en el mapa.</p>
+  <div class="dlg-options">
+    <a href="{{map_parroquia}}" target="_blank" rel="noopener" data-close>{{icon:map}}<span><strong>La Parroquia</strong><small>Ver en el mapa</small></span></a>
+    <a href="{{map_centro}}" target="_blank" rel="noopener" data-close>{{icon:map}}<span><strong>Centro Parroquial</strong><small>Ver en el mapa</small></span></a>
+  </div>
+  <button type="button" class="dlg-close" data-close aria-label="Cerrar">×</button>
+</dialog>

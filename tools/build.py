@@ -95,7 +95,7 @@ def layout(title, body, path="/", description="", image="", extra_head="", body_
 <meta property="og:image" content="{esc(og)}">
 <meta property="og:url" content="{esc(canonical)}">
 <meta name="theme-color" content="#7a0006">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/site.css?v={SITE['_v']}">
 {extra_head}
@@ -104,7 +104,7 @@ def layout(title, body, path="/", description="", image="", extra_head="", body_
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="site-header">
  <div class="wrap">
-  <a class="brand" href="/"><span class="brand-mark">S</span><span><strong>Parroquia San Sebastián Mártir</strong><small>San Sebastián de los Reyes, Madrid</small></span></a>
+  <a class="brand" href="/"><img class="brand-logo" src="/img/logo-96.png" alt="" width="44" height="44"><span><strong>Parroquia San Sebastián Mártir</strong><small>San Sebastián de los Reyes, Madrid</small></span></a>
   <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
   <label for="nav-toggle" class="menu-btn" aria-label="Abrir menú"><span></span></label>
   <nav class="nav" aria-label="Principal">{nav_html(path)}</nav>
@@ -126,7 +126,6 @@ def layout(title, body, path="/", description="", image="", extra_head="", body_
     <ul>
      <li><a href="tel:+34916510258">916 51 02 58</a></li>
      <li><a href="tel:+34644706354">644 70 63 54</a></li>
-     <li><a href="mailto:{c['email']}">{c['email']}</a></li>
      <li><a href="mailto:{c['email2']}">{c['email2']}</a></li>
     </ul>
    </div>
@@ -151,6 +150,7 @@ def layout(title, body, path="/", description="", image="", extra_head="", body_
   <div class="legal"><span>© {date.today().year} Parroquia San Sebastián Mártir</span><span>Esta web no utiliza cookies de seguimiento.</span></div>
  </div>
 </footer>
+<script src="/js/site.js?v={SITE['_v']}" defer></script>
 <script>document.querySelectorAll("iframe.widget:not(.app)").forEach(function(f){{function fit(){{try{{var d=f.contentDocument;if(d&&d.body){{f.style.height=Math.max(d.body.scrollHeight,d.documentElement.scrollHeight)+"px"}}}}catch(e){{}}}}f.addEventListener("load",function(){{fit();try{{new ResizeObserver(fit).observe(f.contentDocument.body)}}catch(e){{}}setTimeout(fit,1000)}})}})</script>
 </body>
 </html>
@@ -210,6 +210,13 @@ def enhance(html):
     html = re.sub(r'<a [^>]*>\s*</a>', "", html)
     # enlaces absolutos a la propia web -> relativos
     html = re.sub(r'href="https?://(?:www\.)?sansebastianmartir\.es(/[^"]*)?"', lambda m: f'href="{m.group(1) or "/"}"', html)
+    # navegación entre entradas del blog antiguo
+    html = re.sub(r'<a href="([^"]+)"[^>]*>\s*<p>&lt; Entrada más antigua</p>\s*</a>', r'<a class="post-prev" href="\1">← Entrada anterior</a>', html)
+    html = re.sub(r'<a href="([^"]+)"[^>]*>\s*<p>Entrada más reciente &gt;</p>\s*</a>', r'<a class="post-next" href="\1">Entrada siguiente →</a>', html)
+    html = re.sub(r'((?:<a class="post-(?:prev|next)"[^>]*>[^<]*</a>\s*)+)', r'<nav class="post-nav">\1</nav>', html)
+    # botones sueltos (uno o varios seguidos) en una fila; en móvil van centrados
+    html = re.sub(r"<p>\s*(<a [^>]*class=\"btn\"[^>]*>.*?</a>)\s*</p>", r"\1", html, flags=re.S)
+    html = re.sub(r'((?:<a [^>]*class="btn"[^>]*>[^<]*</a>\s*)+)', lambda m: '<div class="btn-row">' + re.sub(r"\s{2,}", " ", m.group(1)).strip() + "</div>", html)
     # nuevas pestañas seguras
     html = re.sub(r'target="_blank"(?![^>]*rel=)', 'target="_blank" rel="noopener"', html)
     return html
@@ -335,10 +342,82 @@ def home():
     for k, v in SITE["contact"].items():
         tpl = tpl.replace("{{" + k + "}}", v)
     tpl = tpl.replace("{{sheet}}", SITE["news_sheet"])
-    script = f'<script src="/js/site.js?v={SITE["_v"]}" defer></script>'
+    script = ""
     hero = media("IMG_5803-1920w.png", "")
     pre = f'<link rel="preload" as="image" href="{hero}">' if hero else ""
     return layout("", tpl, "/", extra_head=pre + script, body_class="home")
+
+
+# ---------------------------------------------------------------- noticias
+def ordered_posts(pages):
+    """Entradas del blog antiguo (sin las fichas del tour), de más reciente a más antigua,
+    siguiendo los enlaces «Entrada más antigua» que tenía cada una."""
+    by = {p["final"]: p for p in pages}
+    older = {}
+    for p in pages:
+        m = re.search(r'<a href="([^"]+)"[^>]*>\s*<p>&lt; Entrada más antigua', p["html"])
+        if m:
+            older[p["final"]] = m.group(1).rstrip("/")
+    has_newer = set(older.values())
+    chain, seen = [], set()
+    for start in [k for k in older if k not in has_newer] + list(by):
+        cur = start
+        while cur and cur in by and cur not in seen:
+            seen.add(cur)
+            chain.append(by[cur])
+            cur = older.get(cur)
+    is_tour = lambda p: re.match(r"^/(\d|-sagrario)", p["final"])
+    return [p for p in chain if p.get("is_post") and not is_tour(p)]
+
+
+def post_card(p):
+    title = (p.get("title") or "").strip()
+    if title.isupper():
+        title = title.capitalize()
+    img = p.get("og_image") or ""
+    m = re.search(r"<p>(.*?)</p>", p["html"], flags=re.S)
+    txt = re.sub(r"<[^>]+>|\s+", " ", m.group(1)).strip() if m else ""
+    if len(txt) > 130:
+        txt = txt[:127].rsplit(" ", 1)[0] + "…"
+    pic = f'<img src="{esc(img)}" alt="" loading="lazy" decoding="async">' if img else ""
+    return (f'<a class="post-card" href="{esc(p["final"])}">{pic}'
+            f'<span><strong>{esc(title)}</strong><small>{esc(txt)}</small></span></a>')
+
+
+def noticias(pages):
+    posts = "".join(post_card(p) for p in ordered_posts(pages))
+    c = SITE["contact"]
+    destacados = [
+        ("/cristo", "photo-2025-04-04-11-50-51-6ec39180-1920w.jpg", "Fiestas del Cristo", "Fiestas del Santísimo Cristo de los Remedios"),
+        ("/catequesis", "2-8e4eb9e0-1920w.jpg", "Inscripciones a Catequesis", "Comunión y Confirmación"),
+        ("https://www.alphaensanse.es/me-quiero-apuntar", "PHOTO-2026-07-17-13-12-27-1920w.jpg", "Inscripciones Alpha 2027", "¿Y si te haces grandes preguntas?"),
+        ("/verano-con-el", "118292-1920w.jpeg", "Un verano con Él", "Recursos para vivir un verano cristiano"),
+        ("/ayúdanos", "116568-1920w.jpeg", "¡Ayúdanos!", "La parroquia necesita tu ayuda"),
+        ("/confesion", "125685-1920w.jpeg", "¿Te quieres confesar?", "Recursos y ayudas para recibir el sacramento"),
+    ]
+    cards = "".join(
+        f'<a class="card" href="{esc(h)}"{ext(h)}><img src="{esc(media(i))}" alt="" loading="lazy" decoding="async">'
+        f'<div class="card-body"><h3>{esc(t)}</h3><p>{esc(d)}</p></div></a>' for h, i, t, d in destacados)
+    body = f"""<div class="page-hero news-hero"><div class="wrap">
+<span class="eyebrow">Actualidad parroquial</span>
+<h1>Noticias</h1>
+<p class="lead">Lo que está pasando en la Parroquia: convocatorias, celebraciones y actividades.</p>
+<div class="btn-row"><a class="btn" href="{esc(c['noticias'])}" target="_blank" rel="noopener">Recibir noticias por WhatsApp</a></div>
+</div></div>
+<section class="section tight"><div class="wrap">
+<h2 class="section-title">Últimas noticias</h2>
+<div class="news news-full" id="noticias-contenedor" data-sheet="{SITE['news_sheet']}" data-range="A2:G200" data-max="12" data-full>
+<div id="noticias-estado">Cargando noticias…</div></div>
+</div></section>
+<section class="section alt tight"><div class="wrap">
+<h2 class="section-title">Destacados</h2>
+<div class="cards carousel">{cards}</div>
+</div></section>
+<section class="section tight"><div class="wrap">
+<h2 class="section-title">Archivo de noticias</h2>
+<div class="post-list">{posts}</div>
+</div></section>"""
+    return layout("Noticias", body, "/noticias", "Noticias y actividades de la Parroquia San Sebastián Mártir")
 
 
 # ---------------------------------------------------------------- imágenes
@@ -380,7 +459,9 @@ def main():
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
-    SITE["_v"] = str(abs(hash(open(os.path.join(ROOT, "static", "css", "site.css")).read())) % 10**6)
+    import hashlib
+    SITE["_v"] = hashlib.sha1((open(os.path.join(ROOT, "static", "css", "site.css")).read()
+                               + open(os.path.join(ROOT, "static", "js", "site.js")).read()).encode()).hexdigest()[:8]
     shutil.copytree(os.path.join(ROOT, "static"), OUT, dirs_exist_ok=True)
     optimize_media()
 
@@ -430,6 +511,7 @@ def main():
             written.add(src)
 
     write("/", home())
+    write("/noticias", noticias(pages))
     for name, doc in WIDGETS:
         fp = os.path.join(OUT, name.lstrip("/"))
         os.makedirs(os.path.dirname(fp), exist_ok=True)
