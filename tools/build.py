@@ -275,6 +275,9 @@ def page_body(page, crumbs):
     head = ""
     if not has_h1 and title and title != SITE["name"]:
         head = f"<h1>{esc(title)}</h1>"
+    elif not has_h1:
+        # sin título propio: el primer encabezado pasa a ser el título de la página
+        html = re.sub(r"<h([2-4])([^>]*)>(.*?)</h\1>", lambda m: f"<h1{m.group(2)}>{m.group(3)}</h1>", html, count=1, flags=re.S)
     crumb = ""
     if crumbs:
         crumb = '<nav class="crumbs" aria-label="Migas"><a href="/">Inicio</a>' + "".join(
@@ -403,7 +406,13 @@ def main():
             body = open(override, encoding="utf-8").read()
         else:
             body = page_body(p, crumbs_for(path))
-        title = p.get("title") or first_heading(p["html"])
+        title = p.get("title") or ""
+        navl = {c["href"].lower(): c["label"] for it in SITE["nav"] for c in it.get("children", []) + [it] if c.get("href")}
+        if title in ("", SITE["name"]) and path.lower() in navl:
+            title = navl[path.lower()]
+        if title in ("", SITE["name"]):
+            m = re.search(r"<h[1-4][^>]*>(.*?)</h[1-4]>", p["html"], flags=re.S)
+            title = re.sub(r"<[^>]+>|\s+", " ", m.group(1)).strip().capitalize() if m else title
         write(path, layout(title, body, path, p.get("description"), p.get("og_image")))
         written.add(path)
         urls.append(path)
