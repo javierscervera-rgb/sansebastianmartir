@@ -103,7 +103,9 @@
     "/26-capilla-del-centro-parroquial": "/26-oratorio-del-centro-parroquial",
     "/tourvirtual": "/tour",
     "/tour_virtual": "/tour",
-    "/home": "/"
+    "/home": "/",
+    "/copia-de-inicio": "/",
+    "/tour_historia": "/tour"
   },
   "skip": []
 }
