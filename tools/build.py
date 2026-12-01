@@ -63,7 +63,7 @@ def nav_html(current):
             items.append(f'<li><a href="{esc(it["href"])}"{cur}{ext(it["href"])}>{esc(it["label"])}</a></li>')
     faq = "".join(f'<li><a href="{esc(h)}"{ext(h)}>{esc(l)}</a></li>' for l, h in SITE.get("faq", []))
     if faq:
-        items.append(f'<li class="mobile-only"><details><summary>Preguntas</summary><ul>{faq}</ul></details></li>')
+        items.insert(0, f'<li class="mobile-only nav-faq"><details><summary>❓ Preguntas frecuentes</summary><ul>{faq}</ul></details></li>')
     return "<ul>" + "".join(items) + "</ul>"
 
 

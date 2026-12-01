@@ -293,3 +293,13 @@ main{display:block}
 /* ===== Menú: Preguntas solo en móvil ===== */
 .mobile-only{display:none}
 @media (max-width:960px){.mobile-only{display:block}}
+/* Menú móvil: Preguntas arriba y destacado */
+@media (max-width:960px){
+  .nav-faq{margin:4px 0 10px}
+  .nav-faq details{background:var(--granate-50);border:1.5px solid var(--granate);border-radius:14px;overflow:hidden}
+  .nav-faq summary{background:var(--granate);color:#fff;font-weight:700;border-radius:0;padding:12px 14px}
+  .nav-faq summary:hover{background:var(--granate-2);color:#fff}
+  .nav-faq details ul{padding:6px 8px 8px}
+  .nav-faq details a{color:var(--granate);font-weight:600}
+  .nav-faq details a:hover{background:#fff}
+}
