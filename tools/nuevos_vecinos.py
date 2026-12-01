@@ -34,6 +34,9 @@ PERSONAS_POR_VIVIENDA = 2.5
 
 
 def estimar(m, bs, locs):
+    nonloc = sum(1 for l in locs if l["categoria"] in NONRES_CAT)
+    # edificios con nombre propio (oficinas, sedes, colegios…) indican uso no residencial
+    nombrados = sum(1 for b in bs if b.get("nombre") and not re.search(r"resid|vivienda|urbaniz", b["nombre"], re.I))
     if m["tipo"] != "manzana" or m["uso"] in ("zona verde", "no urbanizado"):
         return None
     if m["uso"] == "comercial":
@@ -46,7 +49,7 @@ def estimar(m, bs, locs):
     for b in bs:
         t, a = b["tipo"], b["area_m2"]
         pl = int(b["plantas"]) if str(b["plantas"] or "").isdigit() else None
-        if t in NONRES:
+        if t in NONRES or (t == "yes" and b.get("nombre") and not re.search(r"resid|vivienda|urbaniz", b["nombre"], re.I)):
             nonb += a
             continue
         if t == "roof":
@@ -55,14 +58,14 @@ def estimar(m, bs, locs):
             viv += max(1, 1 if a < 200 else round(a / 85))
             resb += a
             continue
-        if t == "yes" and a > 2500 and not (pl and pl >= 3):
+        # edificio grande sin datos: nave si la manzana tiene empresas/comercios y no tiene patio
+        if t == "yes" and a > 2500 and not (pl and pl >= 3) and (nonloc >= 1 or nombrados) and not b.get("_patio"):
             nonb += a
             continue
         viv += max(1, round(a * (pl or 5) * 0.85 / 100))
         resb += a
-    nonloc = sum(1 for l in locs if l["categoria"] in NONRES_CAT)
     res = resb > 0 and resb >= nonb and not (
-        nonloc >= 2 and resb < 3 * max(nonb, 1) and not any(b["tipo"] in RES for b in bs))
+        nonloc >= 2 and resb < 1.5 * max(nonb, 1) and not any(b["tipo"] in RES for b in bs))
     return {"r": 1 if res else 0, "v": viv if res else 0}
 
 
@@ -76,6 +79,9 @@ def main():
     for f in F:
         p = f["properties"]
         if p["capa"] == "edificio" and p.get("manzana"):
+            g = f["geometry"]
+            polys = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
+            p["_patio"] = any(len(pp) > 1 for pp in polys)  # bloque cerrado con patio interior
             edif[p["manzana"]].append(p)
         elif p["capa"] == "local" and p.get("manzana"):
             locs[p["manzana"]].append(p)
