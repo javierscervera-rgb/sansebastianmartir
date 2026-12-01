@@ -403,6 +403,63 @@ def home():
     return layout("", tpl, "/", extra_head=pre + script, body_class="home")
 
 
+# ---------------------------------------------------------------- kiosco
+def kiosk_page(page):
+    """Pantallas del kiosco táctil: a pantalla completa, sin cabecera ni pie,
+    sin scroll y sin zoom. Su HTML propio va directo en la página (no en iframes)."""
+    html = page["html"]
+    # el primer bloque de la web antigua solo ocultaba la cabecera/pie de IONOS
+    html = re.sub(r'<div class="custom-html">\s*<style>/\* Ocultar cabecera y pie \*/.*?</style>\s*</div>', "", html, count=1, flags=re.S)
+    html = re.sub(r'<div class="custom-html">', '<div class="k-block">', html)
+    html = re.sub(r'\sid="\d+"', "", html)
+    title = page.get("title") or "Kiosco"
+    return f"""<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>{esc(title)}</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="/css/site.css?v={SITE['_v']}">
+<style>
+html,body{{margin:0;padding:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}}
+body{{background:#fff}}
+.k-body{{position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden;height:100vh;height:100dvh}}
+.k-body>*{{flex:none}}
+.k-body>.k-block:last-child{{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}}
+.k-body>.k-block:last-child>*:not(script):not(style):not(meta):not(title){{flex:1 1 auto;min-height:0}}
+.k-body>.k-block:last-child iframe{{height:100%!important;width:100%;border:0}}
+.k-body>h1{{margin:.3em 20px .1em;font-size:clamp(1.6rem,3.5vw,2.8rem)}}
+.k-body>p{{margin:0 20px .4em}}
+.k-body>a.btn{{align-self:flex-start;margin:16px 20px 0}}
+img{{-webkit-user-drag:none}}
+</style>
+</head>
+<body class="kiosk">
+<main class="k-body">
+{html}
+</main>
+<script>
+/* Kiosco: sin zoom (pellizco, doble toque, Ctrl+rueda) y sin menú contextual */
+(function(){{
+  ["gesturestart","gesturechange","gestureend"].forEach(function(e){{document.addEventListener(e,function(ev){{ev.preventDefault();}},{{passive:false}});}});
+  document.addEventListener("touchmove",function(e){{if(e.touches&&e.touches.length>1)e.preventDefault();}},{{passive:false}});
+  var last=0;document.addEventListener("touchend",function(e){{var n=Date.now();if(n-last<350)e.preventDefault();last=n;}},{{passive:false}});
+  document.addEventListener("wheel",function(e){{if(e.ctrlKey)e.preventDefault();}},{{passive:false}});
+  document.addEventListener("keydown",function(e){{if((e.ctrlKey||e.metaKey)&&["+","-","=","0"].indexOf(e.key)>-1)e.preventDefault();}});
+  document.addEventListener("contextmenu",function(e){{e.preventDefault();}});
+}})();
+</script>
+</body>
+</html>
+"""
+
+
 # ---------------------------------------------------------------- noticias
 def ordered_posts(pages):
     """Entradas del blog antiguo (sin las fichas del tour), de más reciente a más antigua,
@@ -559,6 +616,10 @@ def main():
     for p in pages:
         path = p["final"]
         if path == "/" or path in SITE.get("skip", []):
+            continue
+        if path.lower().startswith("/kiosk"):
+            write(path, kiosk_page(p))
+            written.add(path)
             continue
         override = os.path.join(ROOT, "templates", "pages", path.strip("/").replace("/", "__") + ".html")
         if os.path.exists(override):
