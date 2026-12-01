@@ -328,3 +328,4 @@ main{display:block}
 @keyframes menuin{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes menudrop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.nav-toggle:checked~.nav,.nav-toggle:checked~.nav>ul>li{animation:none}}
+@media (max-width:960px){.nav>ul>li:last-child:nth-child(even){grid-column:1/-1}}
