@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revista nº 28 · Hermandad del Rocío de San Sebastián de los Reyes</title>
+<meta name="description" content="Revista nº 28 de la Real e Ilustre Hermandad de Nuestra Señora del Rocío de San Sebastián de los Reyes. 30 aniversario.">
+<meta name="theme-color" content="#7A1428">
+<style>
+:root{--g:#7A1428;--gd:#4E0C19;--gold:#B8892B;--ink:#2A2224;--mut:#6B5F61;--bg:#FBF7F3;--line:#E8DDD8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.page{display:none;max-width:720px;margin:0 auto;min-height:100vh;background:var(--bg)}
+#indice,.page:target{display:block}
+body:has(.page:target:not(#indice)) #indice{display:none}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--g);font-weight:700;line-height:1.15}
+.topbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--g);color:#F3E2C0;font-size:14px}
+.topbar a{color:#fff;text-decoration:none;font-weight:600;padding:8px 4px}
+.ph,.th,.cv{display:block;background-repeat:no-repeat;background-position:center;background-color:transparent}
+.ph{width:100%;background-size:contain}
+.cover{background:var(--gd)}
+.cv{width:100%;height:72vh;max-height:620px;background-size:cover;background-position:top}
+.cover-txt{padding:18px 20px 22px;background:var(--g);color:#F6E7E9}
+.cover-txt p{margin:0;font-size:13px;letter-spacing:.04em}
+.cover-txt h1{color:#fff;margin:4px 0 6px;font-size:30px}
+.cover-txt .num{color:#E9CF94;font-weight:600}
+.body{padding:20px 20px 36px}
+.idx h2{font-size:32px;margin:6px 0 4px}
+.idx h3{font-size:21px;margin:26px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card,.chip{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink)}
+.th{width:100%;height:130px;background-size:cover;background-position:top;background-color:#EEE3E0}
+.chip .th{height:110px;background-position:50% 45%}
+.card .lbl{padding:10px 12px 12px;font-weight:600;font-size:15px;line-height:1.3}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.chip{border-radius:12px}
+.chip .lbl{padding:6px 8px 8px;font-size:13px;font-weight:600;line-height:1.25}
+.hero{margin:0;background:var(--gd)}
+.hero .ph{max-height:70vh}
+.car{background:var(--gd)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center}
+.slide .ph{max-height:70vh}
+.scans .slide .ph{max-height:none}
+.swipe{margin:0;padding:8px;text-align:center;color:#F3E2C0;font-size:14px;font-weight:600}
+.ctrl{display:none;justify-content:center;align-items:center;gap:18px;padding:8px;color:#F3E2C0;font-size:14px;font-weight:600}
+.js .ctrl{display:flex}.js .swipe{display:none}
+.ctrl button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:26px;line-height:1}
+.js [data-zoom]{cursor:zoom-in}
+.eyebrow{margin:0;color:#8A6A1F;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.body h2{font-size:30px;margin:6px 0 16px}
+.body h3{font-size:22px;margin:30px 0 10px}
+.body p{margin:0 0 14px}
+.kicker{font-family:Georgia,serif;font-size:20px;color:var(--g);font-weight:700}
+.lead{font-size:19px;font-style:italic;color:#5A3A40}
+.firma{text-align:right;font-style:italic;font-weight:600}
+.firma span{font-weight:400;font-size:15px;color:var(--mut)}
+.viva{text-align:center;font-weight:700;color:var(--g)}
+blockquote{margin:18px 0;padding:14px 16px;background:#F3E8E3;border-radius:12px;font-style:italic}
+.small{font-size:14px;color:var(--mut)}
+.body a{color:var(--g)}
+.plain{list-style:none;padding:0;margin:0 0 8px}
+.junta{margin:0}
+.junta dt{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#8A6A1F;font-weight:600;margin-top:10px}
+.junta dd{margin:0;font-weight:600}
+.acts{display:grid;gap:8px}
+.acts div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column}
+.acts span{color:var(--mut);font-size:15px}
+.names{padding-left:20px}.names li{margin-bottom:4px}
+.cal{padding-left:20px;margin:0}.cal li{margin-bottom:8px}
+.btn-back{display:block;margin:32px auto 0;max-width:320px;text-align:center;padding:15px 20px;border-radius:999px;background:var(--g);color:#fff !important;font-weight:700;text-decoration:none}
+.foot{text-align:center;margin-top:30px}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(20,6,10,.96);overflow:auto;-webkit-overflow-scrolling:touch}
+#lb[hidden]{display:none}
+#lb img{display:block;width:100%;height:auto;margin:60px auto 24px}
+#lb.big img{width:220%;max-width:none}
+#lb .lbbar{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:8px 10px;background:rgba(20,6,10,.85)}
+#lb button{min-width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:15px;font-weight:600;padding:0 14px}
+@media (min-width:560px){.chips{grid-template-columns:repeat(4,minmax(0,1fr))}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<style>.i-capilla{background-image:url(img/capilla.webp)}
+.i-capellan{background-image:url(img/capellan.webp)}
+.i-pres1{background-image:url(img/pres1.webp)}
+.i-pres2{background-image:url(img/pres2.webp)}
+.i-alcaldesa{background-image:url(img/alcaldesa.webp)}
+.i-emblema{background-image:url(img/emblema.webp)}
+.i-b0{background-image:url(img/b0.webp)}
+.i-b1{background-image:url(img/b1.webp)}
+.i-b2{background-image:url(img/b2.webp)}
+.i-b3{background-image:url(img/b3.webp)}
+.i-b4{background-image:url(img/b4.webp)}
+.i-b5{background-image:url(img/b5.webp)}
+.i-b6{background-image:url(img/b6.webp)}
+.i-b7{background-image:url(img/b7.webp)}
+.i-b8{background-image:url(img/b8.webp)}
+.i-portada{background-image:url(img/portada.webp)}
+.i-m91{background-image:url(img/m91.webp)}
+.i-m92{background-image:url(img/m92.webp)}
+.i-m09{background-image:url(img/m09.webp)}
+.i-m10{background-image:url(img/m10.webp)}
+.i-m11{background-image:url(img/m11.webp)}
+.i-m12{background-image:url(img/m12.webp)}
+.i-m13{background-image:url(img/m13.webp)}
+.i-m14{background-image:url(img/m14.webp)}
+.i-m15{background-image:url(img/m15.webp)}
+.i-m16{background-image:url(img/m16.webp)}
+.i-m17{background-image:url(img/m17.webp)}
+.i-m18{background-image:url(img/m18.webp)}
+.i-m19{background-image:url(img/m19.webp)}
+.i-m20{background-image:url(img/m20.webp)}
+.i-m21{background-image:url(img/m21.webp)}
+.i-m22{background-image:url(img/m22.webp)}
+.i-m23{background-image:url(img/m23.webp)}
+.i-m24{background-image:url(img/m24.webp)}
+.i-m25{background-image:url(img/m25.webp)}
+.i-m26{background-image:url(img/m26.webp)}
+.i-m27{background-image:url(img/m27.webp)}
+.i-m28{background-image:url(img/m28.webp)}
+.i-m29{background-image:url(img/m29.webp)}
+.i-m30{background-image:url(img/m30.webp)}
+.i-m31{background-image:url(img/m31.webp)}
+.i-m32{background-image:url(img/m32.webp)}
+.i-m33{background-image:url(img/m33.webp)}
+.i-m34{background-image:url(img/m34.webp)}
+.i-m35{background-image:url(img/m35.webp)}
+.i-m36{background-image:url(img/m36.webp)}
+.i-m37{background-image:url(img/m37.webp)}
+.i-m38{background-image:url(img/m38.webp)}
+.i-m39{background-image:url(img/m39.webp)}
+.i-m40{background-image:url(img/m40.webp)}
+.i-m41{background-image:url(img/m41.webp)}
+.i-m42{background-image:url(img/m42.webp)}
+.i-m43{background-image:url(img/m43.webp)}
+.i-m44{background-image:url(img/m44.webp)}
+.i-m45{background-image:url(img/m45.webp)}
+.i-m46{background-image:url(img/m46.webp)}
+.i-m47{background-image:url(img/m47.webp)}
+.i-m48{background-image:url(img/m48.webp)}
+.i-m49{background-image:url(img/m49.webp)}
+.i-m50{background-image:url(img/m50.webp)}
+.i-m51{background-image:url(img/m51.webp)}
+.i-m52{background-image:url(img/m52.webp)}
+.i-m53{background-image:url(img/m53.webp)}
+.i-m54{background-image:url(img/m54.webp)}
+.i-m55{background-image:url(img/m55.webp)}
+.i-m56{background-image:url(img/m56.webp)}
+.i-m57{background-image:url(img/m57.webp)}
+.i-m58{background-image:url(img/m58.webp)}
+.i-m59{background-image:url(img/m59.webp)}
+.i-m60{background-image:url(img/m60.webp)}
+.i-m61{background-image:url(img/m61.webp)}
+.i-m62{background-image:url(img/m62.webp)}
+.i-m63{background-image:url(img/m63.webp)}
+.i-m64{background-image:url(img/m64.webp)}
+.i-m65{background-image:url(img/m65.webp)}
+.i-m66{background-image:url(img/m66.webp)}
+.i-m67{background-image:url(img/m67.webp)}
+.i-m68{background-image:url(img/m68.webp)}
+.i-m69{background-image:url(img/m69.webp)}
+.i-m70{background-image:url(img/m70.webp)}
+.i-m71{background-image:url(img/m71.webp)}
+.i-m72{background-image:url(img/m72.webp)}
+.i-m73{background-image:url(img/m73.webp)}
+.i-m74{background-image:url(img/m74.webp)}
+.i-m75{background-image:url(img/m75.webp)}
+.i-m76{background-image:url(img/m76.webp)}
+.i-m77{background-image:url(img/m77.webp)}
+.i-m78{background-image:url(img/m78.webp)}
+.i-m79{background-image:url(img/m79.webp)}
+.i-m80{background-image:url(img/m80.webp)}
+.i-m81{background-image:url(img/m81.webp)}
+.i-m82{background-image:url(img/m82.webp)}
+.i-m83{background-image:url(img/m83.webp)}
+.i-m84{background-image:url(img/m84.webp)}
+.i-m85{background-image:url(img/m85.webp)}
+.i-m86{background-image:url(img/m86.webp)}
+.i-m87{background-image:url(img/m87.webp)}</style></head><body>
+<section class="page" id="indice">
+<header class="cover"><span class="cv i-portada" role="img" aria-label="Portada de la revista nº 28"></span>
+<div class="cover-txt"><p>Real e Ilustre Hermandad de Nuestra Señora del Rocío</p><h1>San Sebastián de los Reyes</h1><p class="num">Revista nº 28 · Diciembre 2026 · 30 aniversario</p></div></header>
+<nav class="body idx" aria-label="Índice">
+<h2>Índice</h2>
+<h3>La Hermandad</h3><div class="cards"><a class="card" href="#junta"><span class="th i-capilla" aria-hidden="true"></span><span class="lbl">Junta de Gobierno y actividades</span></a><a class="card" href="#capellan"><span class="th i-capellan" aria-hidden="true"></span><span class="lbl">Mensaje de nuestro Capellán</span></a><a class="card" href="#presidente"><span class="th i-pres1" aria-hidden="true"></span><span class="lbl">Saluda de nuestro Presidente</span></a><a class="card" href="#alcaldesa"><span class="th i-alcaldesa" aria-hidden="true"></span><span class="lbl">Saluda de nuestra Alcaldesa</span></a></div>
+<h3>Recuerdos de estos 30 años</h3><div class="chips"><a class="chip" href="#cartas"><span class="th i-m09" aria-hidden="true"></span><span class="lbl">Cartas de antiguos presidentes</span></a><a class="chip" href="#r1998"><span class="th i-m12" aria-hidden="true"></span><span class="lbl">Junio 1998</span></a><a class="chip" href="#r1999"><span class="th i-m13" aria-hidden="true"></span><span class="lbl">Septiembre 1999</span></a><a class="chip" href="#r2000"><span class="th i-m16" aria-hidden="true"></span><span class="lbl">Octubre 2000</span></a><a class="chip" href="#r2001"><span class="th i-m19" aria-hidden="true"></span><span class="lbl">Octubre 2001</span></a><a class="chip" href="#r2002"><span class="th i-m24" aria-hidden="true"></span><span class="lbl">Octubre 2002</span></a><a class="chip" href="#r2003"><span class="th i-m26" aria-hidden="true"></span><span class="lbl">Noviembre 2003</span></a><a class="chip" href="#r2004"><span class="th i-m29" aria-hidden="true"></span><span class="lbl">Noviembre 2004</span></a><a class="chip" href="#r2006"><span class="th i-m32" aria-hidden="true"></span><span class="lbl">Noviembre 2006</span></a><a class="chip" href="#r2007"><span class="th i-m33" aria-hidden="true"></span><span class="lbl">Noviembre 2007</span></a><a class="chip" href="#r2009"><span class="th i-m38" aria-hidden="true"></span><span class="lbl">Noviembre 2009</span></a><a class="chip" href="#r2011"><span class="th i-m39" aria-hidden="true"></span><span class="lbl">Diciembre 2011</span></a><a class="chip" href="#r2012"><span class="th i-m40" aria-hidden="true"></span><span class="lbl">Diciembre 2012</span></a><a class="chip" href="#r2013"><span class="th i-m42" aria-hidden="true"></span><span class="lbl">Diciembre 2013</span></a><a class="chip" href="#r2015"><span class="th i-m43" aria-hidden="true"></span><span class="lbl">Diciembre 2015</span></a><a class="chip" href="#r2016"><span class="th i-m46" aria-hidden="true"></span><span class="lbl">Diciembre 2016</span></a><a class="chip" href="#r2017"><span class="th i-m51" aria-hidden="true"></span><span class="lbl">Diciembre 2017</span></a><a class="chip" href="#r2018"><span class="th i-m54" aria-hidden="true"></span><span class="lbl">Diciembre 2018</span></a><a class="chip" href="#r2019"><span class="th i-m61" aria-hidden="true"></span><span class="lbl">Diciembre 2019</span></a><a class="chip" href="#r2022"><span class="th i-m64" aria-hidden="true"></span><span class="lbl">Diciembre 2022</span></a><a class="chip" href="#r2023"><span class="th i-m66" aria-hidden="true"></span><span class="lbl">Diciembre 2023</span></a><a class="chip" href="#r2024"><span class="th i-m68" aria-hidden="true"></span><span class="lbl">Diciembre 2024</span></a><a class="chip" href="#r2025"><span class="th i-m80" aria-hidden="true"></span><span class="lbl">Diciembre 2025</span></a><a class="chip" href="#varios"><span class="th i-m82" aria-hidden="true"></span><span class="lbl">Varios</span></a></div>
+<h3>Este año</h3><div class="cards"><a class="card" href="#nuevos"><span class="th i-emblema" aria-hidden="true"></span><span class="lbl">Nuevos Hermanos</span></a><a class="card" href="#calendario"><span class="th i-m92" aria-hidden="true"></span><span class="lbl">Calendario de Actos 2027</span></a><a class="card" href="#capilla-bendicion"><span class="th i-b0" aria-hidden="true"></span><span class="lbl">Bendición de la Capilla</span></a></div>
+<p class="small foot">Casa Hermandad · Plaza de la Iglesia, 7 · San Sebastián de los Reyes<br>¡Viva la Virgen del Rocío!</p>
+</nav>
+</section>
+<section class="page" id="junta">
+<div class="topbar"><a href="#indice">‹ Índice</a><span>Revista nº 28</span></div>
+<figure class="hero "><span class="ph i-capilla " role="img" aria-label="Imagen del artículo" style="aspect-ratio:565/800" data-zoom></span></figure>
+<article class="body">
+<p class="eyebrow">Sumario de la revista</p>
+<h2>Junta de Gobierno y actividades</h2>
+<h3>Hermanos Mayores Honoríficos</h3>
+<ul class="plain"><li>S.M. D. Felipe VI</li><li>S.M. Dña. Letizia Ortiz</li><li>D. Carlos Osoro, Cardenal Arzobispo de Madrid</li></ul>
+<h3>Capellán honorario</h3><ul class="plain"><li>D. Santiago Pilar</li></ul>
+<h3>Capellán</h3><ul class="plain"><li>D. Javier Sánchez-Cervera de los Santos</li></ul>
+<h3>Vicario</h3><ul class="plain"><li>D. Alfredo Bada García de Quevedo</li></ul>
+<h3>Junta de Gobierno</h3>
+<dl class="junta">
+<dt>Presidente</dt><dd>D. Javier Esteban Pérez</dd>
+<dt>Vicepresidente</dt><dd>D. Miguel Ángel Martínez Martín</dd>
+<dt>Secretaria</dt><dd>Dña. Esther Martín Ruiz</dd>
+<dt>Tesorero</dt><dd>D. Alberto Arribas Ortiz</dd>
+<dt>Vicetesorera</dt><dd>Dña. Noelia Rodríguez Blázquez</dd>
+<dt>Vocal de cultos</dt><dd>Dña. Gloria Espinar Moreno</dd>
+<dt>Vocal fiscal</dt><dd>Dña. Carolina Gómez Madrigal</dd>
+<dt>Vocales alcalde carretas</dt><dd>D. Mariano González Vaquerizas</dd>
+<dt>Vocal de hermanos</dt><dd>Dña. Soraya González Martín</dd>
+<dt>Vocal de formación, caridad y coro</dt><dd>D. Alberto Arribas Rodríguez</dd>
+<dt>Mayordomo</dt><dd>D. Domingo Ramos Rodríguez</dd>
+<dt>Vocal de juventud y redes sociales</dt><dd>Dña. Alba Campos López</dd>
+</dl>
+<h3>Actividades en la Casa de Hermandad</h3>
+<div class="acts">
+<div><b>Sevillanas · iniciación</b><span>Lunes, 19:00 a 20:30</span></div>
+<div><b>Sevillanas · avanzado</b><span>Miércoles, 20:00 a 21:00</span></div>
+<div><b>Clases de tambor</b><span>Jueves, 19:30 a 21:00</span></div>
+</div>
+<p class="small">Información: Soraya González · <a href="tel:+34627088516">627 088 516</a></p>
+<h3>Misa Sabatina</h3>
+<p>Todos los terceros sábados de mes, la Real e Ilustre Hermandad de Ntra. Sra. del Rocío de San Sebastián de los Reyes celebrará a las 19:00 horas el Santo Rosario y, a continuación, la Santa Misa en la Parroquia de San Sebastián Mártir, Plaza de la Iglesia, 1. Cantada por el coro de nuestra hermandad.</p>
+<h3>Direcciones</h3>
+<p class="small"><b>Parroquia San Sebastián Mártir</b>: Plaza de la Iglesia, 1 · 28701 S.S. de los Reyes (Madrid)<br><b>Casa Hermandad</b>: Plaza de la Iglesia, 7 · 28701 S.S. de los Reyes (Madrid)<br><b>Redacción y textos</b>: Hermanos · <b>Maquetación y fotos</b>: Miguel Ángel y Laura<br><b>Publicidad</b>: <a href="tel:+34680579207">680 579 207</a> · Depósito legal M-33131-1999</p>
+<a href="#indice" class="btn-back">Volver al índice</a>
+</article>
+</section><section class="page" id="capellan">
+<div class="topbar"><a href="#indice">‹ Índice</a><span>Revista nº 28</span></div>
+<figure class="hero "><span class="ph i-capellan " role="img" aria-label="Imagen del artículo" style="aspect-ratio:375/565" data-zoom></span></figure>
+<article class="body">
+<p class="eyebrow">D. Santiago, antiguo Consiliario</p>
+<h2>Mensaje de nuestro Capellán</h2>
+<p class="kicker">Recuerdos del Rocío</p>
+<p class="lead">Recuerdos de los primeros comienzos y de las dos primeras romerías. Recordar es vivir y hoy trato de recordar algunas de las cosas que se me grabaron en la memoria a lo largo de mi caminar con el Rocío.</p>
+<p>En uno de los actos promovidos por la Hermandad del Rocío para ayudar a los más pobres y necesitados como es el Cotolengo, sin interés económico alguno y una entrega generosa, actuaban grandes artistas del baile y del flamenco. Una de ellas, Candela era su nombre, bailaba y cantaba una canción que, si mal no recuerdo, mencionaba una golondrina que con su vuelo podía pasar el río y llegar hasta la Blanca Paloma. Canción compuesta por su hermano que al tener un accidente no podía ese año ir al Rocío y se la entregó a su hermana Candela para que la cantara a la Virgen del Rocío: “Golondrina tú que vuelas y puedes pasar el río. Dile a la Blanca Paloma que yo no voy al Rocío”. Etc.</p>
+<p>Esa canción me recuerda a esa pequeña golondrina que como Asociación de Fieles que hoy llamamos Hermandad, nació en la Parroquia del Buen Suceso -1996-, cruzó el “río” con dificultades no pequeñas y se posó en la Parroquia de San Sebastián Mártir. En los huecos de esa “roca” anidó y sigue creciendo como Filial de Almonte -2020-, a la sombra y al cobijo de su Madre.</p>
+<p>Como todo crecimiento, desde su nacimiento hasta llegar a la madurez, tiene sus riesgos y dificultades. Nuestra pequeña “golondrina”, bajo la mirada atenta del Obispado de Madrid, fue creciendo y haciendo su nido con no pequeños contratiempos. La Liturgia, la formación cristiana y la atención a los pobres fueron el material para construir su nido.</p>
+<p>En el año 2003 arranca el camino como Hermandad y esa pequeña golondrina, amparada por la del Valverde del Camino, inicia su primera andadura hasta llegar al Rocío donde tiene su morada La Blanca Paloma. En las veredas, senderos, y trochas que conducen al Rocío dejan sus huellas los nuevos peregrinos y sus canciones, hechas oración, se escuchan a lo largo del camino y el eco de sus voces llega hasta oídos de su Madre que los espera y ellos, como hijos, desean ver su rostro.</p>
+<p>En esa primera romería, después de contemplar y ver asombrado el salto de la verja, observaba cómo los braceros almonteños llevaban en la explanada del Rocío a la Virgen en su trono. Al lado de la marisma, como si fuera una pequeñísima canoa en medio de un mar de personas apiñadas junto a ella, la balanceaban. Pensé, esa pequeña nave no puede llegar a puerto. No fue así. Al amanecer del lunes, la contemplaba llevada por jóvenes que se disputaban por aferrarse a uno de sus varales, saludando a sus hijos; algunos venidos de lejos. Al llegar a nuestra casa un almonteño, alto y fuerte, inesperadamente me puso sobre sus hombros. Los porteadores, sabedores de lo que hacían, balancearon el Trono de la Virgen de tal forma, que lo colocaron tan cerca de mí que hasta la podía tocar. Sus ojos de Madre me miraron tan profundamente y se clavaron tan dentro de mí en ese instante que aún perdura en mi recuerdo esa mirada como una mirada única e irrompible. Jamás vi a lo largo de mi vida ni he contemplado unos ojos y una mirada igual. Tal fue mi asombro que no pude pronunciar palabra alguna. Los que estaban en ese momento iniciaron la Salve y después, casi al final, me incorporé a su plegaria y al acabar pude pronunciar dos o tres veces: ¡Viva la Virgen del Rocío!</p>
+<p>Reconocida como Hermandad, se preparó con todos los honores que la Reina de las Marismas merecía, la primera Romería hasta el río Viñuelas. Las mejores galas se dejaron ver por el camino. Preciosos trajes de sevillanas, luciendo mantos de Manila y pompones sobre sus cabezas, las rocieras engalanaban las calles del pueblo de Sanse. Caballos enjaezados con sus mejores monturas, guiados por jinetes y amazonas, vestidos de gala, dejaban oír por las calles sus ruidosos cascos. Carretas engalanadas con caballos de tiro bajaban desde la plaza, como reyes en sus carrozas, personas que no podían hacer el camino por su edad y se sumaban a la Romería. Los rocieros con sus trajes camperos ponían un tono de señorío y abolengo andaluz en tierras castellanas. Rosas, pétalos y ramos de flores, acompañadas con cantos de sevillanas, se dejaban oír desde balcones y ventanas. El coro de la Hermandad con sus cantos a lo largo del camino alegraba el andar de unos pies cansados. Todo un acontecimiento para celebrar la primera Misa en la ribera del río Viñuelas, a la sombra de los álamos que jalonan su curso por estos lugares.</p>
+<p>Todo preparado con la mayor belleza y un gran amor, que hace grande las cosas pequeñas, para ese Dios que por amor entrega su vida y junto a su MADRE nos dice “Haced esto en memoria mía”, No olvidéis nunca mi amor.</p>
+<p>Precioso día que recuerdo con tanto cariño donde todos y todo se compartía como una gran familia, bajo la atenta mirada de la Madre que con ternura nos miraba y presidía desde la Carreta. Todas las casetas estaban abiertas. Te invitaban a tomar algo y al ver tanta abundancia de comida y también preparada me asombraba y pensaba: ¡¡aquí hay mucho trabajo escondido, aquí hay una familia, aquí hay mucho amor!!</p>
+<p>Hoy, cuando escribo estos hechos, no puedo menos de recordar personas y rostros que alegraron nuestro caminar. Personas que no necesitan nombrarlos porque están siempre en nuestra mente y en nuestro corazón. Hoy son estrellas que brillan en el cielo. Pisaron nuestros caminos y veredas y dejaron rosas que nosotros vamos recogiendo. ¡¡Caminante, rociero, sigue los caminos que ellos recorrieron!!</p>
+<p>Cae la tarde, anochece y es hora de regresar. Cansados por la fatiga vuelven los rocieros. Sus rostros llevan un tiz de tristeza. Saben que es la despedida y toda separación es dolorosa. Sus vestidos vienen ajados, han perdido la frescura de la mañana, las rosas de la carreta han perdido su lozanía y el timbre de sus voces es apagado. Espero su regreso. El reloj marca la hora de llegada, suenan las campanas, la carreta con los bueyes con su andar lento y acompasado asoma por la plaza. Los bueyes se paran y todos se preparan para bajar el Simpecado. Bordado en oro y plata sostiene en su entramado una pequeña imagen de la Virgen del Rocío –la Blanca Paloma–, que tiene en sus brazos a su Hijo y nos lo entrega como el mejor regalo de Madre.</p>
+<p>El silencio de la noche se agranda y las lágrimas en algunas mujeres empiezan a brotar. La Madre, la Virgen del Rocío, vuelve a su casa y sus hijos, al despedirse, les embarga la tristeza. Hombres barbados y maduros lloran como niños y yo, “niño grande” me asombro de ese llanto y esas lágrimas. Tengo que reconocer que en esa primera Romería fue la primera vez que vi llorar a un niño en un hombre. Seguro que la Blanca Paloma, la Virgen del Rocío, su Madre, consoló y secó sus lágrimas. Me quedé con ese recuerdo que aún perdura en mi memoria.</p>
+<p>Mi bendición a todos los rocieros.</p>
+<p class="firma">D. Santiago, antiguo Consiliario</p>
+<a href="#indice" class="btn-back">Volver al índice</a>
+</article>
+</section><section class="page" id="presidente">
+<div class="topbar"><a href="#indice">‹ Índice</a><span>Revista nº 28</span></div>
+<div class="car "><div class="track"><div class="slide"><span class="ph i-pres1 " role="img" aria-label="Imagen 1 de 2" style="aspect-ratio:736/490" data-zoom></span></div><div class="slide"><span class="ph i-pres2 " role="img" aria-label="Imagen 2 de 2" style="aspect-ratio:688/460" data-zoom></span></div></div><p class="swipe">Desliza para ver las 2 imágenes →</p><div class="ctrl"><button type="button" class="prev" aria-label="Anterior">‹</button><span class="count">1 / 2</span><button type="button" class="next" aria-label="Siguiente">›</button></div></div>
+<article class="body">
+<p class="eyebrow">Javier Esteban Pérez</p>
+<h2>Saluda de nuestro Presidente</h2>
+<p class="kicker">“Todo pasa por algo…”</p>
+<p>Queridos hermanos, por medio de estas breves líneas, quisiera hacer un resumen de lo vivido durante el año, en esta ocasión abro la puerta de mis recuerdos y son cuatro los que quiero compartir.</p>
+<p>Comenzaba el curso diciendo lo especial que iba a ser este año, el 30 aniversario, comenzábamos una vez más con ganas e ilusión para que fuera un año memorable, imborrable y que marcara la historia de nuestra Hermandad, con proyectos ambiciosos e importantes, pero nunca imaginamos que tanto iba a pasar, todo lo que íbamos a aprender de lo vivido y la unión que crea Dios, la Virgen y su Divino Hijo ante las adversidades.</p>
+<p>Comenzábamos emocionados firmando el contrato para la construcción de la capilla que albergara nuestro Divino simpecado, cuando de repente un temporal desmantelaría nuestros corazones y todo lo preparado, teniendo que tomar la importante y difícil decisión de aplazar la peregrinación, pero... “Todo pasa por algo…” y en marzo, aunque con ausencias queridas, vivimos una peregrinación emocionante y cercana.</p>
+<p>El año proseguía como de costumbre, anhelando y preparando la llegada de nuestra Romería y Rocío entre actividades. En ese momento todo volvió a tambalearse por segunda vez en el mismo año. Nos veíamos en la necesidad de reunirnos para algo que el corazón no quería que decidiésemos, pero la mente y la cordura nos pedía que sí, debido otra vez, a inclemencias del tiempo, nos veíamos obligados a tomar la decisión de suspender el camino de la romería y como pasó en la pandemia reinventar una nueva Romería improvisada. De nuevo esta frase “Todo pasa por algo…”, pudimos vivir una romería diferente pero que nos devolvió a la unión y la esencia, a compartir una mesa larga, un cante junto al simpecado y una oración conjunta, nos devolvió a los inicios de nuestra hermandad.</p>
+<p>Quiero aprovechar a agradecer a nuestros sacerdotes por su disposición, consejo e implicación ante las adversidades que se den para darles solución siempre.</p>
+<p>Llegó el Rocío y bromeábamos con qué más nos podía pasar: ¿que lloviera otra vez? Sin imaginar lo que estaba por venir…</p>
+<p>Todo transcurría bien: preparativos, ambiente y ánimo. Pero el viernes de camino, comenzaron algunos problemas que, afortunadamente, pronto se solucionaron. Al retomar el camino después de la comida, algo volvió a hacer retumbar nuestros corazones y nos hizo sentir que algo no iba bien. A duras penas, y no de la manera que nos hubiera gustado, conseguimos llegar a la C/ Almonte. Sin embargo, algo seguía sin ir bien. De repente un grito detuvo por un instante la Aldea del Rocío y heló nuestros corazones: un buey, agotado, se tumbó y hubo que desenganchar a los dos.</p>
+<p>Fue entonces cuando cobró sentido aquella frase que después me dirían: «Todo pasa por algo».</p>
+<p>La Virgen, el Divino Pastorcito, la Hermandad Matriz, el pueblo de Almonte y tantos corazones rocieros nos enseñaron el verdadero significado del Rocío: el amor al prójimo, la solidaridad y lo que significa ser hermanos en la fe. El Rocío se volcó con nuestra Hermandad. Y así, entre manos, corazones y fe, no solo nos presentamos nosotros, sino que presentamos también el amor rociero a una Madre y a su Divino Hijo, haciendo historia al convertirnos en la primera Hermandad en subir esa bendita explanada del Santuario del Rocío para su presentación tirada por corazones rocieros.</p>
+<p>Gracias en especial a Miguel Ángel Romero, por esa decisión y por esa frase que aún retumba dentro de mí cobrando todo el sentido del mundo, pues “todo pasa por algo…”</p>
+<p>Tres veces caímos y tres veces entre tantas nos levantamos y seguimos, 30 años de historia y la Virgen nos regaló un aniversario inolvidable e histórico.</p>
+<p>Gracias a todos, gracias por todo y gracias a quien nos cuidan desde el cielo.</p>
+<p class="viva">¡Viva la Virgen del Rocío y su Divino Hijo!<br>¡¡Viva la Hermandad del Rocío de San Sebastián de los Reyes!!<br>¡¡Y que viva por siempre la Madre de Dios y Reina de la Paz!!</p>
+<p class="firma">Javier Esteban Pérez<br><span>Presidente</span></p>
+<a href="#indice" class="btn-back">Volver al índice</a>
+</article>
+</section><section class="page" id="alcaldesa">
+<div class="topbar"><a href="#indice">‹ Índice</a><span>Revista nº 28</span></div>
+<figure class="hero "><span class="ph i-alcaldesa " role="img" aria-label="Imagen del artículo" style="aspect-ratio:606/762" data-zoom></span></figure>
+<article class="body">
+<p class="eyebrow">Ayuntamiento de San Sebastián de los Reyes</p>
+<h2>Saluda de nuestra Alcaldesa</h2>
+<p class="lead">Tras 30 años gloriosos, sigamos caminando juntos en el presente para construir el mejor futuro de la mano de la Virgen del Rocío</p>
+<p>Este año 2026 ha sido muy especial para San Sebastián de los Reyes. Un año en el que hemos conmemorado el trigésimo aniversario de nuestra querida Hermandad del Rocío. Desde aquel 15 de octubre de 1995 en el que comenzó vuestra andadura, han sido muchos los momentos inolvidables para la Historia de nuestra ciudad los que juntos hemos protagonizado. Tres décadas en las que habéis desarrollado una extraordinaria labor en beneficio de nuestros vecinos, en torno a la devoción a la Virgen del Rocío y el camino hacia la Blanca Paloma, que ha servido para convertiros en una de las hermandades más respetadas y queridas de toda España.</p>
+<p>Lograr ser la Hermandad Filial 120 de la Hermandad Matriz de Nuestra Señora del Rocío de Almonte en 2018 fue un más que merecido reconocimiento. Al igual que el título de Real concedido por S.M. El Rey Felipe VI en 2021. Y es que, en este tiempo, nos habéis hecho vivir momentos inolvidables que permanecen en nuestra memoria, ligados siempre a ayudar a las personas más necesitadas a través de la fe y la alegría. San Sebastián de los Reyes está hoy muy orgullosa y muy agradecida a su Hermandad del Rocío.</p>
+<p>Sirvan estas líneas para poner en valor y agradeceros todo vuestro trabajo los 365 días del año y que esta ciudad sea un espacio de convivencia, fe, solidaridad y esperanza. Cuando se os ha necesitado, siempre habéis estado. Siempre habéis acudido al llamamiento.</p>
+<p>Gracias por llevar el nombre de nuestra ciudad allá donde vais. Gracias por vuestro compromiso y por vuestra dedicación constante. Y gracias también por cuidar y fomentar vuestros valores de generación en generación. Gracias por lograr que nuestra Hermandad del Rocío sea un faro de esperanza para todos a través de nuestras creencias y principios cristianos en torno a la Virgen, madre que nos protege y acoge a todos bajo su manto.</p>
+<p>Tras un glorioso pasado, sigamos caminando juntos en el maravilloso presente que habéis creado para construir el mejor futuro.</p>
+<p class="viva">¡Viva la Virgen del Rocío!<br>¡Viva la Hermandad del Rocío de San Sebastián de los Reyes!<br>¡Viva San Sebastián de los Reyes!</p>
+<a href="#indice" class="btn-back">Volver al índice</a>
+</article>
+</section><section class="page" id="cartas">
+<div class="topbar"><a href="#indice">‹ Índice</a><span>Revista nº 28</span></div>
+<div class="car scans"><div class="track"><div class="slide"><span class="ph i-m09 " role="img" aria-label="Imagen 1 de 3" style="aspect-ratio:745/1053" data-zoom></span></div><div class="slide"><span class="ph i-m10 " role="img" aria-label="Imagen 2 de 3" style="aspect-ratio:744/1053" data-zoom></span></div><div class="slide"><span class="ph i-m11 " role="img" aria-label="Imagen 3 de 3" style="aspect-ratio:745/1053" data-zoom></span></div></div><p class="swipe">Desliza para ver las 3 imágenes →</p><div class="ctrl"><button type="button" class="prev" aria-label="Anterior">‹</button><span class="count">1 / 3</span><button type="button" class="next" aria-label="Siguiente">›</button></div></div>
+<article class="body">
+<p class="eyebrow">Recuerdos de estos 30 años</p>
+<h2>Cartas de antiguos presidentes</h2>
+<p class="small">Páginas reproducidas · 3 páginas. Desliza para pasar de página y tócala para ampliarla.</p>
+<a href="#indice" class="btn-back">Volver al índice</a>
+</article>
+</section><section class="page" id="r1998">
+<div class="topbar"><a href="#indice">‹ Índice</a><span>Revista nº 28</span></div>
+<figure class="hero scans"><span class="ph i-m12 " role="img" aria-label="Imagen del artículo" style="aspect-ratio:744/1053" data-zoom></span></figure>
+<article class="body">
+<p class="eyebrow">Nº 1 · Recuerdos de estos 30 años</p>
+<h2>Junio 1998</h2>
+<p class="small">Páginas reproducidas del número 1 de nuestra revista · 1 página. Desliza para pasar de página y tócala para ampliarla.</p>
+<a href="#indice" class="btn-back">Volver al índice</a>
+</article>
+</section><section class="page" id="r1999">
+<div class="topbar"><a href="#indice">‹ Índice</a><span>Revista nº 28</span></div>
+<div class="car scans"><div class="track"><div class="slide"><span class="ph i-m13 " role="img" aria-label="Imagen 1 de 3" style="aspect-ratio:745/1053" data-zoom></span></div><div class="slide"><span class="ph i-m14 " role="img" aria-label="Imagen 2 de 3" style="aspect-ratio:744/1053" data-zoom></span></div><div class="slide"><span class="ph i-m15 " role="img" aria-label="Imagen 3 de 3" style="aspect-ratio:745/1053" data-zoom></span></div></div><p class="swipe">Desliza para ver las 3 imágenes →</p><div class="ctrl"><button type="button" class="prev" aria-label="Anterior">‹</button><span class="count">1 / 3</span><button type="button" class="next" aria-label="Siguiente">›</button></div></div>
+<article class="body">
+<p class="eyebrow">Nº 2 · Recuerdos de estos 30 años</p>
+<h2>Septiembre 1999</h2>
+<p class="small">Páginas reproducidas del número 2 de nuestra revista · 3 páginas. Desliza para pasar de página y tócala para ampliarla.</p>
+<a href="#indice" class="btn-back">Volver al índice</a>
+</article>
+</section><section class="page" id="r2000">
+<div class="topbar"><a href="#indice">‹ Índice</a><span>Revista nº 28</span></div>
+<div class="car scans"><div class="track"><div class="slide"><span class="ph i-m16 " role="img" aria-label="Imagen 1 de 3" style="aspect-ratio:744/1053" data-zoom></span></div><div class="slide"><span class="ph i-m17 " role="img" aria-label="Imagen 2 de 3" style="aspect-ratio:745/1053" data-zoom></span></div><div class="slide"><span class="ph i-m18 " role="img" aria-label="Imagen 3 de 3" style="aspect-ratio:744/1053" data-zoom></span></div></div><p class="swipe">Desliza para ver las 3 imágenes →</p><div class="ctrl"><button type="button" class="prev" aria-label="Anterior">‹</button><span class="count">1 / 3</span><button type="button" class="next" aria-label="Siguiente">›</button></div></div>
+<article class="body">
+<p class="eyebrow">Nº 3 · Recuerdos de estos 30 años</p>
+<h2>Octubre 2000</h2>
+<p class="small">Páginas reproducidas del número 3 de nuestra revista · 3 páginas. Desliza para pasar de página y tócala para ampliarla.</p>
+<a href="#indice" class="btn-back">Volver al índice</a>
+</article>
+</section><section class="page" id="r2001">
+<div class="topbar"><a href="#indice">‹ Índice</a><span>Revista nº 28</span></div>
+<div class="car scans"><div class="track"><div class="slide"><span class="ph i-m19 " role="img" aria-label="Imagen 1 de 5" style="aspect-ratio:745/1053" data-zoom></span></div><div class="slide"><span class="ph i-m20 " role="img" aria-label="Imagen 2 de 5" style="aspect-ratio:744/1053" data-zoom></span></div><div class="slide"><span class="ph i-m21 " role="img" aria-label="Imagen 3 de 5" style="aspect-ratio:745/1053" data-zoom></span></div><div class="slide"><span class="ph i-m22 " role="img" aria-label="Imagen 4 de 5" style="aspect-ratio:744/1053" data-zoom></span></div><div class="slide"><span class="ph i-m23 " role="img" aria-label="Imagen 5 de 5" style="aspect-ratio:745/1053" data-zoom></span></div></div><p class="swipe">Desliza para ver las 5 imágenes →</p><div class="ctrl"><button type="button" class="prev" aria-label="Anterior">‹</button><span class="count">1 / 5</span><button type="button" class="next" aria-label="Siguiente">›</button></div></div>
+<article class="body">
+<p class="eyebrow">Nº 4 · Recuerdos de estos 30 años</p>
+<h2>Octubre 2001</h2>
+<p class="small">Páginas reproducidas del número 4 de nuestra revista · 5 páginas. Desliza para pasar de página y tócala para ampliarla.</p>
+<a href="#indice" class="btn-back">Volver al índice</a>
+</article>
+</section><section class="page" id="r2002">
+<div class="topbar"><a href="#indice">‹ Índice</a><span>Revista nº 28</span></div>
+<div class="car scans"><div class="track"><div class="slide"><span class="ph i-m24 " role="img" aria-label="Imagen 1 de 2" style="aspect-ratio:744/1053" data-zoom></span></div><div class="slide"><span class="ph i-m25 " role="img" aria-label="Imagen 2 de 2" style="aspect-ratio:745/1053" data-zoom></span></div></div><p class="swipe">Desliza para ver las 2 imágenes →</p><div class="ctrl"><button type="button" class="prev" aria-label="Anterior">‹</button><span class="count">1 / 2</span><button type="button" class="next" aria-label="Siguiente">›</button></div></div>
+<article class="body">
+<p class="eyebrow">Nº 5 · Recuerdos de estos 30 años</p>
+<h2>Octubre 2002</h2>
+<p class="small">Páginas reproducidas del número 5 de nuestra revista · 2 páginas. Desliza para pasar de página y tócala para ampliarla.</p>
+<a href="#indice" class="btn-back">Volver al índice</a>
+</article>
+</section><section class="page" id="r2003">
+<div class="topbar"><a href="#indice">‹ Índice</a><span>Revista nº 28</span></div>
+<div class="car scans"><div class="track"><div class="slide"><span class="ph i-m26 " role="img" aria-label="Imagen 1 de 3" style="aspect-ratio:744/1053" data-zoom></span></div><div class="slide"><span class="ph i-m27 " role="img" aria-label="Imagen 2 de 3" style="aspect-ratio:745/1053" data-zoom></span></div><div class="slide"><span class="ph i-m28 " role="img" aria-label="Imagen 3 de 3" style="aspect-ratio:744/1053" data-zoom></span></div></div><p class="swipe">Desliza para ver las 3 imágenes →</p><div class="ctrl"><button type="button" class="prev" aria-label="Anterior">‹</button><span class="count">1 / 3</span><button type="button" class="next" aria-label="Siguiente">›</button></div></div>
+<article class="body">
+<p class="eyebrow">Nº 6 · Recuerdos de estos 30 años</p>
+<h2>Noviembre 2003</h2>
+<p class="small">Páginas reproducidas del número 6 de nuestra revista · 3 páginas. Desliza para pasar de página y tócala para ampliarla.</p>
+<a href="#indice" class="btn-back">Volver al índice</a>
+</article>
+</section><section class="page" id="r2004">
+<div class="topbar"><a href="#indice">‹ Índice</a><span>Revista nº 28</span></div>
+<div class="car scans"><div class="track"><div class="slide"><span class="ph i-m29 " role="img" aria-label="Imagen 1 de 3" style="aspect-ratio:745/1053" data-zoom></span></div><div class="slide"><span class="ph i-m30 " role="img" aria-label="Imagen 2 de 3" style="aspect-ratio:744/1053" data-zoom></span></div><div class="slide"><span class="ph i-m31 " role="img" aria-label="Imagen 3 de 3" style="aspect-ratio:745/1053" data-zoom></span></div></div><p class="swipe">Desliza para ver las 3 imágenes →</p><div class="ctrl"><button type="button" class="prev" aria-label="Anterior">‹</button><span class="count">1 / 3</span><button type="button" class="next" aria-label="Siguiente">›</button></div></div>
+<article class="body">
+<p class="eyebrow">Nº 7 · Recuerdos de estos 30 años</p>
+<h2>Noviembre 2004</h2>
+<p class="small">Páginas reproducidas del número 7 de nuestra revista · 3 páginas. Desliza para pasar de página y tócala para ampliarla.</p>
+<a href="#indice" class="btn-back">Volver al índice</a>
+</article>
+</section><section class="page" id="r2006">
+<div class="topbar"><a href="#indice">‹ Índice</a><span>Revista nº 28</span></div>
+<figure class="hero scans"><span class="ph i-m32 " role="img" aria-label="Imagen del artículo" style="aspect-ratio:744/1053" data-zoom></span></figure>
+<article class="body">
+<p class="eyebrow">Nº 9 · Recuerdos de estos 30 años</p>
+<h2>Noviembre 2006</h2>
+<p class="small">Páginas reproducidas del número 9 de nuestra revista · 1 página. Desliza para pasar de página y tócala para ampliarla.</p>
+<a href="#indice" class="btn-back">Volver al índice</a>
+</article>
+</section><section class="page" id="r2007">
+<div class="topbar"><a href="#indice">‹ Índice</a><span>Revista nº 28</span></div>
+<div class="car scans"><div class="track"><div class="slide"><span class="ph i-m33 " role="img" aria-label="Imagen 1 de 5" style="aspect-ratio:745/1053" data-zoom></span></div><div class="slide"><span class="ph i-m34 " role="img" aria-label="Imagen 2 de 5" style="aspect-ratio:744/1053" data-zoom></span></div><div class="slide"><span class="ph i-m35 " role="img" aria-label="Imagen 3 de 5" style="aspect-ratio:745/1053" data-zoom></span></div><div class="slide"><span class="ph i-m36 " role="img" aria-label="Imagen 4 de 5" style="aspect-ratio:744/1053" data-zoom></span></div><div class="slide"><span class="ph i-m37 " role="img" aria-label="Imagen 5 de 5" style="aspect-ratio:745/1053" data-zoom></span></div></div><p class="swipe">Desliza para ver las 5 imágenes →</p><div class="ctrl"><button type="button" class="prev" aria-label="Anterior">‹</button><span class="count">1 / 5</span><button type="button" class="next" aria-label="Siguiente">›</button></div></div>
+<article class="body">
+<p class="eyebrow">Nº 10 · Recuerdos de estos 30 años</p>
+<h2>Noviembre 2007</h2>
+<p class="small">Páginas reproducidas del número 10 de nuestra revista · 5 páginas. Desliza para pasar de página y tócala para ampliarla.</p>
+<a href="#indice" class="btn-back">Volver al índice</a>
+</article>
+</section><section class="page" id="r2009">
+<div class="topbar"><a href="#indice">‹ Índice</a><span>Revista nº 28</span></div>
+<figure class="hero scans"><span class="ph i-m38 " role="img" aria-label="Imagen del artículo" style="aspect-ratio:744/1053" data-zoom></span></figure>
+<article class="body">
+<p class="eyebrow">Nº 12 · Recuerdos de estos 30 años</p>
+<h2>Noviembre 2009</h2>
+<p class="small">Páginas reproducidas del número 12 de nuestra revista · 1 página. Desliza para pasar de página y tócala para ampliarla.</p>
+<a href="#indice" class="btn-back">Volver al índice</a>
+</article>
+</section><section class="page" id="r2011">
+<div class="topbar"><a href="#indice">‹ Índice</a><span>Revista nº 28</span></div>
+<figure class="hero scans"><span class="ph i-m39 " role="img" aria-label="Imagen del artículo" style="aspect-ratio:745/1053" data-zoom></span></figure>
+<article class="body">
+<p class="eyebrow">Nº 14 · Recuerdos de estos 30 años</p>
+<h2>Diciembre 2011</h2>
+<p class="small">Páginas reproducidas del número 14 de nuestra revista · 1 página. Desliza para pasar de página y tócala para ampliarla.</p>
+<a href="#indice" class="btn-back">Volver al índice</a>
+</article>
+</section><section class="page" id="r2012">
+<div class="topbar"><a href="#indice">‹ Índice</a><span>Revista nº 28</span></div>
+<div class="car scans"><div class="track"><div class="slide"><span class="ph i-m40 " role="img" aria-label="Imagen 1 de 2" style="aspect-ratio:744/1053" data-zoom></span></div><div class="slide"><span class="ph i-m41 " role="img" aria-label="Imagen 2 de 2" style="aspect-ratio:745/1053" data-zoom></span></div></div><p class="swipe">Desliza para ver las 2 imágenes →</p><div class="ctrl"><button type="button" class="prev" aria-label="Anterior">‹</button><span class="count">1 / 2</span><button type="button" class="next" aria-label="Siguiente">›</button></div></div>
+<article class="body">
+<p class="eyebrow">Nº 15 · Recuerdos de estos 30 años</p>
+<h2>Diciembre 2012</h2>
+<p class="small">Páginas reproducidas del número 15 de nuestra revista · 2 páginas. Desliza para pasar de página y tócala para ampliarla.</p>
+<a href="#indice" class="btn-back">Volver al índice</a>
+</article>
+</section><section class="page" id="r2013">
+<div class="topbar"><a href="#indice">‹ Índice</a><span>Revista nº 28</span></div>
+<figure class="hero scans"><span class="ph i-m42 " role="img" aria-label="Imagen del artículo" style="aspect-ratio:744/1053" data-zoom></span></figure>
+<article class="body">
+<p class="eyebrow">Nº 16 · Recuerdos de estos 30 años</p>
+<h2>Diciembre 2013</h2>
+<p class="small">Páginas reproducidas del número 16 de nuestra revista · 1 página. Desliza para pasar de página y tócala para ampliarla.</p>
+<a href="#indice" class="btn-back">Volver al índice</a>
+</article>
+</section><section class="page" id="r2015">
+<div class="topbar"><a href="#indice">‹ Índice</a><span>Revista nº 28</span></div>
+<div class="car scans"><div class="track"><div class="slide"><span class="ph i-m43 " role="img" aria-label="Imagen 1 de 3" style="aspect-ratio:745/1053" data-zoom></span></div><div class="slide"><span class="ph i-m44 " role="img" aria-label="Imagen 2 de 3" style="aspect-ratio:744/1053" data-zoom></span></div><div class="slide"><span class="ph i-m45 " role="img" aria-label="Imagen 3 de 3" style="aspect-ratio:745/1053" data-zoom></span></div></div><p class="swipe">Desliza para ver las 3 imágenes →</p><div class="ctrl"><button type="button" class="prev" aria-label="Anterior">‹</button><span class="count">1 / 3</span><button type="button" class="next" aria-label="Siguiente">›</button></div></div>
+<article class="body">
+<p class="eyebrow">Nº 18 · Recuerdos de estos 30 años</p>
+<h2>Diciembre 2015</h2>
+<p class="small">Páginas reproducidas del número 18 de nuestra revista · 3 páginas. Desliza para pasar de página y tócala para ampliarla.</p>
+<a href="#indice" class="btn-back">Volver al índice</a>
+</article>
+</section><section class="page" id="r2016">
+<div class="topbar"><a href="#indice">‹ Índice</a><span>Revista nº 28</span></div>
+<div class="car scans"><div class="track"><div class="slide"><span class="ph i-m46 " role="img" aria-label="Imagen 1 de 5" style="aspect-ratio:744/1053" data-zoom></span></div><div class="slide"><span class="ph i-m47 " role="img" aria-label="Imagen 2 de 5" style="aspect-ratio:745/1053" data-zoom></span></div><div class="slide"><span class="ph i-m48 " role="img" aria-label="Imagen 3 de 5" style="aspect-ratio:744/1053" data-zoom></span></div><div class="slide"><span class="ph i-m49 " role="img" aria-label="Imagen 4 de 5" style="aspect-ratio:745/1053" data-zoom></span></div><div class="slide"><span class="ph i-m50 " role="img" aria-label="Imagen 5 de 5" style="aspect-ratio:744/1053" data-zoom></span></div></div><p class="swipe">Desliza para ver las 5 imágenes →</p><div class="ctrl"><button type="button" class="prev" aria-label="Anterior">‹</button><span class="count">1 / 5</span><button type="button" class="next" aria-label="Siguiente">›</button></div></div>
+<article class="body">
+<p class="eyebrow">Nº 19 · Recuerdos de estos 30 años</p>
+<h2>Diciembre 2016</h2>
+<p class="small">Páginas reproducidas del número 19 de nuestra revista · 5 páginas. Desliza para pasar de página y tócala para ampliarla.</p>
+<a href="#indice" class="btn-back">Volver al índice</a>
+</article>
+</section><section class="page" id="r2017">
+<div class="topbar"><a href="#indice">‹ Índice</a><span>Revista nº 28</span></div>
+<div class="car scans"><div class="track"><div class="slide"><span class="ph i-m51 " role="img" aria-label="Imagen 1 de 3" style="aspect-ratio:745/1053" data-zoom></span></div><div class="slide"><span class="ph i-m52 " role="img" aria-label="Imagen 2 de 3" style="aspect-ratio:744/1053" data-zoom></span></div><div class="slide"><span class="ph i-m53 " role="img" aria-label="Imagen 3 de 3" style="aspect-ratio:745/1053" data-zoom></span></div></div><p class="swipe">Desliza para ver las 3 imágenes →</p><div class="ctrl"><button type="button" class="prev" aria-label="Anterior">‹</button><span class="count">1 / 3</span><button type="button" class="next" aria-label="Siguiente">›</button></div></div>
+<article class="body">
+<p class="eyebrow">Nº 20 · Recuerdos de estos 30 años</p>
+<h2>Diciembre 2017</h2>
+<p class="small">Páginas reproducidas del número 20 de nuestra revista · 3 páginas. Desliza para pasar de página y tócala para ampliarla.</p>
+<a href="#indice" class="btn-back">Volver al índice</a>
+</article>
+</section><section class="page" id="r2018">
+<div class="topbar"><a href="#indice">‹ Índice</a><span>Revista nº 28</span></div>
+<div class="car scans"><div class="track"><div class="slide"><span class="ph i-m54 " role="img" aria-label="Imagen 1 de 7" style="aspect-ratio:744/1053" data-zoom></span></div><div class="slide"><span class="ph i-m55 " role="img" aria-label="Imagen 2 de 7" style="aspect-ratio:745/1053" data-zoom></span></div><div class="slide"><span class="ph i-m56 " role="img" aria-label="Imagen 3 de 7" style="aspect-ratio:744/1053" data-zoom></span></div><div class="slide"><span class="ph i-m57 " role="img" aria-label="Imagen 4 de 7" style="aspect-ratio:745/1053" data-zoom></span></div><div class="slide"><span class="ph i-m58 " role="img" aria-label="Imagen 5 de 7" style="aspect-ratio:744/1053" data-zoom></span></div><div class="slide"><span class="ph i-m59 " role="img" aria-label="Imagen 6 de 7" style="aspect-ratio:745/1053" data-zoom></span></div><div class="slide"><span class="ph i-m60 " role="img" aria-label="Imagen 7 de 7" style="aspect-ratio:744/1053" data-zoom></span></div></div><p class="swipe">Desliza para ver las 7 imágenes →</p><div class="ctrl"><button type="button" class="prev" aria-label="Anterior">‹</button><span class="count">1 / 7</span><button type="button" class="next" aria-label="Siguiente">›</button></div></div>
+<article class="body">
+<p class="eyebrow">Nº 21 · Recuerdos de estos 30 años</p>
+<h2>Diciembre 2018</h2>
+<p class="small">Páginas reproducidas del número 21 de nuestra revista · 7 páginas. Desliza para pasar de página y tócala para ampliarla.</p>
+<a href="#indice" class="btn-back">Volver al índice</a>
+</article>
+</section><section class="page" id="r2019">
+<div class="topbar"><a href="#indice">‹ Índice</a><span>Revista nº 28</span></div>
+<div class="car scans"><div class="track"><div class="slide"><span class="ph i-m61 " role="img" aria-label="Imagen 1 de 3" style="aspect-ratio:745/1053" data-zoom></span></div><div class="slide"><span class="ph i-m62 " role="img" aria-label="Imagen 2 de 3" style="aspect-ratio:744/1053" data-zoom></span></div><div class="slide"><span class="ph i-m63 " role="img" aria-label="Imagen 3 de 3" style="aspect-ratio:745/1053" data-zoom></span></div></div><p class="swipe">Desliza para ver las 3 imágenes →</p><div class="ctrl"><button type="button" class="prev" aria-label="Anterior">‹</button><span class="count">1 / 3</span><button type="button" class="next" aria-label="Siguiente">›</button></div></div>
+<article class="body">
+<p class="eyebrow">Nº 22 · Recuerdos de estos 30 años</p>
+<h2>Diciembre 2019</h2>
+<p class="small">Páginas reproducidas del número 22 de nuestra revista · 3 páginas. Desliza para pasar de página y tócala para ampliarla.</p>
+<a href="#indice" class="btn-back">Volver al índice</a>
+</article>
+</section><section class="page" id="r2022">
+<div class="topbar"><a href="#indice">‹ Índice</a><span>Revista nº 28</span></div>
+<div class="car scans"><div class="track"><div class="slide"><span class="ph i-m64 " role="img" aria-label="Imagen 1 de 2" style="aspect-ratio:744/1053" data-zoom></span></div><div class="slide"><span class="ph i-m65 " role="img" aria-label="Imagen 2 de 2" style="aspect-ratio:745/1053" data-zoom></span></div></div><p class="swipe">Desliza para ver las 2 imágenes →</p><div class="ctrl"><button type="button" class="prev" aria-label="Anterior">‹</button><span class="count">1 / 2</span><button type="button" class="next" aria-label="Siguiente">›</button></div></div>
+<article class="body">
+<p class="eyebrow">Nº 24 · Recuerdos de estos 30 años</p>
+<h2>Diciembre 2022</h2>
+<p class="small">Páginas reproducidas del número 24 de nuestra revista · 2 páginas. Desliza para pasar de página y tócala para ampliarla.</p>
+<a href="#indice" class="btn-back">Volver al índice</a>
+</article>
+</section><section class="page" id="r2023">
+<div class="topbar"><a href="#indice">‹ Índice</a><span>Revista nº 28</span></div>
+<div class="car scans"><div class="track"><div class="slide"><span class="ph i-m66 " role="img" aria-label="Imagen 1 de 2" style="aspect-ratio:744/1053" data-zoom></span></div><div class="slide"><span class="ph i-m67 " role="img" aria-label="Imagen 2 de 2" style="aspect-ratio:745/1053" data-zoom></span></div></div><p class="swipe">Desliza para ver las 2 imágenes →</p><div class="ctrl"><button type="button" class="prev" aria-label="Anterior">‹</button><span class="count">1 / 2</span><button type="button" class="next" aria-label="Siguiente">›</button></div></div>
+<article class="body">
+<p class="eyebrow">Nº 25 · Recuerdos de estos 30 años</p>
+<h2>Diciembre 2023</h2>
+<p class="small">Páginas reproducidas del número 25 de nuestra revista · 2 páginas. Desliza para pasar de página y tócala para ampliarla.</p>
+<a href="#indice" class="btn-back">Volver al índice</a>
+</article>
+</section><section class="page" id="r2024">
+<div class="topbar"><a href="#indice">‹ Índice</a><span>Revista nº 28</span></div>
+<div class="car scans"><div class="track"><div class="slide"><span class="ph i-m68 " role="img" aria-label="Imagen 1 de 12" style="aspect-ratio:744/1053" data-zoom></span></div><div class="slide"><span class="ph i-m69 " role="img" aria-label="Imagen 2 de 12" style="aspect-ratio:745/1053" data-zoom></span></div><div class="slide"><span class="ph i-m70 " role="img" aria-label="Imagen 3 de 12" style="aspect-ratio:744/1053" data-zoom></span></div><div class="slide"><span class="ph i-m71 " role="img" aria-label="Imagen 4 de 12" style="aspect-ratio:745/1053" data-zoom></span></div><div class="slide"><span class="ph i-m72 " role="img" aria-label="Imagen 5 de 12" style="aspect-ratio:744/1053" data-zoom></span></div><div class="slide"><span class="ph i-m73 " role="img" aria-label="Imagen 6 de 12" style="aspect-ratio:745/1053" data-zoom></span></div><div class="slide"><span class="ph i-m74 " role="img" aria-label="Imagen 7 de 12" style="aspect-ratio:744/1053" data-zoom></span></div><div class="slide"><span class="ph i-m75 " role="img" aria-label="Imagen 8 de 12" style="aspect-ratio:745/1053" data-zoom></span></div><div class="slide"><span class="ph i-m76 " role="img" aria-label="Imagen 9 de 12" style="aspect-ratio:744/1053" data-zoom></span></div><div class="slide"><span class="ph i-m77 " role="img" aria-label="Imagen 10 de 12" style="aspect-ratio:745/1053" data-zoom></span></div><div class="slide"><span class="ph i-m78 " role="img" aria-label="Imagen 11 de 12" style="aspect-ratio:744/1053" data-zoom></span></div><div class="slide"><span class="ph i-m79 " role="img" aria-label="Imagen 12 de 12" style="aspect-ratio:745/1053" data-zoom></span></div></div><p class="swipe">Desliza para ver las 12 imágenes →</p><div class="ctrl"><button type="button" class="prev" aria-label="Anterior">‹</button><span class="count">1 / 12</span><button type="button" class="next" aria-label="Siguiente">›</button></div></div>
+<article class="body">
+<p class="eyebrow">Nº 26 · Recuerdos de estos 30 años</p>
+<h2>Diciembre 2024</h2>
+<p class="small">Páginas reproducidas del número 26 de nuestra revista · 12 páginas. Desliza para pasar de página y tócala para ampliarla.</p><p class="small">Los textos de este número, para leerlos cómodamente:</p><h3>Mensaje de nuestro Capellán (2024)</h3>
+<p>El Evangelio de San Lucas nos describe la primera, por así decir, rociera. La primera mujer que, llevada por el entusiasmo, elevó su voz por encima del ruido de las multitudes para gritar un “Viva”: “Dichoso el vientre que te llevó y los pechos que te criaron” (Lc 11, 27).</p>
+<p>No es la única. Años antes, de una manera menos rociera, Isabel, la prima de la Virgen, había exclamado: “Bienaventurada tú, la que has creído” y, María, respondiendo a su exclamación, contestó: “Me llamarán bienaventurada todas las generaciones porque el poderoso ha hecho obras grandes por mí” (Lc 1, 46-50).</p>
+<p>A la exclamación de aquella rociera, Jesús replicó: “Mejor, dichosos los que escuchan la palabra de Dios y la cumplen” (Lc 11, 28), indicando un camino mejor, más perfecto para alabar a la Virgen enseñándonos que el amor a Dios y a la Virgen, como el amor humano, admite grados y siempre se puede mejorar.</p>
+<p>En lo humano tenemos experiencia de que se puede “querer mejor”, “querer más”. El amor se cultiva, es decir, crece, hace brotar nuevas ramas, flores y frutos, se hace más fuerte y vigoroso. Sin embargo, el amor también se enferma, se debilita incluso se pierde. En un breve momento de reflexión, podemos percatarnos de que podríamos querer mejor a nuestros padres o ser mejores amigos de nuestros amigos.</p>
+<p>En lo espiritual el amor también admite grados. Creo que esa experiencia la hemos vivido todos en el Rocío, cuando vamos en Pentecostés y coincidimos con otras hermandades, familias de la zona, devotos de todo el mundo o con turistas despistadillos... A todos nos mueve el amor a la Virgen pero existen diferentes niveles. No se trata de juzgar a nadie sino de reconocer que todos podemos mejorar en nuestra relación de amor con la Virgen. Existe un “viva la Virgen del Rocío” que es bueno y otro que es aún mejor.</p>
+<p>En este sentido creo que la Hermandad ha dado un paso muy importante este año con la peregrinación a Medjugorje, un lugar en el que la presencia de la Virgen es tan fuerte que, como señala la nota publicada por el Vaticano, “los frutos positivos se revelan, sobre todo, en la promoción de una sana práctica de la vida de la fe (…) abundantes conversiones; frecuente retorno a la práctica sacramental (Eucaristía y reconciliación); numerosas vocaciones a la vida sacerdotal, religiosa y matrimonial; profundización de la vida de fe; una práctica más intensa de la oración; numerosas reconciliaciones entre los esposos y la renovación de la vida matrimonial y familiar”.</p>
+<p>Era la primera vez que una Hermandad del Rocío peregrinaba como tal a Medjugorje. Nuestro querido Sinpecado ha subido el monte de las apariciones donde el 24 de junio de 1981 comenzó este fenómeno único en el mundo: la Reina de la paz visitando a sus hijos ¡cada día! Allí, en lo alto del Podbrdo cantamos la salve rociera ante la mirada atónita de croatas, servios y peregrinos de los más diversos países y el “olé” a nuestra Madre se hizo más profundo, más universal. Creo que aprendimos a amar mejor a nuestra Madre, a ser mejores rocieros.</p>
+<p>Recuerdo especialmente el regalo que nos hizo la Virgen el último día, a pocas horas de volver yo le pedía la gracia de poder tener un encuentro con monseñor Aldo Cavalli, el obispo representante del Papa para la parroquia de Medjugorje. Le habíamos visto de pasada el primer día y fue imposible hablar con él, luego coincidimos en alguna ceremonia pero aquel último día ni sabíamos si estaba en el pueblo. Como siempre nuestra Madre atenta a sus hijos nos lo concedió: mientras yo rezaba monseñor Aldo Cavalli bajó las escaleras y me dijo, encantado, que nos recibiría con mucha alegría después de Misa. Así fue. Durante una hora le mostramos el Sinpecado primitivo, nuestras medallas, le hablamos de El Rocío, de la devoción rociera, de nuestra hermandad y tantas cosas. Nos bendijo y en su bendición fue bendecida la hermandad entera.</p>
+<p>Cuando Jesús corrigió a aquella mujer, nos enseñó que para ensalzar a su madre era más valioso escuchar y obedecer la Palabra de Dios que el simple hecho de haberle dado vida física. Es verdad que a menudo nos enfocamos en lo externo, pero nuestra fe está llamada a ser más íntima, más profunda. La experiencia de Medjugorje nos ha ayudado en esto, pues allí hay poco que ver por fuera, la sencillez es tan evidente que llama la atención. Es precisamente por ello que nuestra mirada va más hacia dentro y la fe se vuelve más interior, más “de corazón a corazón”. Éste es el camino que todos debemos recorrer en la Hermandad y en la Iglesia.</p>
+<p>Enfrentamos este nuevo curso con un deseo aún mayor de visitar la Aldea, de cantar a la Blanca Paloma, de confiar nuestra vida en sus manos, de aprender a amar a su Hijo y muchas otras cosas más. Lo haremos en la peregrinación, en la romería, en el Rocío y en Medjugorje, donde esperamos regresar cada año en mayor número.</p>
+<p class="firma">D. Javier Sánchez-Cervera de los Santos<br><span>Capellán de la Hermandad · Párroco de San Sebastián Mártir</span></p>
+<p class="small">Nota del Vaticano citada: Dicasterio para la Doctrina de la Fe, “La Reina de la Paz”. Nota sobre la experiencia espiritual vinculada a Medjugorje.</p>
+<h3>Medjugorje. Un flechazo inesperado</h3>
+<p>En el año 2016 coincidiendo con mi vuelta a la hermandad tras tiempo en la retaguardia; conocí a un ángel de Dios en la tierra que se llamaba Rafa Lozano. Él a través de un testimonio de vida tras una larga enfermedad en el que cada sesión de quimio y revisión médica parecía una catequesis, me dijo algo que aparentemente podría parecer una locura. David, en Bosnia-Herzegovina hay un lugar donde la Virgen se aparece todos los días desde 1981. Entre mi crisis de fe y lo raro que suena eso de que se aparezca la Virgen, por un oído me entró y por otro me salió; pensé que incluso podía ser algún efecto secundario de la enfermedad que le hacía imaginar cosas inverosímiles. En septiembre de ese mismo año, Rafa se fue al cielo dejando una gran enseñanza a todos los que por ese entonces formábamos parte de su vida: la Gospa cuando llama lo hace fuerte y su red es imparable. Ese mismo año yo me fui a Croacia por un tema relacionado con mi profesión durante unos meses; y en su lecho de muerte, prometí a Rafa que iría a ver a la Gospa –así es como los croatas llaman a la Virgen María– para rendirle homenaje, ya que viviría a unos cientos de kilómetros de aquel lugar. Yo que sin quererlo ni haberlo preparado me encontré sorprendentemente en Medjugorje allá por el día de Todos los Santos del año 2016, decidí hacer posteriormente una peregrinación con más calma. Desde entonces no he dejado de ir ningún año.</p>
+<p>Ahora, ¿qué es lo que esto tiene que ver con nuestra peregrinación? La semilla la puso la Virgen hace 8 años y se ha servido de mi testimonio para poder anunciar a mis hermanos rocieros que allí María tiene una presencia especial. Al fin y al cabo, somos una hermandad mariana así que no tendría nada de malo poder hacer una peregrinación a este lugar. Mi ilusión era escéptica y jamás me hubiera imaginado que años después podría subir con el Primitivo Simpecado hasta la colina de las apariciones. Don Javier que también sintió un flechazo inesperado en aquel lugar hace años, fue el precursor de esta bendita locura de ponerse en camino, y preparar contra viento y marea, sabiendo que seríamos pocos los rocieros de Sanse que nos embarcáramos en esta aventura. Así que, con poco tiempo, pero con mucha ilusión nos pusimos a ver hospedajes, comprar los vuelos y pensar cómo peregrinaríamos. No fue fácil e incluso en algún momento pensé que esta propuesta no tendría mucho recorrido, pero cuando somos conscientes de que nosotros no somos los que llevamos este proyecto, sino que es Ella quien lo lleva, todo finalmente sale y sus frutos son extraordinarios.</p>
+<p>Recuerdo que la noche del 11 de septiembre apenas dormí, quedamos muy pronto en la puerta de la Iglesia. Entonces nueve valientes nos dirigimos al aeropuerto para emprender viaje hasta Dubrovnik, ciudad croata donde aterrizamos tres horas después. Tras ello, otras tres horas en una furgoneta, por lo que entre unas cosas y otras parecía haber cogido un autobús desde Sanse hasta El Rocío, aunque en esta ocasión las arenas se tornaron en pedregales.</p>
+<p>Medjugorje significa lugar entre montañas, a un lado se halla el Podbrdo (o monte de las apariciones) y al otro el Krizevac (o monte de la cruz), en el valle tiene lugar la Parroquia de Santiago Apóstol, donde se celebran todos los actos litúrgicos. Allí hay hoteles, hospederías, restaurantes y todo un parque temático de la fe, donde los confesionarios toman una relevancia especial, ya que son improvisados donde los sacerdotes se sientan a confesar y ponen un cartel del idioma que hablan para poder impartir el sacramento de la reconciliación. El programa vespertino era de Rosario, Misa, Adoración y poco más. Aparentemente no es algo que entusiasme, y más si es en un idioma difícil de entender. Pero mis compañeros podrán afirmarlo también; el respeto, el recogimiento y la paz que se siente en ese lugar, te hace entrar en la celebración de una forma tan especial que no quieres que nunca acabe. El hecho de no tener disponible los teléfonos ayudó aún más a desconectar de la realidad que cada uno llevábamos encima y la fraternidad que hicimos entre nosotros fue como vivir un pequeño Rocío, donde la convivencia, el abrazo y la presencia de la Gospa formaban un precioso trípode donde asentarnos en esos días.</p>
+<p>Junto con el programa de la tarde, también hicimos las visitas de rigor que se hacen al peregrinar allí. Josip nuestro guía nos hizo una introducción de los lugares más importantes de Medjugorje. Juntos fuimos a la misa que ofrecía el Cardenal Emérito de Madrid, Antonio María Rouco Varela con el que coincidimos durante nuestra estancia allí, y que venció su gran escepticismo sobre estos acontecimientos. ¡Qué bello fue ver cómo nuestro primitivo simpecado era delicia de las miradas de todos los peregrinos de lengua española que se daban cita allí! Mexicanos, hondureños, españoles nos paraban para hacerse fotos con nuestra chiquitita. También pudimos ir al castillo de Patrick y Nancy, un matrimonio canadiense que dejaron todos sus negocios en su país natal para instalarse en Medjugorje y construir una casa impresionante donde alojarían a voluntarios y sacerdotes que peregrinasen y cuyo testimonio es cuanto menos sorprendente. También fuimos a escuchar el testimonio de los chicos de la Comunidad Cenáculo, que con historias realmente difíciles gracias a la oración y al trabajo, están saliendo adelante. También tuvimos el privilegio de tener una audiencia con Monseñor Aldo Cavalli, enviado especial por el Papa para la atención pastoral allí y con el que pudimos conversar sobre la devoción a la Virgen del Rocío y sus similitudes con Medjugorje.</p>
+<p>Más allá de las apariciones y de los videntes que transmiten los mensajes que la Virgen les da para el mundo, Medjugorje se conoce por los frutos que han dado más de cuarenta años de peregrinaciones de personas de todas las naciones del mundo que se han acercado a este lugar remoto en el mundo. Matrimonios que estaban totalmente rotos, han vuelto a ver la luz, personas que no creían se han convertido, se han multiplicado las vocaciones al sacerdocio y a la vida consagrada, se han sanado enfermos de cuerpo y del alma y así un sinfín de testimonios que forman parte de la historia de este lugar.</p>
+<p>Desde la Hermandad, hemos formado parte de una avanzadilla que queremos contagiar a todos nuestros hermanos. La Virgen en Medjugorje pasa de ser una imagen preciosa como lo es Nuestra Madre en El Rocío a ser una presencia real en el corazón del peregrino que acude hasta allí. A quien no suele rezar, le invita a ponerse en oración; a aquel que tiene rencor en su corazón le da la capacidad de perdonar, al que lleva años sin confesarse y ha comulgado en pecado, le da la necesidad de reconciliarse con Dios, y podría seguir con un largo etcétera. Medjugorje no es solo una devoción, es un camino por recorrer que comienza con la vuelta a casa, donde no queremos que se nos olvide lo vivido y luchamos por preservar las gracias que allí hemos recibido. Medjugorje es el tráiler del cielo o un pedazo de cielo en la tierra, donde la belleza que se cultiva, se trabaja más en el interior que en el exterior, algo que nosotros celebramos en Pentecostés a través de las estampas que nos deja el camino del Rocío y la belleza de la aldea. Con la gracia de haber sido la primera hermandad del Rocío en peregrinar allí y deseando repetir nuevamente con un grupo más nutrido de hermanos, pedimos a Nuestra Madre ser fieles mensajeros del Evangelio y rocieros siempre, que no quiere decir más que fiarnos de lo que Él –pastorcito divino– nos dice que hagamos.</p>
+<blockquote>“Queridos hijos, en este tiempo de gracia, os invito a la oración con el corazón. Hijos míos, formad grupos de oración en los que os exhortaréis unos a otros a hacer el bien y creceréis en la alegría. Hijos míos, aún estáis lejos. Por eso, continuad convirtiéndoos y elegid el camino de la santidad y de la esperanza, para que Dios os dé paz en abundancia. Gracias por haber respondido a mi llamada”.<br><small>25 de mayo de 2024</small></blockquote>
+<p class="firma">David Fernández Jordi<br><span>Vocal de formación, caridad y coro</span></p>
+<h3>Camino sin barreras</h3>
+<p>Como ya todos me imagino sabéis, el pasado 15, 16 y 17 de marzo de este año 2024, mi madre y yo, Sergio, que tengo problemas para caminar, fuimos en representación de nuestra Hermandad de la Virgen del Rocío a la peregrinación “especial” camino del Rocío sin barreras y deciros que fue una experiencia inolvidable a la vez que muy gratificante para los dos.</p>
+<p>Nos daba mucha pena no poder realizarla en febrero como otras veces con todos vosotros, que ya aprovecho para deciros que os quiero a todos, porque desde el principio me habéis acogido muy bien, pero el camino sin barreras ha sido mucho más fácil para mí y mi madre. Una gran iniciativa para todos los que tenemos problemas de movilidad y somos devotos de nuestra Virgen del Rocío. Desde aquí aprovecho para dar las gracias a Pepe, su presidente, por su compromiso, trabajo, esfuerzo, cariño y sobre todo por su recibimiento y acogida que nos hizo a mí y a mi madre desde el minuto uno que pusimos pie en la casa de hermandad de Pilas y también hasta el último voluntario.</p>
+<p>Todo el mundo ayudándonos en todo y haciéndonos el camino mucho más fácil para llegar hasta el altar de nuestra querida Virgen. Y ya para acabar dar también las gracias a todos los hermanos de mi hermandad, sobre todo a Javi, su presidente y a Soraya, que sin ellos esto no hubiera sido posible.</p>
+<p class="viva">¡Viva la Virgen del Rocío y todos sus hermanos!</p>
+<p class="firma">Sergio Puentes y Candelas Sánchez</p>
+<h3>Peregrinación jóvenes 2024</h3>
+<p>Me gustaría compartir con todos los hermanos lo que hemos vivido un grupo de jóvenes de la Hermandad en octubre, la que fue mi primera peregrinación de jóvenes.</p>
+<p>Desde que salimos de Sanse, todo el viaje fueron risas y canciones. Esa noche costó dormirse pero madrugamos para iniciar el camino desde la parroquia de Almonte hasta El Rocío.</p>
+<p>La alegría de los jóvenes al caminar para ver a la Virgen del Rocío es tremenda, conociendo otros jóvenes de pueblos y ciudades como Umbrete, Granada, Pozuelo, etc…</p>
+<p>Cuando entramos a la Ermita con el guion de camino de la Hermandad Matriz fue impresionante, al igual que la Misa que celebramos a continuación. Tras los actos los ratos de convivencia en la Hermandad de Madrid y la visita a otras casas de hermandad, fueron también momentos de unión y de alegría, pero sobre todo, esos ratos que estás reunido con tu hermandad, viendo a la Virgen junto a mis hermanos, hablando con tanta gente, haciéndonos fotos de recuerdo.</p>
+<p>En conclusión: esta experiencia aparte de única, es inolvidable, e impresionante y os la recomiendo, de verdad.</p>
+<p>La fe se me ha inculcado desde siempre y al final mi familia siempre me ha enseñado el amor a la Virgen del Rocío.</p>
+<p class="viva">¡Viva la Virgen del Rocío!<br>¡Viva la juventud rociera!</p>
+<p class="firma">Juan Miguel Tenorio Martín</p>
+<a href="#indice" class="btn-back">Volver al índice</a>
+</article>
+</section><section class="page" id="r2025">
+<div class="topbar"><a href="#indice">‹ Índice</a><span>Revista nº 28</span></div>
+<div class="car scans"><div class="track"><div class="slide"><span class="ph i-m80 " role="img" aria-label="Imagen 1 de 2" style="aspect-ratio:744/1053" data-zoom></span></div><div class="slide"><span class="ph i-m81 " role="img" aria-label="Imagen 2 de 2" style="aspect-ratio:745/1053" data-zoom></span></div></div><p class="swipe">Desliza para ver las 2 imágenes →</p><div class="ctrl"><button type="button" class="prev" aria-label="Anterior">‹</button><span class="count">1 / 2</span><button type="button" class="next" aria-label="Siguiente">›</button></div></div>
+<article class="body">
+<p class="eyebrow">Nº 27 · Recuerdos de estos 30 años</p>
+<h2>Diciembre 2025</h2>
+<p class="small">Páginas reproducidas del número 27 de nuestra revista · 2 páginas. Desliza para pasar de página y tócala para ampliarla.</p>
+<a href="#indice" class="btn-back">Volver al índice</a>
+</article>
+</section><section class="page" id="varios">
+<div class="topbar"><a href="#indice">‹ Índice</a><span>Revista nº 28</span></div>
+<div class="car scans"><div class="track"><div class="slide"><span class="ph i-m82 " role="img" aria-label="Imagen 1 de 6" style="aspect-ratio:744/1053" data-zoom></span></div><div class="slide"><span class="ph i-m83 " role="img" aria-label="Imagen 2 de 6" style="aspect-ratio:745/1053" data-zoom></span></div><div class="slide"><span class="ph i-m84 " role="img" aria-label="Imagen 3 de 6" style="aspect-ratio:744/1053" data-zoom></span></div><div class="slide"><span class="ph i-m85 " role="img" aria-label="Imagen 4 de 6" style="aspect-ratio:745/1053" data-zoom></span></div><div class="slide"><span class="ph i-m86 " role="img" aria-label="Imagen 5 de 6" style="aspect-ratio:744/1053" data-zoom></span></div><div class="slide"><span class="ph i-m87 " role="img" aria-label="Imagen 6 de 6" style="aspect-ratio:745/1053" data-zoom></span></div></div><p class="swipe">Desliza para ver las 6 imágenes →</p><div class="ctrl"><button type="button" class="prev" aria-label="Anterior">‹</button><span class="count">1 / 6</span><button type="button" class="next" aria-label="Siguiente">›</button></div></div>
+<article class="body">
+<p class="eyebrow">Recuerdos de estos 30 años</p>
+<h2>Varios</h2>
+<p class="small">Páginas reproducidas · 6 páginas. Desliza para pasar de página y tócala para ampliarla.</p>
+<a href="#indice" class="btn-back">Volver al índice</a>
+</article>
+</section><section class="page" id="nuevos">
+<div class="topbar"><a href="#indice">‹ Índice</a><span>Revista nº 28</span></div>
+<figure class="hero "><span class="ph i-emblema " role="img" aria-label="Imagen del artículo" style="aspect-ratio:625/800" data-zoom></span></figure>
+<article class="body">
+<p class="eyebrow">24 nuevos hermanos</p>
+<h2>Nuevos Hermanos</h2>
+<ul class="names"><li>Martínez Gómez, Yoana</li><li>Delgado Domínguez, José Luis</li><li>López Martín, Ana María</li><li>Cuadrado Moreno, Ángel</li><li>Silleras Alcoceba, Esther</li><li>Fernández Cardeñosa, María del Pilar</li><li>Cardevilla Flores, Miguel Ángel</li><li>Ruiz López, Paula</li><li>López Rollín, Bienvenida</li><li>Román Sánchez, Inés</li><li>Sáez Rodríguez, María Nieves</li><li>Ramírez Mesa, Antonia</li><li>Rodríguez Benito, Raúl</li><li>Rodríguez Benito, Gabriel</li><li>Rodríguez Mateo, Mª del Carmen</li><li>Benito Rodríguez, Mª del Carmen</li><li>Pavón Esteban, Rosa Mª</li><li>Zambrano Pavón, Nazaret</li><li>Zambrano Pavón, Samara</li><li>Domínguez Moreno, Alba</li><li>Domínguez Moreno, Lucía</li><li>Pérez Orgaz, Antonio</li><li>Picón Figueredo, Andrea Isabelina</li><li>Gómez Alcudia, Jesús</li></ul><p class="small">¡Bienvenidos a la Hermandad!</p>
+<a href="#indice" class="btn-back">Volver al índice</a>
+</article>
+</section><section class="page" id="calendario">
+<div class="topbar"><a href="#indice">‹ Índice</a><span>Revista nº 28</span></div>
+<figure class="hero "><span class="ph i-m92 " role="img" aria-label="Imagen del artículo" style="aspect-ratio:745/1053" data-zoom></span></figure>
+<article class="body">
+<p class="eyebrow">Fechas de la Hermandad para 2027</p>
+<h2>Calendario de Actos 2027</h2>
+<h3>Enero</h3><ul class="cal"><li><b>2 de enero</b>: Fiesta de Navidad y visita de Sus Majestades los Reyes Magos.</li><li><b>3 de enero</b>: Misa cantada del coro en Cottolengo y entrega de roscones y material.</li><li><b>4 de enero</b>: finalización de presentación de candidaturas.</li><li><b>5 de enero</b>: Degustación de chocolate con roscón en la casa hermandad.</li><li><b>16 de enero</b>: Sabatina en honor de Nuestra Madre la Virgen del Rocío (*).</li><li><b>20 de enero</b>: Festividad de san Sebastián Mártir.</li><li><b>23 de enero</b>: Ofrenda floral a la Patrona de Alcobendas, la Virgen de la Paz.</li><li><b>24 de enero</b>: Festividad de la Virgen de la Paz.</li><li><b>29 de enero</b>: Charla de Formación.</li></ul><h3>Febrero</h3><ul class="cal"><li><b>2 de febrero</b>: FIESTA DE LA LUZ.</li><li><b>5 de febrero</b>: Asamblea de Elecciones. Votaciones/Ratificación.</li><li><b>12, 13 y 14 de febrero</b>: Peregrinación Extraordinaria al Rocío. El día 14 a las 09:00 Santa Misa en Parroquia de la Asunción (Almonte).</li><li><b>20 de febrero</b>: Sabatina de acción de gracias y cambio de varas (*).</li><li><b>27 de febrero</b>: Charla de Formación.</li></ul><h3>Marzo</h3><ul class="cal"><li><b>5-6-7 de marzo</b>: Peregrinación de Valverde.</li><li><b>14 de marzo</b>: FESTIVAL BENÉFICO EN EL TEATRO ADOLFO MARSILLACH (por confirmar).</li><li><b>20 de marzo</b>: Sabatina a Nuestra Señora del Rocío e imposición de medallas a los nuevos hermanos (*).</li><li><b>24 de marzo</b>: Charla de Formación / Adoración.</li><li><b>Semana Santa</b> del 25 al 29.</li><li><b>25 de marzo</b>: Jueves Santo. Procesión del Stmo. Cristo de los Remedios.</li></ul><h3>Abril</h3><ul class="cal"><li><b>17 de abril</b>: Sabatina a Nuestra Señora del Rocío. PREGÓN (*).</li><li><b>21-22-23 de abril</b>: Triduo preparatorio.</li><li><b>24 de abril</b>: ROMERÍA 2027.</li><li><b>30 de abril</b>: Formación. Preparar y abrir el corazón a un nuevo Pentecostés.</li><li><b>FERIA DE ABRIL</b> (fecha por determinar).</li></ul><h3>Mayo</h3><ul class="cal"><li>Traslado del 8 de mayo al 9 de mayo.</li><li><b>Del 13 al 18 de mayo</b>: ROMERÍA DE PENTECOSTÉS. La hermandad participará en todos los actos organizados por la Hermandad Matriz.</li><li><b>27 de mayo</b>: Solemnidad del Corpus Christi. Actos Parroquia 30/5.</li><li><b>28 de mayo</b>: Charla de Formación.</li></ul><h3>Junio</h3><ul class="cal"><li><b>19 de junio</b>: Sabatina en honor de Nuestra Madre la Virgen del Rocío (*).</li><li><b>26 de junio</b>: Charla de Formación.</li><li>Convivencia Fiesta Infantil y Grupo Joven (fecha por determinar).</li></ul><h3>Agosto</h3><ul class="cal"><li><b>28 de agosto</b>: Festividad del Stmo. Cristo de los Remedios. La hermandad participará en todos los actos organizados por la Hermandad del Stmo. Cristo.</li></ul><h3>Septiembre</h3><ul class="cal"><li><b>18 de septiembre</b>: Sabatina en honor de Nuestra Madre la Virgen del Rocío (*).</li><li>Misa de hermanamiento con la hermandad del Stmo. Cristo de los Remedios (fecha por determinar).</li></ul><h3>Octubre</h3><ul class="cal"><li><b>16 de octubre</b>: Sabatina en honor de Nuestra Madre la Virgen del Rocío (*).</li><li>Charla de Formación (fecha por determinar).</li><li>Peregrinación de jóvenes (fecha por determinar).</li><li>Fiesta Infantil y Grupo Joven (fecha por determinar).</li></ul><h3>Noviembre</h3><ul class="cal"><li><b>20 de noviembre</b>: Sabatina en honor de Nuestra Madre la Virgen del Rocío (*).</li><li>Fiesta Infantil y Grupo Joven (fecha por determinar).</li><li>Misa por los hermanos y familiares difuntos.</li><li>Charla de Formación (fecha por determinar).</li></ul><h3>Diciembre</h3><ul class="cal"><li><b>18 de diciembre</b>: Sabatina en honor de Nuestra Madre la Virgen del Rocío (*).</li><li>Fiesta Infantil y Grupo Joven (fecha por determinar).</li><li>Formación/Adoración (**) (fecha por determinar).</li><li>Comida de Navidad (fecha por confirmar).</li></ul><p class="small">(*) Sabatinas mensuales. Parroquia S. Sebastián Mártir. 19:00 Santo Rosario y Santa Misa.<br>(**) 20:30 Exposición al Stmo. Sacramento y Meditación junto a Nuestro Simpecado.<br>Todas estas fechas están sujetas a modificación por parte de la autoridad eclesiástica y la Junta de Gobierno.</p>
+<a href="#indice" class="btn-back">Volver al índice</a>
+</article>
+</section><section class="page" id="capilla-bendicion">
+<div class="topbar"><a href="#indice">‹ Índice</a><span>Revista nº 28</span></div>
+<div class="car "><div class="track"><div class="slide"><span class="ph i-b0 " role="img" aria-label="Imagen 1 de 10" style="aspect-ratio:333/459" data-zoom></span></div><div class="slide"><span class="ph i-b1 " role="img" aria-label="Imagen 2 de 10" style="aspect-ratio:337/456" data-zoom></span></div><div class="slide"><span class="ph i-b2 " role="img" aria-label="Imagen 3 de 10" style="aspect-ratio:338/456" data-zoom></span></div><div class="slide"><span class="ph i-b3 " role="img" aria-label="Imagen 4 de 10" style="aspect-ratio:338/454" data-zoom></span></div><div class="slide"><span class="ph i-b4 " role="img" aria-label="Imagen 5 de 10" style="aspect-ratio:337/456" data-zoom></span></div><div class="slide"><span class="ph i-b5 " role="img" aria-label="Imagen 6 de 10" style="aspect-ratio:340/456" data-zoom></span></div><div class="slide"><span class="ph i-b6 " role="img" aria-label="Imagen 7 de 10" style="aspect-ratio:338/456" data-zoom></span></div><div class="slide"><span class="ph i-b7 " role="img" aria-label="Imagen 8 de 10" style="aspect-ratio:337/456" data-zoom></span></div><div class="slide"><span class="ph i-b8 " role="img" aria-label="Imagen 9 de 10" style="aspect-ratio:338/452" data-zoom></span></div><div class="slide"><span class="ph i-m91 " role="img" aria-label="Imagen 10 de 10" style="aspect-ratio:745/1053" data-zoom></span></div></div><p class="swipe">Desliza para ver las 10 imágenes →</p><div class="ctrl"><button type="button" class="prev" aria-label="Anterior">‹</button><span class="count">1 / 10</span><button type="button" class="next" aria-label="Siguiente">›</button></div></div>
+<article class="body">
+<p class="eyebrow">28 de noviembre de 2026</p>
+<h2>Bendición de la Capilla</h2>
+<p>Fotografías de la bendición de la capilla de nuestro Simpecado, el 28 de noviembre de 2026.</p><p class="small">Desliza para ver todas las fotos y toca una para ampliarla.</p>
+<a href="#indice" class="btn-back">Volver al índice</a>
+</article>
+</section>
+<div id="lb" hidden><div class="lbbar"><button type="button" class="zoom">Ampliar</button><button type="button" class="close" aria-label="Cerrar">Cerrar ✕</button></div><img alt="Imagen ampliada"></div>
+<script>
+document.documentElement.className+=' js';
+window.addEventListener('hashchange',function(){window.scrollTo(0,0);});
+[].forEach.call(document.querySelectorAll('.car'),function(c){var tr=c.querySelector('.track'),n=tr.children.length,ct=c.querySelector('.count');
+function idx(){return Math.round(tr.scrollLeft/tr.clientWidth);}
+tr.addEventListener('scroll',function(){ct.textContent=(idx()+1)+' / '+n;},{passive:true});
+c.querySelector('.prev').onclick=function(){tr.scrollTo({left:Math.max(0,idx()-1)*tr.clientWidth,behavior:'smooth'});};
+c.querySelector('.next').onclick=function(){tr.scrollTo({left:Math.min(n-1,idx()+1)*tr.clientWidth,behavior:'smooth'});};});
+var lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.addEventListener('click',function(e){var i=e.target.closest('[data-zoom]');if(!i)return;var u=getComputedStyle(i).backgroundImage.replace(/^url\(["']?/,'').replace(/["']?\)$/,'');lbi.src=u;lb.classList.remove('big');lb.hidden=false;lb.scrollTo(0,0);});
+lb.querySelector('.close').onclick=function(){lb.hidden=true;lbi.removeAttribute('src');};
+lb.querySelector('.zoom').onclick=function(){lb.classList.toggle('big');};
+</script>
+</body></html>
