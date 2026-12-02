@@ -23,7 +23,7 @@
 
 .nv26-body{max-width:800px;margin:0 auto;padding:24px 20px 72px}
 .nv26-intro{font-family:var(--serif);font-size:clamp(1.12rem,2.4vw,1.3rem);line-height:1.75;color:#2a2323;text-align:center;margin:8px 0 0}
-.nv26-intro .wd{opacity:0;filter:blur(4px);transition:opacity .5s ease,filter .5s ease}
+.nv26-intro .wd{opacity:0;filter:blur(4px);transition:opacity 1s ease,filter 1s ease}
 .nv26-intro .wd.on{opacity:1;filter:none}
 .nv26-intro strong{color:var(--granate);letter-spacing:.06em}
 .nv26-intro .firma{display:block;margin-top:.9em;font-style:italic;color:var(--granate)}
@@ -286,7 +286,7 @@ para que esta y todas las noches tu presencia las haga buenas.</p>
         } else if (c.nodeType === 1) split(c);
       });
     })(intro);
-    words.forEach(function (w, i) { setTimeout(function () { w.classList.add("on"); }, 1400 + i * 70); });
+    words.forEach(function (w, i) { setTimeout(function () { w.classList.add("on"); }, 1400 + i * 140); });
   }
 
   /* Pastillas del calendario: aparecen al hacer scroll */
