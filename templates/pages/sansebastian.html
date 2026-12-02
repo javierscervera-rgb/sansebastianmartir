@@ -1,0 +1,245 @@
+<style>
+/* ---------- Fiesta de San Sebastián Mártir 2027 (página propia) ---------- */
+.ss27{--rojo:#7a0006;--rojo-2:#b3121c;--oro:#d4a646;--oro-2:#f4d98f}
+.ss27-hero{position:relative;overflow:hidden;color:#fff;text-align:center;padding:68px 20px 92px;
+  background:radial-gradient(110% 85% at 50% 0%,#c4202a 0%,#8d0a10 40%,#4a0306 78%,#250103 110%)}
+.ss27-hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ss27-hero .wrap{position:relative}
+.ss27-emb{display:block;width:74px;height:74px;margin:0 auto 10px;color:var(--oro-2);filter:drop-shadow(0 0 16px rgba(244,217,143,.55));
+  opacity:0;transform:scale(.6) rotate(-20deg);animation:ss-in 1s cubic-bezier(.2,.9,.3,1.3) .2s forwards}
+.ss27-kick{margin:0;font-size:.8rem;font-weight:800;letter-spacing:.34em;text-transform:uppercase;color:var(--oro-2);opacity:0;animation:ss-up .9s ease .5s forwards}
+.ss27-title{margin:.25em 0 0;font-family:var(--serif);font-weight:600;line-height:1.02}
+.ss27-title .w1{display:block;font-size:clamp(2.6rem,9vw,5.4rem)}
+.ss27-title .w2{display:block;font-size:clamp(1.5rem,5vw,2.6rem);font-style:italic;letter-spacing:.06em;margin-top:.1em}
+.ss27-title .ch{display:inline-block;opacity:0;transform:translateY(.45em);
+  background:linear-gradient(100deg,#fff 0%,var(--oro-2) 30%,var(--oro) 50%,var(--oro-2) 70%,#fff 100%);background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:ss-in .7s cubic-bezier(.2,.9,.3,1.2) forwards,ss-shine 7s linear 2s infinite}
+.ss27-sub{margin:18px auto 0;max-width:560px;font-family:var(--serif);font-size:1.08rem;line-height:1.6;color:rgba(255,255,255,.88);opacity:0;animation:ss-up 1s ease 1.6s forwards}
+.ss27-count{display:inline-flex;gap:10px;margin-top:26px;opacity:0;animation:ss-up 1s ease 2s forwards}
+.ss27-count[hidden]{display:none}
+.ss27-count div{min-width:70px;padding:10px 8px 8px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(244,217,143,.35);backdrop-filter:blur(4px)}
+.ss27-count b{display:block;font-size:1.7rem;line-height:1;font-variant-numeric:tabular-nums;color:#fff}
+.ss27-count span{display:block;margin-top:4px;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--oro-2)}
+.ss27-hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:48px;background:#fff;clip-path:ellipse(75% 100% at 50% 100%)}
+@keyframes ss-in{to{opacity:1;transform:none}}
+@keyframes ss-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes ss-shine{from{background-position:100% 0}to{background-position:-200% 0}}
+
+.ss27-body{max-width:800px;margin:0 auto;padding:18px 20px 72px}
+.ss27-intro{font-family:var(--serif);font-size:clamp(1.1rem,2.4vw,1.28rem);line-height:1.75;text-align:center;color:#2a2323;margin:10px 0 0}
+.ss27-h{text-align:center;margin:60px 0 26px;font-family:var(--serif);font-size:clamp(1.75rem,4.5vw,2.4rem);color:var(--rojo)}
+.ss27-h small{display:block;font-family:var(--sans);font-size:.78rem;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:#a77a1f;margin-bottom:.45em}
+.ss27-h::after{content:"";display:block;width:170px;height:14px;margin:14px auto 0;
+  background:radial-gradient(circle,var(--oro) 0 4px,transparent 5px) center/14px 14px no-repeat,
+             linear-gradient(90deg,transparent,var(--oro) 20%,var(--oro) 42%,transparent 42%,transparent 58%,var(--oro) 58%,var(--oro) 80%,transparent) center/100% 2px no-repeat}
+
+.ss27-cal{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.ss27-ev{--c:var(--rojo-2);position:relative;display:grid;grid-template-columns:86px 1fr auto;gap:18px;align-items:center;
+  background:#fff;border:1px solid var(--linea);border-radius:22px;padding:18px 16px 18px 18px;box-shadow:0 6px 22px rgba(40,10,10,.06);
+  opacity:0;transform:translateY(30px) scale(.97);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1.15),box-shadow .2s}
+.ss27-ev::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:5px;border-radius:0 6px 6px 0;background:var(--c)}
+.ss27-ev.in{opacity:1;transform:none}
+.ss27-ev:hover{box-shadow:0 12px 30px rgba(40,10,10,.12)}
+.ss27-ev.main{background:linear-gradient(135deg,#fffaf0,#fff 60%);border-color:rgba(212,166,70,.55)}
+.ss27-date{text-align:center;border-radius:16px;padding:9px 4px;background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 65%,#000));color:#fff;line-height:1.05}
+.ss27-date .dw{display:block;font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.92}
+.ss27-date .dn{display:block;font-size:2rem;font-weight:800;margin:3px 0}
+.ss27-date .dn.two{font-size:1.4rem;margin:6px 0}
+.ss27-date .dm{display:block;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.92}
+.ss27-txt h3{margin:0 0 .3em;font-size:1.12rem;color:var(--tinta)}
+.ss27-txt p{margin:0;color:var(--gris);font-size:.96rem;line-height:1.5}
+.ss27-txt p+p{margin-top:.3em}
+.ss27-time{display:inline-flex;align-items:center;gap:6px;margin-bottom:.45em;padding:4px 11px;border-radius:999px;background:var(--granate-50);color:var(--rojo);font-weight:800;font-size:.95rem}
+.ss27-time svg{width:15px;height:15px}
+.ss27-add{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;border:1.5px solid var(--linea);color:var(--rojo);background:#fff;text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
+.ss27-add:hover,.ss27-add:focus-visible{background:var(--granate-50);border-color:var(--rojo);transform:translateY(-2px)}
+.ss27-add svg{width:24px;height:24px}
+.ss27-add span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ss27-note{text-align:center;color:var(--gris);font-size:.85rem;margin:14px 0 0}
+@media (max-width:560px){
+  .ss27-ev{grid-template-columns:66px 1fr;grid-template-rows:auto 1fr;column-gap:13px;row-gap:8px;align-items:start}
+  .ss27-date{grid-column:1;grid-row:1;padding:7px 2px}
+  .ss27-date .dn{font-size:1.65rem}.ss27-date .dn.two{font-size:1.15rem}
+  .ss27-txt{grid-column:2;grid-row:1/3}
+  .ss27-add{grid-column:1;grid-row:2;align-self:end;justify-self:center;width:38px;height:38px;border-radius:11px}
+  .ss27-add svg{width:21px;height:21px}
+}
+
+.ss27-himno{position:relative;margin:0 auto;max-width:560px;padding:34px 26px 30px;border-radius:24px;text-align:center;
+  background:linear-gradient(180deg,#fffaf0,#fff);border:1px solid rgba(212,166,70,.45);box-shadow:0 10px 30px rgba(120,80,10,.08)}
+.ss27-himno .estr{font-family:var(--serif);font-size:1.12rem;line-height:1.7;color:#2a2323;margin:0;white-space:pre-line}
+.ss27-himno .estr+.estr{margin-top:1.2em}
+.ss27-himno .estr.coro{color:var(--rojo);font-style:italic;font-weight:600}
+.ss27-himno .sep{display:block;width:44px;height:2px;margin:1.2em auto;background:var(--oro);border-radius:2px}
+
+.ss27-video{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(40,10,10,.14);background:#000;aspect-ratio:16/9}
+.ss27-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ss27-cap{text-align:center;color:var(--gris);font-size:.92rem;margin:10px 0 0}
+.ss27-libro{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center;margin-top:30px;padding:22px;border-radius:22px;background:var(--fondo-2);border:1px solid var(--linea)}
+.ss27-libro img{width:100%;border-radius:8px;box-shadow:0 10px 24px rgba(0,0,0,.2);transform:rotate(-2deg)}
+.ss27-libro h3{margin:0 0 .3em;font-family:var(--serif);font-size:1.35rem;color:var(--rojo)}
+.ss27-libro p{margin:0 0 1em;color:var(--gris)}
+@media (max-width:560px){.ss27-libro{grid-template-columns:1fr;text-align:center}.ss27-libro img{max-width:150px;margin:0 auto}}
+
+@media (prefers-reduced-motion:reduce){
+  .ss27-emb,.ss27-kick,.ss27-title .ch,.ss27-sub,.ss27-count{animation:none;opacity:1;transform:none}
+  .ss27-ev{opacity:1;transform:none;transition:none}
+}
+</style>
+<div class="ss27">
+<header class="ss27-hero">
+  <canvas id="ss27-luz" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <svg class="ss27-emb" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M32 58c0-16 2-30 10-44"/><path d="M33 46c-6-1-10-5-11-11 6 0 10 4 11 11z" fill="currentColor" fill-opacity=".25"/><path d="M34 36c-5-2-8-6-8-11 5 1 8 5 8 11z" fill="currentColor" fill-opacity=".25"/><path d="M36 27c-4-2-6-6-6-10 4 1 6 5 6 10z" fill="currentColor" fill-opacity=".25"/><path d="M35 44c6-2 10-6 10-12-6 1-9 6-10 12z" fill="currentColor" fill-opacity=".25"/><path d="M37 34c5-2 8-6 8-11-5 1-7 5-8 11z" fill="currentColor" fill-opacity=".25"/>
+      <path d="M10 14l44 34M54 14L10 48"/><path d="M10 14l7 1-1-7M54 14l-7 1 1-7"/><path d="M50 45l4 3 1-5M14 45l-4 3-1-5"/>
+    </svg>
+    <p class="ss27-kick">Fiestas patronales · Enero 2027</p>
+    <h1 class="ss27-title" aria-label="San Sebastián Mártir"><span class="w1" aria-hidden="true">San Sebastián</span><span class="w2" aria-hidden="true">Mártir</span></h1>
+    <p class="ss27-sub">Al patrono de nuestro pueblo, protector nuestro, mártir de Jesucristo, sube nuestra oración y agradecimiento.</p>
+    <div class="ss27-count" id="ss27-count" hidden aria-live="polite"><div><b id="ss27-d">0</b><span>días</span></div><div><b id="ss27-h">0</b><span>horas</span></div><div><b id="ss27-m">0</b><span>min</span></div></div>
+  </div>
+</header>
+
+<div class="ss27-body">
+  <p class="ss27-intro">Celebramos un año más la fiesta de nuestro santo patrono. Te esperamos para prepararnos juntos con el triduo y vivir con alegría su día grande.</p>
+
+  <h2 class="ss27-h"><small>17 · 18 · 19 · 20 de enero</small>Programa de la fiesta</h2>
+  <ol class="ss27-cal">
+    <li class="ss27-ev" style="--c:#b3121c">
+      <div class="ss27-date"><span class="dw">Dom · Mar</span><span class="dn two">17-19</span><span class="dm">Ene</span></div>
+      <div class="ss27-txt">
+        <span class="ss27-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>18:30 h</span>
+        <h3>Triduo a San Sebastián</h3>
+        <p>Santa Misa del triduo el <b>domingo 17</b>, <b>lunes 18</b> y <b>martes 19</b> de enero.</p>
+      </div>
+      <a class="ss27-add" href="/sansebastian/2027-01-17-triduo.ics" download aria-label="Añadir el triduo al calendario">{{cal}}<span>Añadir al calendario</span></a>
+    </li>
+    <li class="ss27-ev" style="--c:#c48a1c">
+      <div class="ss27-date"><span class="dw">Dom</span><span class="dn">17</span><span class="dm">Ene</span></div>
+      <div class="ss27-txt">
+        <span class="ss27-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>12:00 h</span>
+        <h3>Jornada sobre San Sebastián</h3>
+        <p>Una mañana para conocer mejor la vida y el testimonio de nuestro patrono.</p>
+      </div>
+      <a class="ss27-add" href="/sansebastian/2027-01-17-jornada.ics" download aria-label="Añadir la jornada al calendario">{{cal}}<span>Añadir al calendario</span></a>
+    </li>
+    <li class="ss27-ev main" style="--c:#7a0006">
+      <div class="ss27-date"><span class="dw">Mié</span><span class="dn">20</span><span class="dm">Ene</span></div>
+      <div class="ss27-txt">
+        <span class="ss27-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>12:00 h</span>
+        <h3>Fiesta de San Sebastián Mártir</h3>
+        <p><b>Santa Misa solemne</b> y, al terminar, <b>procesión</b> con la imagen del santo por las calles del pueblo.</p>
+      </div>
+      <a class="ss27-add" href="/sansebastian/2027-01-20-fiesta.ics" download aria-label="Añadir la fiesta de San Sebastián al calendario">{{cal}}<span>Añadir al calendario</span></a>
+    </li>
+  </ol>
+  <p class="ss27-note">Pulsa el icono del calendario para guardar cada cita en tu móvil.</p>
+
+  <h2 class="ss27-h"><small>Para cantar juntos</small>Himno a San Sebastián Mártir</h2>
+  <div class="ss27-himno">
+    <p class="estr coro">¡Oh mártir de Jesucristo!,
+patrono de esta Ciudad,
+tu protección imploramos,
+¡glorioso San Sebastián!</p>
+    <span class="sep" aria-hidden="true"></span>
+    <p class="estr">Por caminos imperiales
+tu señorío marcabas.
+Las águilas de estandarte
+por el viento desplegadas,
+hasta Roma las llevaste
+bajo tu fuerza, mandadas.</p>
+    <p class="estr">La fe de Cristo pusiste
+en esas duras calzadas.
+Sembraste de caridad
+donde la necesitaban.
+Tu vida por amor diste
+con tu sangre derramada.</p>
+    <p class="estr">Cristo fue tu fortaleza,
+horizonte de esperanza.
+Prendiste el fuego divino
+y te metiste en las almas.
+Hasta nosotros llegaste
+como el correr de las aguas.</p>
+  </div>
+
+  <h2 class="ss27-h"><small>Para conocerle mejor</small>Otros recursos</h2>
+  <div class="ss27-video"><iframe src="https://www.youtube-nocookie.com/embed/mftR3xsii78" title="Vídeo sobre San Sebastián Mártir" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  <p class="ss27-cap">San Sebastián Mártir, patrono de San Sebastián de los Reyes</p>
+  <div class="ss27-video" style="margin-top:30px"><iframe src="https://www.youtube-nocookie.com/embed/LA6AyUerFa0" title="Cortometraje sobre San Sebastián" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  <p class="ss27-cap">Cortometraje sobre San Sebastián</p>
+  <div class="ss27-libro">
+    <img src="/assets/media/img_2898-1920w-9928ef.jpeg" alt="Portada de la novela «Pretoriano y mártir»" width="236" height="375" loading="lazy">
+    <div>
+      <h3>Novela «Pretoriano y mártir»</h3>
+      <p>La vida de San Sebastián contada como novela: del ejército imperial de Roma al testimonio de la fe.</p>
+      <a class="btn" href="https://www.amazon.es/Pretoriano-m%C3%A1rtir-Novela-Sebasti%C3%A1n-Arcaduz/dp/8413684056" target="_blank" rel="noopener">Comprar en Amazon</a>
+    </div>
+  </div>
+</div>
+</div>
+<script>
+(function () {
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Título: letras que aparecen una a una */
+  document.querySelectorAll(".ss27-title [class^=w]").forEach(function (w, wi) {
+    var t = w.textContent; w.textContent = "";
+    t.split("").forEach(function (c, i) {
+      var s = document.createElement("span");
+      s.className = "ch"; s.textContent = c === " " ? " " : c;
+      s.style.animationDelay = (0.7 + wi * 0.7 + i * 0.06) + "s, " + (2 + i * 0.1) + "s";
+      w.appendChild(s);
+    });
+  });
+
+  /* Chispas doradas que suben en la cabecera */
+  var cv = document.getElementById("ss27-luz");
+  if (cv && cv.getContext && !reduce) {
+    var ctx = cv.getContext("2d"), ps = [], W, H, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function size() { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    size(); window.addEventListener("resize", size);
+    var n = Math.round(Math.min(70, W / 12));
+    for (var i = 0; i < n; i++) ps.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.8 + .5, s: Math.random() * .4 + .15, d: Math.random() * 6.28, a: Math.random() });
+    var vis = true;
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }).observe(cv);
+    (function loop() {
+      if (vis) {
+        ctx.clearRect(0, 0, W, H);
+        ps.forEach(function (p) {
+          p.d += .012; p.y -= p.s; p.x += Math.sin(p.d) * .3; p.a += .015;
+          if (p.y < -6) { p.y = H + 6; p.x = Math.random() * W; }
+          ctx.globalAlpha = .35 + Math.abs(Math.sin(p.a)) * .55;
+          ctx.fillStyle = "#f4d98f";
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+      }
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  /* Cuenta atrás hasta el día 20 a las 12:00 (hora de Madrid) */
+  var fiesta = Date.parse("2027-01-20T12:00:00+01:00"), box = document.getElementById("ss27-count");
+  function tick() {
+    var ms = fiesta - Date.now();
+    if (ms <= 0) { box.hidden = true; return; }
+    box.hidden = false;
+    document.getElementById("ss27-d").textContent = Math.floor(ms / 864e5);
+    document.getElementById("ss27-h").textContent = Math.floor(ms / 36e5) % 24;
+    document.getElementById("ss27-m").textContent = Math.floor(ms / 6e4) % 60;
+  }
+  if (box) { tick(); setInterval(tick, 30000); }
+
+  /* Tarjetas del programa: aparecen al hacer scroll */
+  var evs = document.querySelectorAll(".ss27-ev");
+  if (reduce || !("IntersectionObserver" in window)) { evs.forEach(function (e) { e.classList.add("in"); }); }
+  else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: .12 });
+    evs.forEach(function (e, i) { e.style.transitionDelay = i * 90 + "ms"; io.observe(e); });
+  }
+})();
+</script>
