@@ -16,6 +16,7 @@ manzana desde el panel de administración):
   - Naves, colegios, comercios, hospital, etc. no cuentan.
 """
 import collections
+import sys
 import json
 import os
 import re
@@ -23,6 +24,7 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "data", "nuevos-vecinos")
 DST = os.path.join(ROOT, "static", "nuevos-vecinos")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 RES = {"residential", "apartments", "house", "detached", "terrace", "semidetached_house", "dormitory"}
 NONRES = {"industrial", "warehouse", "school", "retail", "office", "commercial", "service", "stadium",
@@ -112,10 +114,6 @@ def main():
         }
     meta = {"oeste": W, "norte": N, "kx": KX, "ky": KY, "personas_por_vivienda": PERSONAS_POR_VIVIENDA,
             "atribucion": "© colaboradores de OpenStreetMap (ODbL)"}
-    os.makedirs(DST, exist_ok=True)
-    with open(os.path.join(DST, "manzanas.json"), "w", encoding="utf-8") as f:
-        json.dump({"meta": meta, "manzanas": out}, f, ensure_ascii=False, separators=(",", ":"))
-
     s = open(os.path.join(SRC, "mapa_sanse_europa_A1.svg"), encoding="utf-8").read()
     s = re.sub(r'\s(?:xmlns:inkscape|inkscape:[a-z]+)="[^"]*"', "", s)
     s = re.sub(r'<desc>.*?</desc>', "", s, flags=re.S)
@@ -128,10 +126,16 @@ def main():
     s = re.sub(r'\sdata-[a-z0-9-]+="[^"]*"', "", s)
     s = re.sub(r">\s+<", "><", s)
     s = re.sub(r'\swidth="[\d.]+" height="[\d.]+"(?= viewBox)', "", s, count=1)
+    # zona de reparto (Moscatelares) con los bloques y viviendas del Catastro
+    import nv_zona
+    s, nuevos = nv_zona.aplicar(meta, out, s)
+    os.makedirs(DST, exist_ok=True)
+    with open(os.path.join(DST, "manzanas.json"), "w", encoding="utf-8") as f:
+        json.dump({"meta": meta, "manzanas": out}, f, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(DST, "mapa.svg"), "w", encoding="utf-8") as f:
         f.write(s)
-    tot = sum(m["v"] for m in out.values())
-    print(f"{len(out)} manzanas · {sum(m['s'] for m in out.values())} seleccionables · ≈{tot} viviendas · "
+    tot = sum(m["v"] for m in nuevos.values())
+    print(f"{len(out)} manzanas · {len(nuevos)} bloques en la zona · {tot} viviendas (Catastro) · "
           f"mapa {len(s)//1024} KB")
 
 

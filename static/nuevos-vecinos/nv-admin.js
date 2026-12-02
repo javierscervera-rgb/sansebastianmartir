@@ -41,7 +41,7 @@
       sessionStorage.setItem("nv-clave", clave);
       $("nva-login").hidden = true; $("nva-app").hidden = false;
       if (!mapa) {
-        mapa = new NV.Mapa($("nva-mapa"), { datos: datos, onTap: tocar, tip: tip });
+        mapa = new NV.Mapa($("nva-mapa"), { datos: datos, onTap: tocar, tip: tip, inicio: NV.zonaCaja(datos) });
         mapa.cargar(raiz.getAttribute("data-mapa")).then(function () {
           pintar();
           var ids = Object.keys(casaDe).concat(Object.keys(buzDe));
@@ -230,7 +230,10 @@
   function verManzana(id) {
     foco = { tipo: "mz", id: id }; pintar();
     var m = datos.manzanas[id], aj = ajustes[id] || {};
-    var auto = m.r === -1 ? "sin edificios en el mapa: estimación pendiente" : "≈ " + NV.fmt(m.v) + " viviendas (estimación automática)";
+    var auto = m.rev ? "≈ " + NV.fmt(m.v) + " viviendas estimadas por superficie (" + m.rev + ")"
+      : m.n >= 501 ? NV.fmt(m.v) + " viviendas según el Catastro"
+      : !m.z ? "fuera de la zona de este año"
+      : m.r === -1 ? "sin edificios en el mapa: estimación pendiente" : "≈ " + NV.fmt(m.v) + " viviendas (estimación automática)";
     var sel = aj.s != null ? aj.s : !!m.s;
     $("nva-info").innerHTML = '<div class="nv-ficha"><div class="nom">Bloque ' + m.n + "</div><div><small>" + esc(m.k.join(" · ")) + "</small></div>" +
       "<div>" + auto + "</div>" +

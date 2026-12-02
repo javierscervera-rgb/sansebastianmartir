@@ -28,6 +28,23 @@
     var m = datos.manzanas[id];
     return !!(m && m.s);
   };
+  /* zona de reparto */
+  NV.enZona = function (datos, x, y) {
+    var z = datos.meta.zona;
+    if (!z) return true;
+    var P = z.svg, c = false;
+    for (var i = 0, j = P.length - 1; i < P.length; j = i++) {
+      if ((P[i][1] > y) !== (P[j][1] > y) && x < (P[j][0] - P[i][0]) * (y - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) c = !c;
+    }
+    return c;
+  };
+  NV.zonaCaja = function (datos) {
+    var z = datos.meta.zona;
+    if (!z) return null;
+    var xs = z.svg.map(function (p) { return p[0]; }), ys = z.svg.map(function (p) { return p[1]; });
+    var x0 = Math.min.apply(null, xs), y0 = Math.min.apply(null, ys);
+    return { x: x0, y: y0, w: Math.max.apply(null, xs) - x0, h: Math.max.apply(null, ys) - y0 };
+  };
   NV.fmt = function (n) { return Math.round(n).toLocaleString("es-ES"); };
 
   /* ---------- punto en polígono a partir del atributo d ("M x,y x,y …Z") ---------- */
@@ -174,7 +191,9 @@
 
   /* manzana que contiene (o la más cercana a) un punto en metros */
   NV.Mapa.prototype.manzanaEn = function (x, y, radio) {
-    var self = this, ids = Object.keys(this.paths), id;
+    // primero los bloques de la zona (los del Catastro), que están encima de las manzanas antiguas
+    var self = this, D = this.datos.manzanas, id;
+    var ids = Object.keys(this.paths).sort(function (a, b) { return (D[b].z && D[b].s ? 1 : 0) - (D[a].z && D[a].s ? 1 : 0); });
     for (var i = 0; i < ids.length; i++) {
       var b = this.datos.manzanas[ids[i]].b;
       if (x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3] && dentro(this.paths[ids[i]], x, y)) return ids[i];

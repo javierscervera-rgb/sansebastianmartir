@@ -52,7 +52,7 @@
   });
 
   function irA(n) {
-    [1, 2, 3].forEach(function (i) { $("nv-p" + i).hidden = i !== n; });
+    [1, 2, 3, 4].forEach(function (i) { $("nv-p" + i).hidden = i !== n; });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   $("nv-atras").onclick = function () { irA(1); };
@@ -63,7 +63,7 @@
     if (abierto) { buscarCasa(); return; }
     abierto = true;
     Promise.all([pDatos, cargarEstado()]).then(function () {
-      mapa = new NV.Mapa($("nv-mapa"), { datos: datos, onTap: tocar, tip: tip });
+      mapa = new NV.Mapa($("nv-mapa"), { datos: datos, onTap: tocar, tip: tip, inicio: NV.zonaCaja(datos) });
       return mapa.cargar(raiz.getAttribute("data-mapa"));
     }).then(function () {
       pintar();
@@ -85,6 +85,7 @@
     else if (buz.indexOf(id) >= 0) s = "Lo vas a buzonear tú";
     else if (otrasCasas[id]) s = "Ya cubierto (vive aquí alguien que ayuda)";
     else if (otrosBuz[id]) s = "Ya lo reparte otra persona";
+    else if (!datos.manzanas[id].z) s = "Fuera de la zona de este año";
     else if (!NV.seleccionable(datos, estado.ajustes, id)) s = "Sin viviendas";
     else s = "Libre · pulsa para elegirlo";
     return "<b>Bloque " + i.n + "</b> · " + vivTxt(i) + "<br>" + (i.calles || "") + "<br><i>" + s + "</i>";
@@ -109,6 +110,7 @@
   function tocar(id) {
     if (!id) return;
     if (modo === "casa") {
+      if (!datos.manzanas[id].z) { fuera(true); return; }
       casa = id;
       buz = buz.filter(function (x) { return x !== id; });
       pintar();
@@ -121,6 +123,7 @@
     if (i >= 0) { buz.splice(i, 1); pintar(); return; }
     if (otrasCasas[id]) return aviso("Aquí ya vive alguien que nos ayuda: este bloque ya está cubierto.");
     if (otrosBuz[id]) return aviso("Este bloque ya lo va a buzonear otra persona.");
+    if (!datos.manzanas[id].z) return aviso("Este año solo repartimos en Moscatelares, dentro de la línea roja.");
     if (!NV.seleccionable(datos, estado.ajustes, id)) return aviso("En este bloque no hay viviendas para buzonear.");
     buz.push(id);
     pintar();
@@ -198,7 +201,10 @@
       });
     }).then(function (g) {
       var id = null, pt = g && g.pt;
-      if (g && g.exacto) id = mapa.manzanaEn(pt.x, pt.y, 40);
+      if (g && g.exacto) {
+        if (!NV.enZona(datos, pt.x, pt.y)) { fuera(false); return; }
+        id = mapa.manzanaEn(pt.x, pt.y, 40);
+      }
       if (id) {
         casa = id; pintar(); setModo("buz");
         mapa.irA(datos.manzanas[id].c[0], datos.manzanas[id].c[1], window.innerWidth < 700 ? 380 : 650);
@@ -206,12 +212,22 @@
         return;
       }
       var ids = manzanasDeCalle(calle);
-      if (ids.length) mapa.irAManzanas(ids, 80);
-      else if (pt) mapa.irA(pt.x, pt.y, 700);
+      var enZona = ids.filter(function (k) { return datos.manzanas[k].z; });
+      if (ids.length && !enZona.length) { fuera(false); return; }  // la calle entera está fuera de la zona
+      if (enZona.length) mapa.irAManzanas(enZona, 80);
+      else if (pt && NV.enZona(datos, pt.x, pt.y)) mapa.irA(pt.x, pt.y, 700);
+      else mapa.encajar(NV.zonaCaja(datos));
       setModo("casa");
       aviso("No hemos encontrado el número exacto: toca en el mapa el bloque donde vives.");
     });
   }
+
+  /* vive fuera de la zona de este año */
+  function fuera(porToque) {
+    $("nv-fuera-volver").hidden = !porToque;
+    irA(4);
+  }
+  $("nv-fuera-volver").onclick = function () { irA(2); setModo("casa"); };
 
   $("nv-ir-btn").onclick = function () {
     var ids = manzanasDeCalle($("nv-ir").value);
