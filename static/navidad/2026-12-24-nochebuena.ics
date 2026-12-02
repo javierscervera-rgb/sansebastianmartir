@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Parroquia San Sebastian Martir//Navidad 2026//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2026-12-24-nochebuena@sansebastianmartir.es
+DTSTAMP:20261202T080000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Nochebuena y Misa del Gallo
+LOCATION:Parroquia San Sebastián Mártir\, San Sebastián de los Reyes
+DESCRIPTION:Santa Misa a las 9:00 y 19:30 (Misa de vísperas). NO hay Ado
+ ración Eucarística. Misa del Gallo a medianoche (0:00) con brindis al t
+ erminar la celebración.\n\nwww.sansebastianmartir.es/navidad
+URL:https://www.sansebastianmartir.es/navidad
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Parroquia San Sebastian Martir//Navidad 2026//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2026-12-31-nochevieja@sansebastianmartir.es
+DTSTAMP:20261202T080000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Nochevieja
+LOCATION:Parroquia San Sebastián Mártir\, San Sebastián de los Reyes
+DESCRIPTION:Santa Misa a las 9:00 y 19:30 (Misa de víspera). NO hay Ador
+ ación Eucarística.\n\nwww.sansebastianmartir.es/navidad
+URL:https://www.sansebastianmartir.es/navidad
+END:VEVENT
+END:VCALENDAR

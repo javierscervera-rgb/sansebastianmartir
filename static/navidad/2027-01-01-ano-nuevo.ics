@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Parroquia San Sebastian Martir//Navidad 2026//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-01-01-ano-nuevo@sansebastianmartir.es
+DTSTAMP:20261202T080000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Año Nuevo: Santa María\, Madre de Dios
+LOCATION:Parroquia San Sebastián Mártir\, San Sebastián de los Reyes
+DESCRIPTION:Fiesta de precepto. Se suprime la Misa de las 9:30. Santa Mis
+ a a las 11:00\, 12:30 y 19:30.\n\nwww.sansebastianmartir.es/navidad
+URL:https://www.sansebastianmartir.es/navidad
+END:VEVENT
+END:VCALENDAR

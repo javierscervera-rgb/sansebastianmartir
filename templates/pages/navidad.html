@@ -1,0 +1,294 @@
+<style>
+/* ---------- Navidad 2026 (página propia) ---------- */
+.nv26{--noche:#0e1b33;--noche-2:#1c2f55;--oro:#d9ad4f;--oro-2:#f6dc93}
+.nv26-hero{position:relative;overflow:hidden;color:#fff;text-align:center;padding:72px 20px 84px;
+  background:radial-gradient(120% 90% at 50% 0%,#2a4277 0%,var(--noche-2) 38%,var(--noche) 70%,#5a0a10 135%)}
+.nv26-hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.nv26-hero .wrap{position:relative}
+.nv26-hero .crumbs,.nv26-hero .crumbs a{color:rgba(255,255,255,.75)}
+.nv26-star{display:block;width:54px;height:54px;margin:0 auto 6px;color:var(--oro-2);filter:drop-shadow(0 0 14px rgba(246,220,147,.8));animation:nv-star 3.2s ease-in-out infinite}
+@keyframes nv-star{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.12) rotate(8deg)}}
+.nv26-title{font-family:var(--serif);font-weight:600;margin:0;line-height:1;letter-spacing:.01em}
+.nv26-title .w1{display:block;font-size:clamp(3.4rem,12vw,7rem)}
+.nv26-title .w2{display:block;font-size:clamp(2.2rem,7vw,4.2rem);letter-spacing:.18em;margin-top:.12em;font-family:var(--sans);font-weight:800}
+.nv26-title .ch{display:inline-block;opacity:0;transform:translateY(.5em) scale(.7) rotate(-8deg);
+  background:linear-gradient(100deg,#fff 0%,var(--oro-2) 30%,var(--oro) 50%,var(--oro-2) 70%,#fff 100%);background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:nv-in .8s cubic-bezier(.2,.9,.3,1.25) forwards,nv-shine 6s linear 1.6s infinite}
+@keyframes nv-in{to{opacity:1;transform:none}}
+@keyframes nv-shine{from{background-position:100% 0}to{background-position:-200% 0}}
+.nv26-sub{margin:18px 0 0;font-size:1.05rem;color:rgba(255,255,255,.85);opacity:0;animation:nv-in 1s ease 1.6s forwards;transform:translateY(10px)}
+.nv26-hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:46px;background:#fff;
+  clip-path:path("M0 30 Q 12% 0 25% 22 T 50% 18 T 75% 22 T 100% 12 V46 H0Z");clip-path:polygon(0 60%,8% 35%,18% 55%,30% 30%,42% 52%,55% 28%,67% 50%,80% 32%,90% 52%,100% 36%,100% 100%,0 100%)}
+
+.nv26-body{max-width:800px;margin:0 auto;padding:24px 20px 72px}
+.nv26-intro{font-family:var(--serif);font-size:clamp(1.12rem,2.4vw,1.3rem);line-height:1.75;color:#2a2323;text-align:center;margin:8px 0 0}
+.nv26-intro .wd{opacity:0;filter:blur(4px);transition:opacity .5s ease,filter .5s ease}
+.nv26-intro .wd.on{opacity:1;filter:none}
+.nv26-intro strong{color:var(--granate);letter-spacing:.06em}
+.nv26-intro .firma{display:block;margin-top:.9em;font-style:italic;color:var(--granate)}
+
+.nv26-h{position:relative;text-align:center;margin:64px 0 28px;font-family:var(--serif);font-size:clamp(1.8rem,4.5vw,2.5rem);color:var(--granate)}
+.nv26-h small{display:block;font-family:var(--sans);font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;color:#a77a1f;margin-bottom:.4em;font-weight:700}
+.nv26-h::after{content:"";display:block;width:180px;height:14px;margin:14px auto 0;
+  background:radial-gradient(circle,var(--oro) 0 4px,transparent 5px) center/14px 14px no-repeat,
+             linear-gradient(90deg,transparent,var(--oro) 20%,var(--oro) 42%,transparent 42%,transparent 58%,var(--oro) 58%,var(--oro) 80%,transparent) center/100% 2px no-repeat}
+
+.nv26-cal{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.nv26-ev{--c:#c79a3b;position:relative;display:grid;grid-template-columns:78px 1fr auto;gap:16px;align-items:center;
+  background:#fff;border:1px solid var(--linea);border-radius:20px;padding:16px 14px 16px 16px;box-shadow:0 6px 22px rgba(40,10,10,.06);
+  opacity:0;transform:translateY(34px) scale(.97);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1.15),box-shadow .2s}
+.nv26-ev::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:5px;border-radius:0 6px 6px 0;background:var(--c)}
+.nv26-ev.in{opacity:1;transform:none}
+.nv26-ev:hover{box-shadow:0 12px 30px rgba(40,10,10,.12)}
+.nv26-date{text-align:center;border-radius:14px;padding:8px 4px;background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));color:#fff;line-height:1.05}
+.nv26-date .dw{display:block;font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+.nv26-date .dn{display:block;font-size:1.9rem;font-weight:800;margin:2px 0}
+.nv26-date .dn.two{font-size:1.35rem}
+.nv26-date .dm{display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;opacity:.9}
+.nv26-txt h3{margin:0 0 .25em;font-size:1.08rem;letter-spacing:.01em;color:var(--tinta)}
+.nv26-txt h3 .ico{margin-right:.35em}
+.nv26-txt p{margin:0;color:var(--gris);font-size:.95rem;line-height:1.5}
+.nv26-txt p+p{margin-top:.3em}
+.nv26-txt b{color:var(--tinta)}
+.nv26-add{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;border:1.5px solid var(--linea);color:var(--granate);background:#fff;text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
+.nv26-add:hover,.nv26-add:focus-visible{background:var(--granate-50);border-color:var(--granate);transform:translateY(-2px)}
+.nv26-add svg{width:24px;height:24px}
+.nv26-note{text-align:center;color:var(--gris);font-size:.85rem;margin:14px 0 0}
+@media (max-width:560px){.nv26-ev{grid-template-columns:64px 1fr;gap:12px}.nv26-add{grid-column:1/-1;width:auto;height:40px;display:flex;gap:8px;font-weight:600;font-size:.9rem}.nv26-add span{display:inline}}
+@media (min-width:561px){.nv26-add span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+
+.nv26-bend{display:grid;gap:12px}
+.nv26-bend details{border:1px solid var(--linea);border-radius:18px;background:#fff;box-shadow:0 4px 16px rgba(40,10,10,.05);overflow:hidden}
+.nv26-bend summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 18px;font-weight:700;font-size:1.02rem;color:var(--tinta)}
+.nv26-bend summary::-webkit-details-marker{display:none}
+.nv26-bend summary .n{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--granate);color:#fff;font-size:.9rem}
+.nv26-bend summary::after{content:"";margin-left:auto;flex:none;width:9px;height:9px;border:solid var(--granate);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s}
+.nv26-bend details[open] summary::after{transform:rotate(-135deg)}
+.nv26-bend details[open] summary{background:var(--granate-50)}
+.nv26-bend .in-b{padding:6px 22px 20px;font-family:var(--serif);font-size:1.05rem;line-height:1.7}
+.nv26-bend .rub{font-family:var(--sans);font-style:italic;color:var(--gris);font-size:.93rem}
+.nv26-bend .ref{font-family:var(--sans);font-weight:700;color:#a77a1f;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+.nv26-bend .r{font-weight:700;color:var(--granate)}
+.nv26-bend .pet{margin:.8em 0;padding-left:14px;border-left:3px solid var(--oro)}
+.nv26-bend .pet p{margin:0 0 .25em}
+.nv26-bend .lbl{font-family:var(--sans);font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#a77a1f;margin-right:.4em}
+.nv26-bend .verso{white-space:pre-line}
+@media (prefers-reduced-motion:reduce){
+  .nv26-title .ch,.nv26-sub{animation:none;opacity:1;transform:none}
+  .nv26-star{animation:none}
+  .nv26-intro .wd{opacity:1;filter:none;transition:none}
+  .nv26-ev{opacity:1;transform:none;transition:none}
+}
+</style>
+
+<div class="nv26">
+<header class="nv26-hero">
+  <canvas id="nv26-nieve" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <svg class="nv26-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5l2.6 7.1 7.4.3-5.8 4.6 2 7.2L12 16.5l-6.2 4.2 2-7.2L2 8.9l7.4-.3z"/></svg>
+    <h1 class="nv26-title" aria-label="Navidad 2026"><span class="w1" aria-hidden="true">Navidad</span><span class="w2" aria-hidden="true">2026</span></h1>
+    <p class="nv26-sub">Parroquia San Sebastián Mártir</p>
+  </div>
+</header>
+
+<div class="nv26-body">
+  <p class="nv26-intro" id="nv26-intro">Cristo es nuestra paz. Su llegada, su nacimiento, despierta en nuestras almas la seguridad de un Amor que nunca se acaba, de un sentido a todo lo que no entendemos, de un final feliz aún cuando el horizonte sea, en ocasiones, desconcertante. En esto consiste la paz que Él ha venido a traernos, la «libertad gloriosa de los hijos de Dios» <em>(Rm 8, 21)</em>. Podemos decir, debemos decir, aún más gritar a este mundo nuestro, con Cristo y en Cristo: <strong>FELIZ NAVIDAD</strong>.<span class="firma">¡Con todo cariño y nuestra bendición!</span></p>
+
+  <h2 class="nv26-h"><small>Diciembre 2026 · Enero 2027</small>Calendario de Navidad</h2>
+  <ol class="nv26-cal">
+    <li class="nv26-ev" style="--c:#2a9fc0">
+      <div class="nv26-date"><span class="dw">Mié</span><span class="dn">16</span><span class="dm">Dic</span></div>
+      <div class="nv26-txt"><h3><span class="ico" aria-hidden="true">🎵</span>Concierto Heraldos del Evangelio</h3><p>A las <b>17:30</b>, con villancicos populares en la iglesia y adoración al Santísimo.</p></div>
+      <a class="nv26-add" href="/navidad/2026-12-16-concierto.ics" download aria-label="Añadir el concierto al calendario">{{cal}}<span>Añadir al calendario</span></a>
+    </li>
+    <li class="nv26-ev" style="--c:#d0892a">
+      <div class="nv26-date"><span class="dw">Jue</span><span class="dn">17</span><span class="dm">Dic</span></div>
+      <div class="nv26-txt"><h3><span class="ico" aria-hidden="true">🥂</span>Adoración y brindis de Navidad</h3><p>Celebración de la Navidad con la Hermandad del Ssmo. Cristo de los Remedios.</p></div>
+      <a class="nv26-add" href="/navidad/2026-12-17-adoracion-brindis.ics" download aria-label="Añadir la adoración y brindis al calendario">{{cal}}<span>Añadir al calendario</span></a>
+    </li>
+    <li class="nv26-ev" style="--c:#24a58f">
+      <div class="nv26-date"><span class="dw">Sáb · Dom</span><span class="dn two">19-20</span><span class="dm">Dic</span></div>
+      <div class="nv26-txt"><h3><span class="ico" aria-hidden="true">🧸</span>Mercadillo benéfico</h3><p>Sábado y domingo en el centro parroquial.</p><p><b>Bendición de las imágenes del Niño Jesús</b> en todas las Misas.</p><p>Visita al Belén Monumental con los niños de los oratorios, después de la Misa de 11:00.</p></div>
+      <a class="nv26-add" href="/navidad/2026-12-19-mercadillo.ics" download aria-label="Añadir el mercadillo al calendario">{{cal}}<span>Añadir al calendario</span></a>
+    </li>
+    <li class="nv26-ev" style="--c:#3c9a3c">
+      <div class="nv26-date"><span class="dw">Jue</span><span class="dn">24</span><span class="dm">Dic</span></div>
+      <div class="nv26-txt"><h3><span class="ico" aria-hidden="true">🐓</span>Nochebuena y Misa del Gallo</h3><p>Santa Misa a las <b>9:00</b> y <b>19:30</b> (Misa de vísperas). <b>NO</b> hay Adoración Eucarística.</p><p><b>Misa del Gallo</b> a medianoche (<b>0:00</b>) con brindis al terminar la celebración.</p></div>
+      <a class="nv26-add" href="/navidad/2026-12-24-nochebuena.ics" download aria-label="Añadir Nochebuena al calendario">{{cal}}<span>Añadir al calendario</span></a>
+    </li>
+    <li class="nv26-ev" style="--c:#a3141c">
+      <div class="nv26-date"><span class="dw">Vie</span><span class="dn">25</span><span class="dm">Dic</span></div>
+      <div class="nv26-txt"><h3><span class="ico" aria-hidden="true">⭐</span>Solemnidad de la Natividad del Señor</h3><p>Se suprime la Misa de las 9:30.</p><p>Fiesta de precepto. <b>Santa Misa</b> a las 11:00, 12:30 y 19:30.</p></div>
+      <a class="nv26-add" href="/navidad/2026-12-25-natividad.ics" download aria-label="Añadir la Natividad del Señor al calendario">{{cal}}<span>Añadir al calendario</span></a>
+    </li>
+    <li class="nv26-ev" style="--c:#2c8fd6">
+      <div class="nv26-date"><span class="dw">Lun</span><span class="dn">28</span><span class="dm">Dic</span></div>
+      <div class="nv26-txt"><h3><span class="ico" aria-hidden="true">🙌</span>Alabanza de Navidad</h3><p>A las <b>21:00</b>, ¡alaba al Señor!</p></div>
+      <a class="nv26-add" href="/navidad/2026-12-28-alabanza.ics" download aria-label="Añadir la Alabanza de Navidad al calendario">{{cal}}<span>Añadir al calendario</span></a>
+    </li>
+    <li class="nv26-ev" style="--c:#14807a">
+      <div class="nv26-date"><span class="dw">Jue</span><span class="dn">31</span><span class="dm">Dic</span></div>
+      <div class="nv26-txt"><h3><span class="ico" aria-hidden="true">📅</span>Nochevieja</h3><p>Santa Misa a las <b>9:00</b> y <b>19:30</b> (Misa de víspera). <b>NO</b> hay Adoración Eucarística.</p></div>
+      <a class="nv26-add" href="/navidad/2026-12-31-nochevieja.ics" download aria-label="Añadir Nochevieja al calendario">{{cal}}<span>Añadir al calendario</span></a>
+    </li>
+    <li class="nv26-ev" style="--c:#3d5fb8">
+      <div class="nv26-date"><span class="dw">Vie</span><span class="dn">1</span><span class="dm">Ene</span></div>
+      <div class="nv26-txt"><h3><span class="ico" aria-hidden="true">🙏</span>Año Nuevo: Santa María, Madre de Dios</h3><p>Se suprime la Misa de las 9:30.</p><p>Fiesta de precepto. <b>Santa Misa</b> a las 11:00, 12:30 y 19:30.</p></div>
+      <a class="nv26-add" href="/navidad/2027-01-01-ano-nuevo.ics" download aria-label="Añadir Año Nuevo al calendario">{{cal}}<span>Añadir al calendario</span></a>
+    </li>
+    <li class="nv26-ev" style="--c:#6aa832">
+      <div class="nv26-date"><span class="dw">Dom</span><span class="dn">3</span><span class="dm">Ene</span></div>
+      <div class="nv26-txt"><h3><span class="ico" aria-hidden="true">🙌</span>Alabanza de Reyes</h3><p>A las <b>17:30</b>, ¡alaba al Señor!</p></div>
+      <a class="nv26-add" href="/navidad/2027-01-03-alabanza-reyes.ics" download aria-label="Añadir la Alabanza de Reyes al calendario">{{cal}}<span>Añadir al calendario</span></a>
+    </li>
+    <li class="nv26-ev" style="--c:#1f6e2c">
+      <div class="nv26-date"><span class="dw">Mié</span><span class="dn">6</span><span class="dm">Ene</span></div>
+      <div class="nv26-txt"><h3><span class="ico" aria-hidden="true">👑</span>Solemnidad de la Epifanía</h3><p>Misa de vísperas el martes 5 a las 19:30.</p><p>Fiesta de precepto. <b>Santa Misa</b> a las 9:30, 11:00, 12:30 y 19:30.</p></div>
+      <a class="nv26-add" href="/navidad/2027-01-06-epifania.ics" download aria-label="Añadir la Epifanía al calendario">{{cal}}<span>Añadir al calendario</span></a>
+    </li>
+  </ol>
+  <p class="nv26-note">Pulsa el icono del calendario para guardar cada cita en tu móvil.</p>
+
+  <h2 class="nv26-h"><small>Para rezar en familia</small>Bendición de la mesa en Nochebuena y Navidad</h2>
+  <div class="nv26-bend">
+    <details open>
+      <summary><span class="n">1</span>Comienzo</summary>
+      <div class="in-b">
+        <p class="rub">El papá, la mamá o alguna otra persona de la familia lleva en sus manos la Biblia, acompañado por el miembro más pequeño que lleva una vela encendida. Reunidos alrededor de la mesa el cabeza de familia introduce la oración «En el nombre del Padre y del Hijo y del Espíritu Santo» y, a continuación, uno de los miembros de la familia lee el siguiente texto de la Sagrada Escritura:</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="n">2</span>Lectura (Lc 2, 4-7a)</summary>
+      <div class="in-b">
+        <p class="ref">Lectura del santo Evangelio según san Lucas · Lc 2, 4-7a</p>
+        <p>En aquellos días, José, que era de la casa y familia de David, subió desde la ciudad de Nazaret, en Galilea, a la ciudad de David, que se llama Belén, en Judea, para inscribirse con su esposa María, que estaba encinta. Y mientras estaban allí le llegó el tiempo del parto, y dio a luz a su hijo primogénito, lo envolvió en pañales y lo acostó en un pesebre.</p>
+        <p>Palabra del Señor.</p>
+        <p class="rub">Todos responden:</p>
+        <p class="r">Gloria a Ti, Señor Jesús.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="n">3</span>Peticiones</summary>
+      <div class="in-b">
+        <p class="rub">El cabeza de familia introduce las peticiones diciendo:</p>
+        <p>En este momento en que nos hemos reunido toda la familia para iniciar las fiestas de Navidad, dirijamos nuestra oración al Señor Jesús, Hijo de Dios vivo y de Santa María, que quiso ser también hijo de una familia humana; digámosle:</p>
+        <p class="r">POR TU NACIMIENTO, SEÑOR, PROTEGE A NUESTRA FAMILIA.</p>
+        <p class="rub">A continuación se pueden ir turnando los miembros de la familia para rezar cada una de estas peticiones.</p>
+        <div class="pet"><p><span class="lbl">Lector</span>Señor Jesús, Palabra Eterna, que al venir al mundo, anunciaste la alegría a la tierra, alegra nuestros corazones con la alegría de tu visita.</p><p><span class="lbl">Todos</span><span class="r">POR TU NACIMIENTO, SEÑOR, PROTEGE A NUESTRA FAMILIA.</span></p></div>
+        <div class="pet"><p><span class="lbl">Lector</span>Tú que con tu nacimiento nos has revelado la fidelidad de Dios Padre a sus promesas, haz que nosotros seamos también fieles a las promesas de nuestro bautismo.</p><p><span class="lbl">Todos</span><span class="r">POR TU NACIMIENTO…</span></p></div>
+        <div class="pet"><p><span class="lbl">Lector</span>Tú que por tus ángeles anunciaste la paz a los hombres, conserva en tu paz nuestras vidas y que haya paz en nuestro país y en todo el mundo.</p><p><span class="lbl">Todos</span><span class="r">POR TU NACIMIENTO…</span></p></div>
+        <div class="pet"><p><span class="lbl">Lector</span>Tú que quisiste ser Hijo de Mujer, concédenos descubrir que María es también nuestra Madre y ayúdanos a amarla con la ternura filial de tu corazón.</p><p><span class="lbl">Todos</span><span class="r">POR TU NACIMIENTO…</span></p></div>
+        <div class="pet"><p><span class="lbl">Lector</span>Tú que conociste el dolor y la enfermedad, bendice y protege a nuestros familiares y amigos enfermos.</p><p><span class="lbl">Todos</span><span class="r">POR TU NACIMIENTO…</span></p></div>
+        <div class="pet"><p><span class="lbl">Lector</span>Tú que naciste pobre en Belén, acuérdate de los que estos días sufren las consecuencias de la crisis económica.</p><p><span class="lbl">Todos</span><span class="r">POR TU NACIMIENTO…</span></p></div>
+        <div class="pet"><p><span class="lbl">Lector</span>Tú que experimentaste el consuelo de tu Madre, fortalece a cuantos, en esta situación de pandemia, consuelan a los demás en los hospitales y residencias.</p><p><span class="lbl">Todos</span><span class="r">POR TU NACIMIENTO…</span></p></div>
+        <div class="pet"><p><span class="lbl">Lector</span>Tú que quisiste nacer en el seno de una familia, bendice nuestro hogar para que en él siempre reine el amor.</p><p><span class="lbl">Todos</span><span class="r">POR TU NACIMIENTO…</span></p></div>
+        <p class="rub">Se pueden añadir otras peticiones libres para pedir por los miembros de la familia que no están, o que han fallecido, por los enfermos o por cualquier otra situación de necesidad. Al terminar, el cabeza de familia dice:</p>
+        <p>Terminemos nuestras peticiones rezando la oración de los hijos de Dios:</p>
+        <p><span class="lbl">Todos</span><span class="r">Padre nuestro…</span></p>
+      </div>
+    </details>
+    <details>
+      <summary><span class="n">4</span>Oración de bendición</summary>
+      <div class="in-b">
+        <p class="rub">El padre de familia o quien preside la mesa lee la siguiente oración:</p>
+        <p class="verso">Bendícenos, Señor, al reunirnos
+para cenar en esta noche de luz
+y celebrar así tu presencia
+junto a la llamada que nos haces a nacer siempre de nuevo.</p>
+        <p class="verso">Bendice esta mesa,
+símbolo del compartir que tú quieres realizar
+con todos los seres humanos.
+Manifestación de los dones que nos has hecho
+a través del trabajo de este año
+y de la generosidad que nos invitas a cultivar.</p>
+        <p class="verso">Que esta noche y siempre
+nos visite el ángel de la Buena Noticia
+y abra nuestro espíritu a la gratitud,
+al sosiego de las cosas bien hechas
+de las que fluye ese empeño
+porque nadie quede excluido ni de la mesa ni de la fiesta.</p>
+        <p class="verso">Bendice con tu paz nuestro mundo,
+y visita a todos los que te invocamos
+para que esta y todas las noches tu presencia las haga buenas.</p>
+        <p class="rub">Todos responden:</p>
+        <p class="r">Amén.</p>
+        <p class="rub">A continuación se puede cantar algún villancico.</p>
+      </div>
+    </details>
+  </div>
+</div>
+</div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Título: letras que aparecen una a una */
+  document.querySelectorAll(".nv26-title [class^=w]").forEach(function (w, wi) {
+    var t = w.textContent; w.textContent = "";
+    t.split("").forEach(function (c, i) {
+      var s = document.createElement("span");
+      s.className = "ch"; s.textContent = c;
+      s.style.animationDelay = (wi * 0.55 + i * 0.08) + "s, " + (1.6 + i * 0.12) + "s";
+      w.appendChild(s);
+    });
+  });
+
+  /* Nieve en la cabecera */
+  var cv = document.getElementById("nv26-nieve");
+  if (cv && cv.getContext && !reduce) {
+    var ctx = cv.getContext("2d"), fl = [], W, H, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function size() { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    size(); window.addEventListener("resize", size);
+    var n = Math.round(Math.min(110, W / 9));
+    for (var i = 0; i < n; i++) fl.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.4 + .6, s: Math.random() * .6 + .25, d: Math.random() * 6.28 });
+    var vis = true;
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }).observe(cv);
+    (function loop() {
+      if (vis) {
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = "rgba(255,255,255,.85)";
+        ctx.beginPath();
+        fl.forEach(function (f) {
+          f.d += .01; f.y += f.s + f.r * .15; f.x += Math.sin(f.d) * .35;
+          if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
+          ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, 6.283);
+        });
+        ctx.fill();
+      }
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  /* Texto inicial: se va leyendo palabra a palabra */
+  var intro = document.getElementById("nv26-intro");
+  if (intro && !reduce) {
+    var words = [];
+    (function split(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(function (p) {
+            if (!p) return;
+            if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
+            var s = document.createElement("span"); s.className = "wd"; s.textContent = p; frag.appendChild(s); words.push(s);
+          });
+          c.parentNode.replaceChild(frag, c);
+        } else if (c.nodeType === 1) split(c);
+      });
+    })(intro);
+    words.forEach(function (w, i) { setTimeout(function () { w.classList.add("on"); }, 1400 + i * 70); });
+  }
+
+  /* Pastillas del calendario: aparecen al hacer scroll */
+  var evs = document.querySelectorAll(".nv26-ev");
+  if (reduce || !("IntersectionObserver" in window)) { evs.forEach(function (e) { e.classList.add("in"); }); }
+  else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: .12 });
+    evs.forEach(function (e, i) { e.style.transitionDelay = (i % 2) * 80 + "ms"; io.observe(e); });
+  }
+})();
+</script>

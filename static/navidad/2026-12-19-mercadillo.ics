@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Parroquia San Sebastian Martir//Navidad 2026//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2026-12-19-mercadillo@sansebastianmartir.es
+DTSTAMP:20261202T080000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261221
+SUMMARY:Mercadillo benéfico y bendición de las imágenes del Niño Jes
+ ús
+LOCATION:Centro Parroquial San Sebastián Mártir\, San Sebastián de los
+  Reyes
+DESCRIPTION:Mercadillo benéfico sábado y domingo en el centro parroquia
+ l. Bendición de las imágenes del Niño Jesús en todas las Misas. Visit
+ a al Belén Monumental con los niños de los oratorios\, después de la M
+ isa de 11:00.\n\nwww.sansebastianmartir.es/navidad
+URL:https://www.sansebastianmartir.es/navidad
+END:VEVENT
+END:VCALENDAR

@@ -33,6 +33,7 @@ ICONS = {
     "mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
     "chat": '<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12Z"/><path d="M9 10.5c.5 2 2 3.5 4.5 4.5l1.2-1.2"/>',
     "instagram": '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/>',
+    "calplus": '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/>',
     "youtube": '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor"/>',
 }
 
@@ -722,7 +723,7 @@ def main():
             title = re.sub(r"<[^>]+>|\s+", " ", m.group(1)).strip().capitalize() if m else title
         p["_title"] = title if title != SITE["name"] else ""
         if os.path.exists(override):
-            body = open(override, encoding="utf-8").read()
+            body = open(override, encoding="utf-8").read().replace("{{cal}}", icon("calplus"))
         else:
             body = page_body(p, crumbs_for(path))
         robots = '<meta name="robots" content="noindex">' if p.get("hidden") else ""

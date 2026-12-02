@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Parroquia San Sebastian Martir//Navidad 2026//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2026-12-25-natividad@sansebastianmartir.es
+DTSTAMP:20261202T080000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Solemnidad de la Natividad del Señor
+LOCATION:Parroquia San Sebastián Mártir\, San Sebastián de los Reyes
+DESCRIPTION:Fiesta de precepto. Se suprime la Misa de las 9:30. Santa Mis
+ a a las 11:00\, 12:30 y 19:30.\n\nwww.sansebastianmartir.es/navidad
+URL:https://www.sansebastianmartir.es/navidad
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Parroquia San Sebastian Martir//Navidad 2026//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-01-06-epifania@sansebastianmartir.es
+DTSTAMP:20261202T080000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Solemnidad de la Epifanía
+LOCATION:Parroquia San Sebastián Mártir\, San Sebastián de los Reyes
+DESCRIPTION:Fiesta de precepto. Misa de vísperas el día 5 a las 19:30. 
+ Santa Misa a las 9:30\, 11:00\, 12:30 y 19:30.\n\nwww.sansebastianmartir.
+ es/navidad
+URL:https://www.sansebastianmartir.es/navidad
+END:VEVENT
+END:VCALENDAR
