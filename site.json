@@ -144,6 +144,288 @@
       "low": true,
       "title": "Macroboda",
       "sub": "¿Puedes echarnos una mano?"
+    },
+    "/15-retablo": {
+      "img": "/assets/media/img_5018-089c6144-119a293c-1920w-aeea4d.jpg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/1oratorio_alpha": {
+      "img": "/assets/media/125342-1920w-0d1cc4.jpeg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/2oratorio": {
+      "img": "/assets/media/125342-1920w-0d1cc4.jpeg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/3oratorio": {
+      "img": "/assets/media/125342-1920w-0d1cc4.jpeg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/postcomunion": {
+      "img": "/assets/media/125342-1920w-0d1cc4.jpeg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/juniors": {
+      "img": "/assets/media/125342-1920w-0d1cc4.jpeg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/canciones": {
+      "img": "/assets/media/125342-1920w-0d1cc4.jpeg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/confirmacion-1-alpha": {
+      "img": "/assets/media/a9c43edaa674564b2e3d6bdcc8a6db18916b080247227a5bf1e610e0c2a6-f4aa53.jpeg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/confirmacion-life-teen": {
+      "img": "/assets/media/119865-1920w-9425d0.jpeg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/lifeteen": {
+      "img": "/assets/media/119865-1920w-9425d0.jpeg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/agenda-de-navidad": {
+      "img": "/assets/media/120483-1920w-b6eefe.jpeg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/navidad": {
+      "img": "/assets/media/120483-1920w-b6eefe.jpeg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/alabanza-todos-los-domingos": {
+      "img": "/assets/media/img_4989-1920w-fe4eff.jpg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/anfe": {
+      "img": "/assets/media/img_5009-1920w-5cdfd0.jpg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/asociación-de-la-medalla-milagrosa": {
+      "img": "/assets/media/milagrosa_blog_banner-1080x544-1920w-01e3c9.jpg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/ayúdanos": {
+      "img": "/assets/media/116568-1920w-a14d7d.jpeg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/balconeras-del-nino-jesus-y-san-sebastian-martir": {
+      "img": "/assets/media/unknown-96b1fec6-1920w-71ea88.jpeg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/camino---confirmación": {
+      "img": "/assets/media/250907-camino-de-santiago-17-1920w-d99238.jpg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/camino": {
+      "img": "/assets/media/250907-camino-de-santiago-17-1920w-d99238.jpg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/camino-de-santiago-en-familia": {
+      "img": "/assets/media/250907-camino-de-santiago-17-1920w-d99238.jpg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/camino-lebaniego": {
+      "img": "/assets/media/captura-de-pantalla-2021-06-09-a-las-18.07.51-1920w-edfde4.png",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/lebaniego---confirmacion": {
+      "img": "/assets/media/captura-de-pantalla-2021-06-09-a-las-18.07.51-1920w-edfde4.png",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/campamento-candeleda-2022": {
+      "img": "/assets/media/2e4f7df2-bffa-4a9d-97de-15d110220e81-1920w-086660.jpg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/casarme/-bautizar-a-mi-hijo/a": {
+      "img": "/assets/media/cq5dam.thumbnail.cropped.1500.844-1920w-9eb798.jpeg",
+      "pos": "center 45%",
+      "low": true,
+      "title": "Bautizar a mi hijo/a"
+    },
+    "/casarme/cursillos": {
+      "img": "/assets/media/123343-1920w-94f566.jpeg",
+      "pos": "center 45%",
+      "low": true,
+      "title": "Para casarme / cursillos"
+    },
+    "/comienza-la-catequesis-en-la-parroquia": {
+      "img": "/assets/media/125342-1920w-0d1cc4.jpeg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/inscripcion-catequesis": {
+      "img": "/assets/media/libros-comunion-1920w-1d1dce.png",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/concierto-de-los-heraldos-del-evangelio": {
+      "img": "/assets/media/img_4989-1920w-fe4eff.jpg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/confesion": {
+      "img": "/assets/media/2-8e4eb9e0-1920w-1bf7ad.jpg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/contacto": {
+      "img": "/assets/media/san-sebastian-martir-1920w-40d59a.jpg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/cristo": {
+      "img": "/assets/media/imagen-20-1920w-07c8f4.png",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/fiesta-del-santisimo-cristo-de-los-remedios": {
+      "img": "/assets/media/procesion-cristo-sanse-1920w-cfb244.jpg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/cuarema-2024": {
+      "img": "/assets/media/fondo-1920w-a505cb.jpg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/cuaresma": {
+      "img": "/assets/media/banderola-2015-1920w-9b0857.jpg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/ejercicios-espirituales": {
+      "img": "/assets/media/depositphotos_57858043-stock-photo-sunset-man-of-prayerfulne-62ed28.webp",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/escuela-de-familias": {
+      "img": "/assets/media/77d498b0-377f-4df5-a1c3-5cea7aab3ac4-1920w-851753.jpg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/fiestas-de-san-sebastian-martir": {
+      "img": "/assets/media/img_2899-1920w-d18bfc.jpeg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/horarios-de-semana-santa": {
+      "img": "/assets/media/img_5004-1920w-c0a586.jpg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/semana-santa": {
+      "img": "/assets/media/img_5036-1920w-9d9b77.jpg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/horarios-especiales": {
+      "img": "/assets/media/img_4989-1920w-fe4eff.jpg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/horarios": {
+      "img": "/assets/media/img_5018-089c6144-119a293c-1920w-aeea4d.jpg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/horariosverano": {
+      "img": "/assets/media/118292-1920w-945972.jpeg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/información": {
+      "img": "/assets/media/e171a259-4470-44b9-a1cb-faefa4f5f62e-1920w-48ded3.jpeg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/medjugorje": {
+      "img": "/assets/media/medjugorje-un-nuevo-respaldo-del-papa-a-las-apariciones-scal-c8c25b.jpg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/mensajes": {
+      "img": "/assets/media/img_4993-1920w-92eb42.jpg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/museo-centro": {
+      "img": "/assets/media/imagen-135-1920w-968415.jpeg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/my-post": {
+      "img": "/assets/media/125574-1920w-8f7fe9.jpeg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/preguntas-frecuentes": {
+      "img": "/assets/media/img_5044-1920w-9f6874.jpg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/respuesta-macroboda-form": {
+      "img": "/assets/media/123343-1920w-94f566.jpeg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/sh": {
+      "img": "/assets/media/122205-1920w-accc6f.jpeg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/sh-confirmacion": {
+      "img": "/assets/media/servicio-domestico-1920w-f96d6e.jpg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/sinodo-sobre-la-sinodalidad": {
+      "img": "/assets/media/77d498b0-377f-4df5-a1c3-5cea7aab3ac4-1920w-851753.jpg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/SVE": {
+      "img": "/assets/media/5ed4df5d-cb36-460f-b6d2-0ccb1129994c-1920w-7ce8dd.jpg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/tenis": {
+      "img": "/assets/media/apertura-main-1920w-a5ceba.jpg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/11-imagen-de-san-isidro": {
+      "img": "/assets/media/img_5026-1920w-07d6aa.jpg",
+      "pos": "center 45%",
+      "low": true
+    },
+    "/dramon": {
+      "img": "/assets/media/castielfabib-antiguo-1920w-e853d1.jpg",
+      "pos": "center 45%",
+      "low": true
     }
   },
   "faq": [

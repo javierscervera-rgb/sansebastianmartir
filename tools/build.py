@@ -278,7 +278,7 @@ def first_heading(html):
     return re.sub(r"<[^>]+>", "", m.group(1)).strip() if m else ""
 
 
-def banner_html(path, html):
+def banner_html(path, html, fallback_title=""):
     b = SITE.get("banners", {}).get(path)
     if not b:
         return None, html
@@ -286,10 +286,17 @@ def banner_html(path, html):
     if title:
         html = re.sub(r"<h1([^>]*)>(.*?)</h1>", r"<h2\1>\2</h2>", html, count=1, flags=re.S)
     else:
-        m = re.search(r"<h1[^>]*>(.*?)</h1>", html, flags=re.S)
-        title = re.sub(r"<[^>]+>", "", m.group(1)).strip() if m else ""
+        m = re.search(r"<h1[^>]*>(.*?)</h1>", html, flags=re.S) or re.search(r"<h([2-4])[^>]*>(.*?)</h\1>", html, flags=re.S)
+        if m and m.group(0).startswith("<h1"):
+            title = re.sub(r"<[^>]+>", "", m.group(1)).strip()
+        elif m and html.find(m.group(0)) < 600:
+            title = re.sub(r"<[^>]+>", "", m.group(2)).strip()
+        else:
+            m, title = None, (fallback_title or "")
         if m:
             html = html.replace(m.group(0), "", 1)
+        if title.isupper():
+            title = title.capitalize()
     sub = f'<p>{esc(b["sub"])}</p>' if b.get("sub") else ""
     img = media(b["img"], b["img"])
     cls = "page-banner low" if b.get("low") else "page-banner"
@@ -325,7 +332,7 @@ def page_body(page, crumbs):
     html = enhance(transform_forms(html, page))
     html = html.replace("<!--FORM:macroboda-->", MACRO_FORM.format(
         action=SITE["forms"]["action"], endpoint=SITE["forms"].get("macroboda_endpoint", ""), domain=DOMAIN))
-    banner, html = banner_html(page["final"], html)
+    banner, html = banner_html(page["final"], html, page.get("_title", ""))
     title = page.get("title") or ""
     has_h1 = "<h1" in html
     is_custom = "custom-html" in html and len(re.sub(r"<[^>]+>", "", html)) < 200
@@ -706,10 +713,6 @@ def main():
             written.add(path)
             continue
         override = os.path.join(ROOT, "templates", "pages", path.strip("/").replace("/", "__") + ".html")
-        if os.path.exists(override):
-            body = open(override, encoding="utf-8").read()
-        else:
-            body = page_body(p, crumbs_for(path))
         title = p.get("title") or ""
         navl = {c["href"].lower(): c["label"] for it in SITE["nav"] for c in it.get("children", []) + [it] if c.get("href")}
         if title in ("", SITE["name"]) and path.lower() in navl:
@@ -717,6 +720,11 @@ def main():
         if title in ("", SITE["name"]):
             m = re.search(r"<h[1-4][^>]*>(.*?)</h[1-4]>", p["html"], flags=re.S)
             title = re.sub(r"<[^>]+>|\s+", " ", m.group(1)).strip().capitalize() if m else title
+        p["_title"] = title if title != SITE["name"] else ""
+        if os.path.exists(override):
+            body = open(override, encoding="utf-8").read()
+        else:
+            body = page_body(p, crumbs_for(path))
         robots = '<meta name="robots" content="noindex">' if p.get("hidden") else ""
         write(path, layout(title, body, path, p.get("description"), p.get("og_image"), extra_head=robots))
         written.add(path)
