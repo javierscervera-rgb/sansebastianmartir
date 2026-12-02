@@ -38,6 +38,22 @@
     }
     return c;
   };
+  NV.lonlat = function (datos, lon, lat) {
+    var m = datos.meta;
+    return { x: (lon - m.oeste) * m.kx, y: (m.norte - lat) * m.ky };
+  };
+  /* distancia en metros al borde de la zona (0 si está dentro) */
+  NV.distZona = function (datos, x, y) {
+    var z = datos.meta.zona;
+    if (!z || NV.enZona(datos, x, y)) return 0;
+    var P = z.svg, d = Infinity;
+    for (var i = 0, j = P.length - 1; i < P.length; j = i++) {
+      var ax = P[j][0], ay = P[j][1], bx = P[i][0], by = P[i][1], dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy;
+      var t = L ? Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / L)) : 0;
+      d = Math.min(d, Math.hypot(x - ax - t * dx, y - ay - t * dy));
+    }
+    return d;
+  };
   NV.zonaCaja = function (datos) {
     var z = datos.meta.zona;
     if (!z) return null;

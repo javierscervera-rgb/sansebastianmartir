@@ -47,9 +47,18 @@
     else if (!$("nv-ok").checked) msg = "Necesitamos que aceptes el uso de los datos para poder avisarte.";
     $("nv-err1").textContent = msg; $("nv-err1").hidden = !msg;
     if (msg) return;
-    irA(2);
-    abrirMapa();
+    // primero localizamos la dirección; el mapa se abre después y nunca cambia de pantalla solo
+    var b = $("nv-sig");
+    b.disabled = true; b.textContent = "Buscando tu dirección…";
+    pDatos.then(function () { return localizar(f.calle.value.trim(), f.numero.value.trim()); }).then(function (g) {
+      geo = g;
+      b.disabled = false; b.textContent = "Siguiente";
+      if (g && g.exacto && NV.distZona(datos, g.pt.x, g.pt.y) > 60) { fuera(); return; }
+      irA(2);
+      abrirMapa();
+    });
   });
+  var geo = null;
 
   function irA(n) {
     [1, 2, 3, 4].forEach(function (i) { $("nv-p" + i).hidden = i !== n; });
@@ -110,7 +119,9 @@
   function tocar(id) {
     if (!id) return;
     if (modo === "casa") {
-      if (!datos.manzanas[id].z) { fuera(true); return; }
+      if (!datos.manzanas[id].z) {
+        return aviso("Ese bloque está fuera de Moscatelares. Si vives ahí, pulsa «Vivo fuera de Moscatelares».");
+      }
       casa = id;
       buz = buz.filter(function (x) { return x !== id; });
       pintar();
@@ -174,8 +185,8 @@
   /* Callejero oficial (CartoCiudad · IGN): tiene los números de portal */
   function cartociudad(calle, num) {
     var dentroMapa = function (r) {
-      var p = mapa.lonlat(r.lng, r.lat);
-      return p.x >= 0 && p.y >= 0 && p.x <= mapa.full.w && p.y <= mapa.full.h;
+      var p = NV.lonlat(datos, r.lng, r.lat);
+      return p.x >= 0 && p.y >= 0 && p.x <= 2329.5 && p.y <= 3609;
     };
     var pedir = function (muni) {
       return fetch("https://www.cartociudad.es/geocoder/api/geocoder/find?q=" +
@@ -192,18 +203,11 @@
     if (casa) { mapa.irAManzanas([casa].concat(buz), 200); return; }
     setModo("casa");
     $("nv-ayuda").textContent = "Buscando tu dirección…";
-    cartociudad(calle, num).then(function (cc) {
-      if (cc) return { pt: mapa.lonlat(cc.lng, cc.lat), exacto: true };
-      return nominatim(calle + " " + num).then(function (res) {
-        var r = res && res[0];
-        if (!r) return null;
-        return { pt: mapa.lonlat(Number(r.lon), Number(r.lat)), exacto: !!(r.address && r.address.house_number) };
-      });
-    }).then(function (g) {
+    (function (g) {
       var id = null, pt = g && g.pt;
       if (g && g.exacto) {
-        if (!NV.enZona(datos, pt.x, pt.y)) { fuera(false); return; }
         id = mapa.manzanaEn(pt.x, pt.y, 40);
+        if (id && !datos.manzanas[id].z) id = null;
       }
       if (id) {
         casa = id; pintar(); setModo("buz");
@@ -213,21 +217,33 @@
       }
       var ids = manzanasDeCalle(calle);
       var enZona = ids.filter(function (k) { return datos.manzanas[k].z; });
-      if (ids.length && !enZona.length) { fuera(false); return; }  // la calle entera está fuera de la zona
       if (enZona.length) mapa.irAManzanas(enZona, 80);
       else if (pt && NV.enZona(datos, pt.x, pt.y)) mapa.irA(pt.x, pt.y, 700);
       else mapa.encajar(NV.zonaCaja(datos));
       setModo("casa");
       aviso("No hemos encontrado el número exacto: toca en el mapa el bloque donde vives.");
-    });
+    })(geo);
+  }
+
+  function localizar(calle, num) {
+    return cartociudad(calle, num).then(function (cc) {
+      if (cc) return { pt: NV.lonlat(datos, cc.lng, cc.lat), exacto: true };
+      return nominatim(calle + " " + num).then(function (res) {
+        var r = res && res[0];
+        if (!r) return null;
+        return { pt: NV.lonlat(datos, Number(r.lon), Number(r.lat)), exacto: !!(r.address && r.address.house_number) };
+      });
+    }).catch(function () { return null; });
   }
 
   /* vive fuera de la zona de este año */
-  function fuera(porToque) {
-    $("nv-fuera-volver").hidden = !porToque;
-    irA(4);
-  }
-  $("nv-fuera-volver").onclick = function () { irA(2); setModo("casa"); };
+  function fuera() { irA(4); }
+  $("nv-fuera-volver").onclick = function () {
+    irA(2);
+    abrirMapa();
+    setModo("casa");
+  };
+  $("nv-vivo-fuera").onclick = fuera;
 
   $("nv-ir-btn").onclick = function () {
     var ids = manzanasDeCalle($("nv-ir").value);
