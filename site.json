@@ -278,7 +278,7 @@
       "low": true
     },
     "/inscripcion-catequesis": {
-      "img": "/assets/media/libros-comunion-1920w-1d1dce.png",
+      "img": "/assets/media/125342-1920w-0d1cc4.jpeg",
       "pos": "center 45%",
       "low": true
     },
@@ -293,7 +293,7 @@
       "low": true
     },
     "/contacto": {
-      "img": "/assets/media/san-sebastian-martir-1920w-40d59a.jpg",
+      "img": "/assets/media/img_5044-1920w-9f6874.jpg",
       "pos": "center 45%",
       "low": true
     },
@@ -308,7 +308,7 @@
       "low": true
     },
     "/cuarema-2024": {
-      "img": "/assets/media/fondo-1920w-a505cb.jpg",
+      "img": "/assets/media/banderola-2015-1920w-9b0857.jpg",
       "pos": "center 45%",
       "low": true
     },
@@ -328,7 +328,7 @@
       "low": true
     },
     "/fiestas-de-san-sebastian-martir": {
-      "img": "/assets/media/img_2899-1920w-d18bfc.jpeg",
+      "img": "/assets/media/san-sebastian-martir-1920w-40d59a.jpg",
       "pos": "center 45%",
       "low": true
     },
@@ -358,7 +358,7 @@
       "low": true
     },
     "/información": {
-      "img": "/assets/media/e171a259-4470-44b9-a1cb-faefa4f5f62e-1920w-48ded3.jpeg",
+      "img": "/assets/media/img_4989-1920w-fe4eff.jpg",
       "pos": "center 45%",
       "low": true
     },
@@ -415,7 +415,8 @@
     "/tenis": {
       "img": "/assets/media/apertura-main-1920w-a5ceba.jpg",
       "pos": "center 45%",
-      "low": true
+      "low": true,
+      "title": "I Campeonato Sacerdotal de Tenis"
     },
     "/11-imagen-de-san-isidro": {
       "img": "/assets/media/img_5026-1920w-07d6aa.jpg",
