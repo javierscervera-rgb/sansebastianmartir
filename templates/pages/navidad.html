@@ -55,8 +55,16 @@
 .nv26-add:hover,.nv26-add:focus-visible{background:var(--granate-50);border-color:var(--granate);transform:translateY(-2px)}
 .nv26-add svg{width:24px;height:24px}
 .nv26-note{text-align:center;color:var(--gris);font-size:.85rem;margin:14px 0 0}
-@media (max-width:560px){.nv26-ev{grid-template-columns:64px 1fr;gap:12px}.nv26-add{grid-column:1/-1;width:auto;height:40px;display:flex;gap:8px;font-weight:600;font-size:.9rem}.nv26-add span{display:inline}}
-@media (min-width:561px){.nv26-add span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+.nv26-add span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:560px){
+  .nv26-ev{grid-template-columns:62px 1fr;grid-template-rows:auto 1fr;column-gap:12px;row-gap:8px;align-items:start}
+  .nv26-date{grid-column:1;grid-row:1;padding:6px 2px}
+  .nv26-date .dn{font-size:1.6rem}
+  .nv26-date .dn.two{font-size:1.15rem}
+  .nv26-txt{grid-column:2;grid-row:1/3}
+  .nv26-add{grid-column:1;grid-row:2;align-self:end;justify-self:center;width:36px;height:36px;border-radius:11px}
+  .nv26-add svg{width:21px;height:21px}
+}
 
 .nv26-bend{display:grid;gap:12px}
 .nv26-bend details{border:1px solid var(--linea);border-radius:18px;background:#fff;box-shadow:0 4px 16px rgba(40,10,10,.05);overflow:hidden}
