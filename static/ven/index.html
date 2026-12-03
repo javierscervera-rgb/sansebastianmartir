@@ -8,10 +8,10 @@
 <style>
 /* VOICE: recogida, luminosa, para proyectar en una iglesia
    IDEA: karaoke al revés: la letra sigue a la gente que canta
-   PICTURE: las palabras se van llenando de luz y sueltan estrellas
+   PICTURE: las palabras se llenan de luz; más voz = más luz, estrellas y temblor
    COLOUR and TYPE: negro puro, blanco y oro cálido; Helvetica como la imagen
    LAYOUT: bloque de texto centrado a pantalla completa, controles abajo que se ocultan */
-:root{--v:0}
+:root{--v:0;--lit:rgba(255,250,236,calc(.42 + .58*var(--v)))}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-user-select:none;user-select:none}
 #sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
@@ -19,77 +19,93 @@ main{position:fixed;inset:0;display:grid;place-items:center;z-index:1}
 .song{font-size:min(9.2vw,13.5vh);line-height:1.1;letter-spacing:-.01em}
 .l{white-space:nowrap}
 .w{--p:0;display:inline-block;padding:0 .02em;color:transparent;-webkit-background-clip:text;background-clip:text;
-  background-image:linear-gradient(90deg,#fff calc(var(--p)*112% - 8%),rgba(255,255,255,.24) calc(var(--p)*112% + 4%));
-  transition:transform .5s cubic-bezier(.3,1.6,.5,1),filter .5s}
-.w.on{transform:scale(1.07);filter:drop-shadow(0 0 calc(6px + 26px*var(--v)) rgba(255,205,105,calc(.55 + .45*var(--v))))}
+  background-image:linear-gradient(90deg,var(--lit) calc(var(--p)*112% - 8%),rgba(255,255,255,.2) calc(var(--p)*112% + 4%));
+  transition:transform .5s cubic-bezier(.3,1.6,.5,1),filter .3s}
+.w.on{transform:scale(calc(1.02 + .1*var(--v)));filter:drop-shadow(0 0 calc(2px + 38px*var(--v)) rgba(255,205,105,calc(var(--v)*1.1)))}
 .b{font-weight:700}
-.e{color:#fff;background:none;font-size:.85em;filter:grayscale(1) brightness(.85);opacity:.4;transition:transform .5s cubic-bezier(.3,1.6,.5,1),filter .6s,opacity .6s}
-.e.past{filter:none;opacity:.85}
-.e.on{filter:drop-shadow(0 0 calc(12px + 45px*var(--v)) rgba(255,210,110,.95));opacity:1;transform:scale(1.4) translateY(-4%)}
+.e{color:#fff;background:none;font-size:.85em;filter:grayscale(1) brightness(.85);opacity:.35;transition:transform .5s cubic-bezier(.3,1.6,.5,1),filter .4s,opacity .4s}
+.e.past{filter:none;opacity:calc(.5 + .45*var(--v))}
+.e.on{filter:drop-shadow(0 0 calc(4px + 50px*var(--v)) rgba(255,210,110,calc(.3 + .7*var(--v))));opacity:1;transform:scale(calc(1.15 + .35*var(--v))) translateY(-4%)}
 .e.pop{animation:pop .8s ease-out}
-@keyframes pop{0%{transform:scale(1.9) translateY(-8%)}100%{transform:scale(1.4) translateY(-4%)}}
-#heard{position:fixed;top:14px;left:0;right:0;text-align:center;font-size:15px;color:rgba(255,255,255,.45);z-index:3;padding:0 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .6s}
+@keyframes pop{0%{transform:scale(1.8) translateY(-8%)}}
+#live{position:fixed;top:12px;right:14px;z-index:3;display:flex;gap:8px;align-items:center;font-size:13px;color:rgba(255,255,255,.5)}
+#dot{width:10px;height:10px;border-radius:50%;background:#555}
+#live.on #dot{background:#f6c560;box-shadow:0 0 calc(4px + 14px*var(--v)) #f6c560}
+#live.stop #dot{background:#888}
+#heard{position:fixed;top:12px;left:0;right:0;text-align:center;font-size:15px;color:rgba(255,255,255,.45);z-index:3;padding:0 180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .6s}
 #ui{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:16px;transition:opacity .6s}
 body.idle #ui,body.idle #heard,body.nohear #heard{opacity:0}
 body.idle{cursor:none}
 button{font:600 16px/1 inherit;font-family:inherit;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.07);color:#fff;cursor:pointer}
 button:focus-visible{outline:2px solid #f6c560;outline-offset:2px}
 button.main{background:#f6c560;color:#000;border:0}
-#meter{width:110px;height:8px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden}
+#meter{width:120px;height:8px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden;position:relative}
 #meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f6c560,#fff)}
+#meter b{position:absolute;top:0;bottom:0;width:1px;background:rgba(0,0,0,.6)}
 #st{font-size:14px;color:rgba(255,255,255,.6);flex-basis:100%;text-align:center}
 label{font-size:14px;color:rgba(255,255,255,.7);display:flex;gap:8px;align-items:center}
 input[type=range]{accent-color:#f6c560;width:110px}
+input[type=checkbox]{accent-color:#f6c560;width:18px;height:18px}
+@media (max-width:600px){#heard{padding:0 150px 0 16px;text-align:left}}
 @media (prefers-reduced-motion:reduce){.w,.e{transition:none}.e.pop{animation:none}}
 </style>
 </head>
 <body>
 <main><div class="song" id="song"></div></main>
 <canvas id="sky"></canvas>
+<div id="live"><span id="lt">Micrófono apagado</span><span id="dot"></span></div>
 <div id="heard"></div>
 <div id="ui">
   <button class="main" id="go">Empezar a escuchar</button>
   <button id="demo">Demostración</button>
   <button id="fs">Pantalla completa</button>
   <button id="rst">Reiniciar</button>
-  <label>Ritmo <input id="tempo" type="range" min="0.5" max="3" step="0.05" value="1.3"></label>
-  <label>Sensibilidad <input id="sens" type="range" min="0.5" max="3" step="0.1" value="1.4"></label>
-  <div id="meter" title="Volumen"><i></i></div>
-  <div id="st">Pulsa «Empezar a escuchar» y permite el micrófono. La letra avanza mientras se canta y se para en las pausas. Espacio = saltar a la siguiente palabra · ← atrás · R reiniciar · F pantalla completa · H ocultar lo que se oye</div>
+  <label>Ritmo <input id="tempo" type="range" min="0.4" max="4" step="0.05" value="1.3"></label>
+  <label><input id="auto" type="checkbox" checked> Ritmo automático</label>
+  <label>Sensibilidad <input id="sens" type="range" min="0.5" max="3" step="0.1" value="1"></label>
+  <div id="meter" title="Volumen: silencio · bajito · fuerte · muy fuerte · ¡a tope!"><i></i><b style="left:12%"></b><b style="left:35%"></b><b style="left:58%"></b><b style="left:78%"></b></div>
+  <div id="st">Pulsa «Empezar a escuchar» y permite el micrófono. Si no se canta, la letra se queda quieta. Espacio = siguiente palabra · ← atrás · R reiniciar · F pantalla completa · H ocultar lo que se oye</div>
 </div>
 <script>
 {
-/* s = duración relativa (sílabas / notas). La letra avanza por este "reloj" mientras suena el canto. */
+/* s = duración relativa de cada palabra, en sílabas cantadas */
 const V=['ven','ben','bien','venn','vem','vente','venga','van','men','vez','buen','ve'];
 const T=[
  {h:'🕊️',e:1,s:6,a:['espiritu','santo','espiritus','santos','spiritu','santa','espiritusanto']},
  {h:'VEN',s:1,a:V},
- {h:'desciende',s:3,a:['desciende','desciendes','descienda','desciendo','desiende','deciende','dessiende','descender']},{h:'a',s:1,a:[]},{h:'mi',s:1,a:['mi','mis']},
+ {h:'desciende',s:3,a:['desciende','desciendes','descienda','desciendo','desiende','deciende','dessiende','descender']},
+ {h:'a',s:1,a:[]},{h:'mi',s:1,a:['mi','mis']},
  {h:'🫶🏻',e:1,s:3,a:['corazon','corazones','corason','razon']},
  {h:'con',s:1,a:['con','com']},{h:'mi',s:1,a:['mi','mis']},
  {h:'🤰🏻',e:1,s:2,a:['madre','madres','mare','padre','madrecita']},
  {h:'te',s:1,a:[]},{h:'lo',s:1,a:[]},
  {h:'pido',s:2,a:['pido','pide','pidio','pidiendo','pito','pida']},
- {h:'hoy',b:1,s:2,a:['hoy','oy','voy','soy','doy']},
- {h:'VEN',s:1.5,a:V},{h:'VEN',s:1.5,a:V},{h:'VEN',s:2.5,a:V}
+ {h:'hoy',b:1,s:1,a:['hoy','oy','voy','soy','doy']},
+ {h:'VEN',s:1,a:V},{h:'VEN',s:1,a:V},{h:'VEN',s:1,a:V}
 ];
 const LINES=[[0,1],[2,3,4,5],[6,7,8],[9,10,11,12],[13,14,15]];
 const N=T.length,$=id=>document.getElementById(id),root=document.documentElement;
 let S=0;T.forEach(t=>{t.st=S;S+=t.s});
 $('song').innerHTML=LINES.map(l=>'<div class="l">'+l.map(i=>`<span class="w${T[i].e?' e':''}${T[i].b?' b':''}">${T[i].h}</span>`).join(' ')+'</div>').join('');
 const els=[...document.querySelectorAll('.w')];
-
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const median=a=>{const s=[...a].sort((x,y)=>x-y);return s[s.length>>1]};
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zñ]/g,'');
 const lev=(a,b)=>{const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]};
 const fits=(w,list)=>list.includes(w)||(w.length>=4&&list.some(x=>x.length>=4&&lev(w,x)<=Math.floor(x.length/4)));
 
-/* ---------- Seguidor: posición continua en la canción ---------- */
-let pos=0,rate=+$('tempo').value,cur=-1,shown=[],vol=0,fakeVol=0,silence=99,started=false;
-const level=()=>Math.max(vol,fakeVol);
+/* ---------- Estado ---------- */
+let pos=0,allow=0,rate=+$('tempo').value,corr=1,cur=-1,vol=0,voiced=false,lastVoice=-9,silence=99,started=false,listening=false,demoOn=false;
+
+/* ---------- Seguidor ----------
+   La letra avanza SOLO mientras suena canto (voiced). La velocidad sale del
+   tiempo entre ataques de sílaba detectados en el micrófono. Cada ataque
+   «da permiso» para avanzar una sílaba más; si una nota se alarga, la palabra
+   espera llena hasta que llegue la siguiente sílaba. */
 const tokAt=p=>{for(let i=N-1;i>=0;i--)if(p>=T[i].st)return i;return 0};
 const wrapD=d=>d>S/2?d-S:d<-S/2?d+S:d;
-function clearAll(){els.forEach((e,i)=>{e.classList.remove('on','past');e.style.setProperty('--p',0)});cur=-1}
-function reset(){pos=0;started=false;clearAll()}
+function clearAll(){els.forEach(e=>{e.classList.remove('on','past');e.style.setProperty('--p',0)});cur=-1}
+function reset(){pos=0;allow=0;started=false;clearAll()}
 function enter(i){
   if(cur>=0){els[cur].classList.remove('on');els[cur].classList.add('past');els[cur].style.setProperty('--p',1)}
   for(let k=0;k<i;k++){els[k].classList.add('past');els[k].style.setProperty('--p',1)}
@@ -97,78 +113,88 @@ function enter(i){
   if(T[i].e){els[i].classList.remove('pop');void els[i].offsetWidth;els[i].classList.add('pop')}
   burstAt(i);
 }
+function onset(){ // ataque de sílaba
+  if(!started){started=true;pos=0;allow=0;clearAll()}
+  allow=Math.max(allow,pos)+1;
+}
+let iois=[],lastOn=0;
+function tempoFromOnset(t){
+  if(lastOn&&t-lastOn<2.5&&t-lastOn>.15){
+    iois.push(t-lastOn);if(iois.length>12)iois.shift();
+    if(iois.length>=3&&$('auto').checked){const est=clamp(1/median(iois),.4,4);rate+=(est-rate)*.35;$('tempo').value=rate.toFixed(2)}
+  }
+  lastOn=t;
+}
 function advance(dt){
-  const v=level(),voiced=v>0.12;
   silence=voiced?0:silence+dt;
   if(silence>12&&started){reset();return}
-  if(voiced){
-    if(!started){started=true;pos=0;clearAll()}
-    // más voz = sigue al ritmo; voz muy débil = avanza más despacio
-    pos+=rate*dt*Math.min(1,0.45+v);
-  }
-  if(!started)return;
-  if(pos>=S){pos-=S;clearAll()}
+  if(!started||!voiced)return; // sin canto: quieto
+  const r=rate*corr;
+  allow+=r*dt*.3; // por si se escapan ataques: no se congela, solo va más lento
+  pos=Math.min(pos+r*dt,allow);
+  if(pos>=S){pos-=S;allow-=S;clearAll()}
   const i=tokAt(pos);
   if(i!==cur)enter(i);
   if(!T[i].e)els[i].style.setProperty('--p',Math.min(1,(pos-T[i].st)/T[i].s).toFixed(3));
 }
-/* Lo que entiende el reconocimiento solo sirve para corregir el paso, nunca para exigir la palabra exacta. */
+/* Las palabras que entiende el reconocimiento solo corrigen el paso. */
 function hear(raw){
   const w=norm(raw);if(w.length<2)return;
   let best=null,bd=1e9;
   for(let i=0;i<N;i++){
     if(!fits(w,T[i].a))continue;
-    const d=wrapD((T[i].st+T[i].s*0.6)-pos);
+    const d=wrapD((T[i].st+T[i].s*.6)-pos);
     if(Math.abs(d)<Math.abs(bd)&&Math.abs(d)<(T[i].e?S/2:7)){bd=d;best=i}
   }
   if(best===null)return;
-  if(!started){started=true;pos=T[best].st;clearAll()}
-  const strong=!!T[best].e;
-  if(bd>0){ // la gente va por delante: alcanzarla y acelerar un poco
-    const np=pos+bd*(strong?1:.6);
-    if(np>=S){pos=np-S;clearAll()}else pos=np;
-    rate=Math.min(3.2,rate*(1+Math.min(.12,bd*.03)));
-  }else{ // vamos por delante: frenar sin volver atrás de la palabra actual
-    const i=tokAt(pos);pos=Math.max(T[i].st,pos+bd*.5);
-    rate=Math.max(.45,rate*(1-Math.min(.12,-bd*.03)));
-  }
-  $('tempo').value=rate.toFixed(2);
+  if(!started){started=true;pos=T[best].st;allow=pos;clearAll()}
+  if(bd>0){const np=pos+bd*(T[best].e?1:.6);if(np>=S){pos=np-S;clearAll()}else pos=np;allow=Math.max(allow,pos+.5);corr=Math.min(1.5,corr*1.05)}
+  else{const i=tokAt(pos);pos=Math.max(T[i].st,pos+bd*.5);allow=pos;corr=Math.max(.67,corr*.95)}
 }
 function step(d){
   started=true;const i=tokAt(pos);
   if(d>0){const n=(i+1)%N;if(n===0)clearAll();pos=T[n].st+.01}
   else{const p=Math.max(0,i-1);clearAll();pos=T[p].st+.01}
-  silence=0;
+  allow=pos+.5;silence=0;
+  const k=tokAt(pos);if(k!==cur)enter(k);
 }
 
-/* ---------- Estrellas (solo alrededor de la letra) ---------- */
+/* ---------- Estrellas, brillo y temblor según el volumen ----------
+   silencio <.12 · bajito <.35 (solo luz suave) · fuerte <.58 (algunas estrellas)
+   muy fuerte <.78 (muchas estrellas) · a tope ≥.78 (las letras tiemblan) */
 const cv=$('sky'),cx=cv.getContext('2d');let W=0,H=0;
 function size(){const dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
 size();addEventListener('resize',size);
 const P=[],COL=['255,214,120','255,240,200','255,255,255','255,190,90'];
 function spawn(x,y,sp,big){
-  if(P.length>1600)return;
+  if(P.length>1800)return;
   const a=Math.random()*Math.PI*2,s=(Math.random()*.8+.2)*sp;
   P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-sp*.25,r:(Math.random()*5+2)*(big?1.6:1),life:0,max:55+Math.random()*65,rot:Math.random()*6,vr:(Math.random()-.5)*.2,c:COL[Math.random()*4|0]});
 }
 function burstAt(i){
-  const r=els[i].getBoundingClientRect(),v=Math.max(level(),.12);
-  const n=Math.round((T[i].e?40:12)+v*(T[i].e?230:110));
-  for(let k=0;k<n;k++)spawn(r.left+r.width/2+(Math.random()-.5)*r.width*.6,r.top+r.height/2+(Math.random()-.5)*r.height*.5,3+v*9,T[i].e);
+  const v=vol,r=els[i].getBoundingClientRect();
+  let n=v<.35?0:v<.58?8:v<.78?45:140;
+  if(T[i].e)n=Math.round(n*1.8+(v>.12?10:0));
+  for(let k=0;k<n;k++)spawn(r.left+r.width/2+(Math.random()-.5)*r.width*.6,r.top+r.height/2+(Math.random()-.5)*r.height*.5,2+v*10,T[i].e);
 }
 function star(x,y,r,rot){cx.beginPath();for(let k=0;k<10;k++){const rr=k%2?r*.42:r,a=rot+k*Math.PI/5;cx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}cx.closePath();cx.fill()}
-let last=performance.now();
+let shook=false,last=performance.now();
 function frame(t){
   const dt=Math.min(.1,(t-last)/1000);last=t;
+  if(demoOn)demoTick(t/1000);
   advance(dt);
-  const v=level();root.style.setProperty('--v',v.toFixed(3));$('meter').firstChild.style.width=(v*100)+'%';
+  const v=vol,lv=voiced?v:v*.3;
+  root.style.setProperty('--v',lv.toFixed(3));$('meter').firstChild.style.width=(v*100)+'%';
+  // temblor a partir de «a tope»
+  const a=voiced?clamp((v-.78)/.22,0,1):0;
+  if(a>0){
+    els.forEach((e,i)=>{if(i===cur||e.classList.contains('past')){const m=(i===cur?7:3)*a;e.style.translate=`${(Math.random()-.5)*2*m}px ${(Math.random()-.5)*2*m}px`;e.style.rotate=`${(Math.random()-.5)*2*m*.5}deg`}});shook=true;
+  }else if(shook){els.forEach(e=>{e.style.translate='';e.style.rotate=''});shook=false}
   cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';
-  if(cur>=0&&silence<.3){ // chispas continuas en la palabra que se canta, según el volumen
-    const r=els[cur].getBoundingClientRect(),n=v*v*8;
-    for(let k=0;k<n;k++){
-      const px=T[cur].e?r.left+Math.random()*r.width:r.left+Math.random()*r.width*Math.max(.1,+els[cur].style.getPropertyValue('--p')||.1);
-      spawn(px,r.top+Math.random()*r.height,1+v*4,T[cur].e);
-    }
+  if(cur>=0&&voiced&&v>=.35){
+    const r=els[cur].getBoundingClientRect(),n=v<.58?(v-.35)*3:v<.78?1+(v-.58)*20:5+(v-.78)*45;
+    const fill=T[cur].e?1:Math.max(.1,+els[cur].style.getPropertyValue('--p')||.1);
+    for(let k=0;k<n;k++){if(n<1&&Math.random()>n)break;spawn(r.left+Math.random()*r.width*fill,r.top+Math.random()*r.height,1+v*5,T[cur].e)}
   }
   for(let k=P.length-1;k>=0;k--){
     const p=P[k];p.life++;p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985-.03;p.rot+=p.vr;
@@ -176,35 +202,67 @@ function frame(t){
     cx.fillStyle=`rgba(${p.c},${(f*.95).toFixed(3)})`;star(p.x,p.y,p.r*(.5+f*.7),p.rot);
   }
   cx.globalCompositeOperation='source-over';
+  const lt=!listening&&!demoOn?'Micrófono apagado':!voiced?'Escuchando · en pausa':`Cantando · ${(rate*corr).toFixed(1)} síl/s · ${v<.35?'bajito':v<.58?'fuerte':v<.78?'muy fuerte':'¡a tope!'}`;
+  if($('lt').textContent!==lt)$('lt').textContent=lt;
+  $('live').className=(listening||demoOn)?(voiced?'on':'stop'):'';
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 
-/* ---------- Micrófono: volumen ---------- */
-let an,buf,nf=-60,pk=-20;
-function meter(){
-  if(!an)return;an.getFloatTimeDomainData(buf);let s=0;for(const x of buf)s+=x*x;
-  const db=20*Math.log10(Math.sqrt(s/buf.length)+1e-9);
-  nf=db<nf?db:nf+.006;pk=db>pk?db:pk-.015;if(pk<nf+18)pk=nf+18;
-  const tgt=Math.min(1,Math.max(0,(db-nf-4)/(pk-nf-4))*+$('sens').value);
-  vol+=(tgt-vol)*(tgt>vol?.35:.07);
-  setTimeout(meter,30);
+/* ---------- Micrófono: volumen de la voz y ataques de sílaba ---------- */
+let env=[],recent=[],ac,an,fb,prev,lo,hi,hist=[],nf=null,fluxH=[],above=false,cnt=0,lastAtk=0;
+function analyse(){
+  an.getFloatFrequencyData(fb);
+  let pw=0,flux=0,sum=0;
+  for(let k=lo;k<=hi;k++){const m=fb[k]>-160?Math.pow(10,fb[k]/20):0;pw+=m*m;sum+=m;const d=m-prev[k];if(d>0)flux+=d;prev[k]=m}
+  const db=10*Math.log10(pw+1e-14),now=performance.now()/1000;
+  hist.push(db);if(hist.length>2500)hist.shift();
+  if(nf===null||++cnt%25===0){const s=[...hist].sort((x,y)=>x-y);nf=s[Math.floor(s.length*.05)]}
+  // volumen: cuánto sobresale el canto del ruido de fondo de la iglesia
+  const sing=db>nf+7,tgt=sing?clamp((db-nf-9)/30*+$('sens').value,.13,1):0;
+  vol+=(tgt-vol)*(tgt>vol?.3:.06);
+  if(sing)lastVoice=now;
+  voiced=now-lastVoice<.35;
+  // ataque de sílaba: la voz sube de golpe tras la pequeña bajada de la consonante
+  recent.push(db);if(recent.length>9)recent.shift();
+  const rise=db-Math.min(...recent.slice(0,-1)),rf=sum>0?flux/sum:0;
+  fluxH.push(rf);if(fluxH.length>75)fluxH.shift();
+  const isAbove=rise>5&&rf>median(fluxH)*1.3;
+  if(isAbove&&!above&&voiced&&now-lastAtk>.18){lastAtk=now;onset()}
+  // ritmo: periodicidad de la envolvente de la voz en los últimos 8 s (autocorrelación)
+  env.push(sing?db-nf-7:0);if(env.length>400)env.shift();
+  if(cnt%25===0&&voiced&&env.length>=200&&$('auto').checked){
+    const n=env.length,on=env.filter(x=>x>0).length;
+    if(on>n*.5){
+      const m=env.reduce((a,b)=>a+b,0)/n,e=env.map(x=>x-m);
+      let e0=0;for(const x of e)e0+=x*x;
+      const ac=[];let best=0;
+      for(let L=12;L<=125;L++){let c=0;for(let i=L;i<n;i++)c+=e[i]*e[i-L];c/=(n-L);ac[L]=c;if(c>best)best=c}
+      if(best>.15*e0/n){
+        for(let L=13;L<125;L++){ // el primer pico fuerte = la sílaba
+          if(ac[L]>=.8*best&&ac[L]>=ac[L-1]&&ac[L]>=ac[L+1]){const est=clamp(50/L,.4,4);rate+=(est-rate)*.3;$('tempo').value=rate.toFixed(2);break}
+        }
+      }
+    }
+  }
+  above=rise>2.5&&(above||isAbove);
 }
-
-/* ---------- Reconocimiento de voz (solo para corregir) ---------- */
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec,running=false,done={};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec,done={};
 const st=t=>$('st').textContent=t;
 async function start(){
-  if(running)return;
+  if(listening){if(ac&&ac.state==='suspended')ac.resume();return}
   try{
     const ms=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
-    const ac=new (window.AudioContext||window.webkitAudioContext)();an=ac.createAnalyser();an.fftSize=2048;buf=new Float32Array(an.fftSize);
-    ac.createMediaStreamSource(ms).connect(an);meter();
+    ac=new (window.AudioContext||window.webkitAudioContext)();await ac.resume().catch(()=>{});
+    an=ac.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=0;
+    fb=new Float32Array(an.frequencyBinCount);prev=new Float32Array(an.frequencyBinCount);
+    const bin=ac.sampleRate/an.fftSize;lo=Math.round(120/bin);hi=Math.round(3200/bin);
+    ac.createMediaStreamSource(ms).connect(an);setInterval(analyse,20);
   }catch(e){st('No se pudo abrir el micrófono. Ábrelo en Chrome y permite el acceso. Mientras, puedes avanzar con la barra espaciadora.');return}
-  running=true;$('go').textContent='Escuchando…';
-  if(!SR){st('Este navegador sigue el canto por el volumen pero no entiende palabras: con Chrome o Edge se corrige mejor el paso.');return}
+  listening=true;if(demoOn)demo();$('go').textContent='Escuchando…';
+  if(!SR){st('Siguiendo el canto por el sonido. (Con Chrome o Edge además entiende palabras y corrige mejor.)');return}
   rec=new SR();rec.lang='es-ES';rec.continuous=true;rec.interimResults=true;
-  rec.onstart=()=>{done={};st('Escuchando. La letra sigue al canto.')};
+  rec.onstart=()=>{done={};st('Escuchando. La letra sigue al canto y se para en el silencio.')};
   rec.onresult=e=>{
     let txt='';
     for(let i=e.resultIndex;i<e.results.length;i++){
@@ -214,31 +272,41 @@ async function start(){
     }
     $('heard').textContent='«'+txt.trim().slice(-60)+'»';
   };
-  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')st('El navegador no deja reconocer palabras aquí: la letra seguirá el canto solo por el volumen.');else if(e.error==='network')st('Sin conexión: la letra sigue el canto solo por el volumen.')};
-  rec.onend=()=>{if(running)setTimeout(()=>{try{rec.start()}catch(_){}},150)};
+  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='network')st('Siguiendo el canto solo por el sonido (el reconocimiento de palabras no está disponible aquí).')};
+  rec.onend=()=>{if(listening)setTimeout(()=>{try{rec.start()}catch(_){}},150)};
   try{rec.start()}catch(_){}
 }
+// si el permiso ya estaba dado, empieza a escuchar sola
+try{navigator.permissions.query({name:'microphone'}).then(p=>{if(p.state==='granted')start()}).catch(()=>{})}catch(_){}
+addEventListener('pointerdown',()=>{if(ac&&ac.state==='suspended')ac.resume()});
 
-/* ---------- Demostración: simula a la gente cantando (con pausas para respirar) ---------- */
-let demoT=null,demoRAF=0;
+/* ---------- Demostración: gente que canta cada vez más fuerte y más deprisa ---------- */
+let plan=[],total=0,d0=0,dIdx=-1;
+function buildDemo(){
+  plan=[];let t=1;const ends=new Set([1,5,8,12,15]);
+  for(let rep=0;rep<4;rep++){
+    const sps=[.9,1.2,1.5,1.3][rep],loud=[.25,.48,.7,.95][rep];
+    T.forEach((k,i)=>{for(let s=0;s<Math.round(k.s);s++){plan.push({t,d:1/sps*(k.s/Math.round(k.s)),loud});t+=1/sps*(k.s/Math.round(k.s))}if(ends.has(i))t+=1.2});
+    t+=2;
+  }
+  total=t+1;
+}
+function demoTick(now){
+  const t=(now-d0)%total;
+  const i=plan.findIndex(p=>t>=p.t&&t<p.t+p.d*.9);
+  if(i>=0){const p=plan[i];vol=clamp(p.loud+(Math.random()-.5)*.06,0,1);voiced=true;if(i!==dIdx){dIdx=i;onset();tempoFromOnset(now)}}
+  else{vol*=.85;voiced=t>0&&plan.some(p=>t>=p.t+p.d*.9&&t<p.t+p.d);if(t<.05)reset()}
+}
 function demo(){
-  if(demoT){clearInterval(demoT);demoT=null;fakeVol=0;$('demo').textContent='Demostración';return}
-  $('demo').textContent='Parar demo';reset();
-  const sp=1.15,lineEnd=new Set([1,5,8,12,15]),plan=[];let t=0;
-  T.forEach((k,i)=>{plan.push({a:t,b:t+k.s/sp,i});t+=k.s/sp+(lineEnd.has(i)?1.1:0)});
-  const total=t+2,t0=performance.now();let said=-1;
-  demoT=setInterval(()=>{
-    const now=((performance.now()-t0)/1000)%total;
-    const seg=plan.find(p=>now>=p.a&&now<p.b);
-    fakeVol=seg?Math.min(1,.45+.35*Math.sin(now*2.2)**2+Math.random()*.15):0;
-    if(seg&&seg.i!==said&&now-seg.a>.6){said=seg.i;const a=T[seg.i].a;if(a.length&&Math.random()<.6)hear(a[0])}
-    if(!seg&&now<.1)said=-1;
-  },40);
+  if(demoOn){demoOn=false;vol=0;voiced=false;$('demo').textContent='Demostración';return}
+  if(listening)return st('La demostración solo funciona con el micrófono apagado: recarga la página para verla.');
+  buildDemo();reset();iois=[];lastOn=0;d0=performance.now()/1000;dIdx=-1;demoOn=true;$('demo').textContent='Parar demo';
 }
 
+window.__ven=()=>({pos:+pos.toFixed(2),rate:+(rate*corr).toFixed(2),voiced,vol:+vol.toFixed(2),cur});
 /* ---------- Controles ---------- */
 $('go').onclick=start;$('demo').onclick=demo;$('rst').onclick=reset;
-$('tempo').oninput=e=>rate=+e.target.value;
+$('tempo').oninput=e=>{rate=+e.target.value;corr=1};
 $('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(_){}};
 addEventListener('keydown',e=>{
   if(e.target.tagName==='INPUT')return;
@@ -249,7 +317,7 @@ addEventListener('keydown',e=>{
   else if(e.key==='h'||e.key==='H')document.body.classList.toggle('nohear');
 });
 document.querySelector('main').addEventListener('click',()=>step(1));
-let idleT;const wake=()=>{document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>{if(running||demoT)document.body.classList.add('idle')},4000)};
+let idleT;const wake=()=>{document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>{if(listening||demoOn)document.body.classList.add('idle')},4000)};
 addEventListener('pointermove',wake);addEventListener('keydown',wake);wake();
 }
 </script>
