@@ -157,6 +157,7 @@ main{display:block}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .prose iframe.widget{min-height:120px;border-radius:0;background:transparent;margin:1em 0;overflow:hidden}
 .prose iframe.widget.app{height:calc(100vh - 140px);min-height:520px;border:1px solid var(--linea);border-radius:14px}
+@media (min-width:861px){.prose iframe.widget.app[src*="tv-grande"]{height:max(calc(100vh - 140px),1150px)}}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:linear-gradient(135deg,#7a0006,#a3141c);color:#fff;border-radius:24px;padding:36px 40px}
 .cta h2{margin:0 0 .3em;color:#fff}
 .cta p{margin:0;opacity:.9}
