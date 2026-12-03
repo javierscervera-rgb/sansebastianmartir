@@ -2,6 +2,12 @@
 .nv{--verde:#2e9d4a;--naranja:#ef8a00;max-width:var(--ancho);margin:0 auto;padding:8px 20px 64px}
 .nv [hidden]{display:none!important}
 .nv-cab{max-width:780px}
+.nv-intro{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start;max-width:1080px}
+.nv-zona-img{margin:6px 0 0;text-align:center}
+.nv-zona-img img{width:100%;height:auto;border-radius:16px;border:1px solid var(--linea);box-shadow:var(--sombra);display:block}
+.nv-zona-img figcaption{font-size:.88rem;color:var(--gris);margin-top:8px}
+@media (max-width:760px){.nv-intro{grid-template-columns:1fr;gap:6px}.nv-zona-img{max-width:280px;margin:0 auto 10px}}
+.nv select{font:inherit;padding:11px 12px;border:1px solid #d9d2ce;border-radius:12px;background:#fff;width:100%;color:inherit}
 .nv-cab h1{margin-bottom:.1em}
 .nv-cab .nv-sub{font:600 1.35rem/1.3 var(--sans);color:var(--granate);margin:0 0 .8em}
 .nv .form{max-width:780px}

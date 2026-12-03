@@ -13,10 +13,21 @@
 
   var pDatos = NV.cargarDatos(raiz.getAttribute("data-datos")).then(function (d) {
     datos = d;
+    // solo las calles de los bloques de la zona (sin repetir variantes del mismo nombre)
     var calles = {};
-    Object.keys(d.manzanas).forEach(function (k) { d.manzanas[k].k.forEach(function (c) { calles[c] = 1; }); });
-    $("nv-calles").innerHTML = Object.keys(calles).sort(function (a, b) { return a.localeCompare(b, "es"); })
-      .map(function (c) { return '<option value="' + c.replace(/"/g, "&quot;") + '">'; }).join("");
+    Object.keys(d.manzanas).forEach(function (k) {
+      var m = d.manzanas[k];
+      if (!m.z || !m.s) return;
+      m.k.forEach(function (c) {
+        var n = NV.norm(c);
+        if (!calles[n] || c.length > calles[n].length) calles[n] = c;
+      });
+    });
+    var lista = Object.keys(calles).sort(function (a, b) { return a.localeCompare(b, "es"); }).map(function (n) { return calles[n]; });
+    var esc = function (c) { return c.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); };
+    $("nv-calles").innerHTML = lista.map(function (c) { return '<option value="' + esc(c) + '">'; }).join("");
+    $("nv-calle").insertAdjacentHTML("beforeend", lista.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + "</option>"; }).join("") +
+      '<option value="__otra">Mi calle no está en la lista</option>');
     return d;
   });
 
@@ -47,6 +58,7 @@
     else if (!$("nv-ok").checked) msg = "Necesitamos que aceptes el uso de los datos para poder avisarte.";
     $("nv-err1").textContent = msg; $("nv-err1").hidden = !msg;
     if (msg) return;
+    if (f.calle.value === "__otra") { fuera(); return; }
     // primero localizamos la dirección; el mapa se abre después y nunca cambia de pantalla solo
     var b = $("nv-sig");
     b.disabled = true; b.textContent = "Buscando tu dirección…";
@@ -64,6 +76,7 @@
     [1, 2, 3, 4].forEach(function (i) { $("nv-p" + i).hidden = i !== n; });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+  $("nv-calle").addEventListener("change", function () { $("nv-calle-nota").hidden = this.value !== "__otra"; });
   $("nv-atras").onclick = function () { irA(1); };
 
   /* ---------------- pantalla 2 ---------------- */
@@ -239,6 +252,7 @@
   /* vive fuera de la zona de este año */
   function fuera() { irA(4); }
   $("nv-fuera-volver").onclick = function () {
+    if ($("nv-form").calle.value === "__otra") { $("nv-form").calle.value = ""; $("nv-calle-nota").hidden = true; irA(1); $("nv-calle").focus(); return; }
     irA(2);
     abrirMapa();
     setModo("casa");

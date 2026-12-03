@@ -3,12 +3,18 @@
 
  <!-- PANTALLA 1 · registro -->
  <div id="nv-p1">
+  <div class="nv-intro">
   <div class="nv-cab">
    <h1>Nuevos vecinos</h1>
-   <p class="nv-sub">Ayúdanos a llegar a todos.</p>
+   <p class="nv-sub">¿Vives en Moscatelares? Ayúdanos a llegar a todos.</p>
    <p>Desde la parroquia tenemos la ilusión de llegar a todos los vecinos de las zonas nuevas de la parroquia para felicitarles y enviarles información de nuestras actividades. Con la ayuda de todos podríamos conseguirlo, ¿nos ayudas?</p>
    <p>Regístrate y luego selecciona los bloques de vivienda que podrías buzonear de nuestra parte.</p>
    <p>Al terminar envía los datos, cuando tengamos las felicitaciones de navidad listas te avisaremos para que pases a buscarlas.</p>
+  </div>
+  <figure class="nv-zona-img">
+   <img src="/nuevos-vecinos/zona.webp?v={{v}}" width="720" height="1220" alt="Mapa de la zona de Moscatelares, entre el Paseo de Europa, la Avenida de los Pirineos, la Avenida de Einstein, la Avenida de Fernando Alonso y la Avenida de la Transición Española" loading="eager">
+   <figcaption>La zona de este año: <b>Moscatelares</b>, dentro de la línea roja.</figcaption>
+  </figure>
   </div>
   <form class="form" id="nv-form" novalidate>
    <div class="fila">
@@ -16,11 +22,12 @@
     <div><label for="nv-apellidos">Apellidos</label><input id="nv-apellidos" name="apellidos" autocomplete="family-name" required maxlength="120"></div>
    </div>
    <div class="fila dir">
-    <div><label for="nv-calle">Calle</label><input id="nv-calle" name="calle" list="nv-calles" autocomplete="off" required maxlength="120" placeholder="Empieza a escribir…"></div>
+    <div><label for="nv-calle">Calle</label><select id="nv-calle" name="calle" required><option value="">Elige tu calle…</option></select></div>
     <div><label for="nv-numero">Número</label><input id="nv-numero" name="numero" inputmode="numeric" required maxlength="10"></div>
     <div><label for="nv-piso">Piso / puerta <span class="form-note">(opcional)</span></label><input id="nv-piso" name="piso" maxlength="30"></div>
    </div>
    <datalist id="nv-calles"></datalist>
+   <p class="form-note" id="nv-calle-nota" hidden>Solo aparecen las calles de Moscatelares. Si la tuya no está, pulsa «Siguiente».</p>
    <div class="fila">
     <div><label for="nv-tel">Teléfono</label><input id="nv-tel" name="telefono" type="tel" autocomplete="tel" required maxlength="20" placeholder="600 000 000"></div>
     <div></div>
