@@ -11,17 +11,17 @@
    PICTURE: una estrofa cada vez; las palabras se llenan de luz, sueltan estrellas y tiemblan
    COLOUR and TYPE: negro puro, blanco y oro cálido; Helvetica como /ven
    LAYOUT: estrofa centrada a pantalla completa, puntos de estrofa, controles abajo que se ocultan */
-:root{--v:0;--lit:rgba(255,250,236,calc(.42 + .58*var(--v)));--gold:#f6c560}
+:root{--v:0;--lit:rgb(255,calc(205 - 30*var(--v)),calc(95 - 60*var(--v)));--gold:#f6c560}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-user-select:none;user-select:none}
 #sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-main{position:fixed;inset:0;display:grid;place-items:center;z-index:1}
+main{position:fixed;inset:0;display:grid;place-items:center;z-index:1;touch-action:none}
 .stanza{grid-area:1/1;line-height:1.18;text-align:center;letter-spacing:-.01em;transition:opacity .7s,transform .7s;opacity:0;transform:translateY(3vh);pointer-events:none}
 .stanza.show{opacity:1;transform:none}
 .stanza.gone{opacity:0;transform:translateY(-3vh)}
 .l{white-space:nowrap}
 .w{--p:0;display:inline-block;padding:0 .02em;color:transparent;-webkit-background-clip:text;background-clip:text;
-  background-image:linear-gradient(90deg,var(--lit) calc(var(--p)*112% - 8%),rgba(255,255,255,.2) calc(var(--p)*112% + 4%));
+  background-image:linear-gradient(90deg,var(--lit) calc(var(--p)*112% - 8%),#fff calc(var(--p)*112% + 4%));
   transition:transform .5s cubic-bezier(.3,1.6,.5,1),filter .3s}
 .w.on{transform:scale(calc(1.02 + .1*var(--v)));filter:drop-shadow(0 0 calc(2px + 38px*var(--v)) rgba(255,205,105,calc(var(--v)*1.1)))}
 #dots{position:fixed;left:0;right:0;bottom:84px;display:flex;justify-content:center;gap:8px;z-index:3;transition:opacity .6s}
@@ -76,7 +76,7 @@ body.idle a.pg{opacity:.15}
   <label><input id="auto" type="checkbox" checked> Ritmo automático</label>
   <label>Sensibilidad <input id="sens" type="range" min="0.5" max="2.5" step="0.1" value="1"></label>
   <div id="meter" title="Volumen: silencio · bajito · fuerte · muy fuerte · ¡a tope!"><i></i><b style="left:12%"></b><b style="left:35%"></b><b style="left:58%"></b><b style="left:78%"></b></div>
-  <div id="st">Pulsa «Empezar a escuchar» y permite el micrófono. Si no se canta, la letra se queda quieta. Espacio = siguiente palabra · ← atrás · ↑ ↓ estrofa · R reiniciar · F pantalla completa · H ocultar lo que se oye</div>
+  <div id="st">Pulsa «Empezar a escuchar» y permite el micrófono. Si no se canta, la letra se queda quieta. Desliza la pantalla o ↑ ↓ para cambiar de estrofa · Espacio = siguiente palabra · ← atrás · R reiniciar · F pantalla completa · H ocultar lo que se oye</div>
 </div>
 <a class="pg pl" href="../historias/" aria-label="Página anterior: historias">←</a>
 <div id="edit" role="dialog" aria-modal="true" aria-labelledby="edh">
@@ -351,7 +351,13 @@ addEventListener('keydown',e=>{
   else if(e.key==='f'||e.key==='F')$('fs').click();
   else if(e.key==='h'||e.key==='H')document.body.classList.toggle('nohear');
 });
-$('song').addEventListener('click',()=>step(1));
+/* deslizar la pantalla: a la izquierda = estrofa siguiente, a la derecha = anterior */
+let sx=null,sy=0,swiped=false;
+$('song').addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;swiped=false});
+addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.2){swiped=true;stanzaStep(dx<0?1:-1)}});
+addEventListener('pointercancel',()=>{sx=null});
+$('song').addEventListener('click',()=>{if(swiped){swiped=false;return}step(1)});
 let idleT;const wake=()=>{document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>{if(listening||demoOn)document.body.classList.add('idle')},4000)};
 addEventListener('pointermove',wake);addEventListener('keydown',wake);wake();
 }

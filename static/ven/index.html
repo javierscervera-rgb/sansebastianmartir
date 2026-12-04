@@ -11,7 +11,7 @@
    PICTURE: las palabras se llenan de luz; más voz = más luz, estrellas y temblor
    COLOUR and TYPE: negro puro, blanco y oro cálido; Helvetica como la imagen
    LAYOUT: bloque de texto centrado a pantalla completa, controles abajo que se ocultan */
-:root{--v:0;--lit:rgba(255,250,236,calc(.42 + .58*var(--v)))}
+:root{--v:0;--lit:rgb(255,calc(205 - 30*var(--v)),calc(95 - 60*var(--v)))}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-user-select:none;user-select:none}
 #sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
@@ -19,12 +19,12 @@ main{position:fixed;inset:0;display:grid;place-items:center;z-index:1}
 .song{font-size:min(9.2vw,13.5vh);line-height:1.1;letter-spacing:-.01em}
 .l{white-space:nowrap}
 .w{--p:0;display:inline-block;padding:0 .02em;color:transparent;-webkit-background-clip:text;background-clip:text;
-  background-image:linear-gradient(90deg,var(--lit) calc(var(--p)*112% - 8%),rgba(255,255,255,.2) calc(var(--p)*112% + 4%));
+  background-image:linear-gradient(90deg,var(--lit) calc(var(--p)*112% - 8%),#fff calc(var(--p)*112% + 4%));
   transition:transform .5s cubic-bezier(.3,1.6,.5,1),filter .3s}
 .w.on{transform:scale(calc(1.02 + .1*var(--v)));filter:drop-shadow(0 0 calc(2px + 38px*var(--v)) rgba(255,205,105,calc(var(--v)*1.1)))}
 .b{font-weight:700}
-.e{color:#fff;background:none;font-size:.85em;filter:grayscale(1) brightness(.85);opacity:.35;transition:transform .5s cubic-bezier(.3,1.6,.5,1),filter .4s,opacity .4s}
-.e.past{filter:none;opacity:calc(.5 + .45*var(--v))}
+.e{color:#fff;background:none;font-size:.85em;filter:none;opacity:1;transition:transform .5s cubic-bezier(.3,1.6,.5,1),filter .4s,opacity .4s}
+.e.past{filter:drop-shadow(0 0 6px rgba(255,205,105,.6))}
 .e.on{filter:drop-shadow(0 0 calc(4px + 50px*var(--v)) rgba(255,210,110,calc(.3 + .7*var(--v))));opacity:1;transform:scale(calc(1.15 + .35*var(--v))) translateY(-4%)}
 .e.pop{animation:pop .8s ease-out}
 @keyframes pop{0%{transform:scale(1.8) translateY(-8%)}}
