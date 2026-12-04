@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alabanza</title>
+<link rel="icon" href="/favicon.png">
+<style>
+/* VOICE: recogida, luminosa, para proyectar en una iglesia
+   IDEA: karaoke al revés por estrofas: la letra sigue a la gente que canta
+   PICTURE: una estrofa cada vez; las palabras se llenan de luz, sueltan estrellas y tiemblan
+   COLOUR and TYPE: negro puro, blanco y oro cálido; Helvetica como /ven
+   LAYOUT: estrofa centrada a pantalla completa, puntos de estrofa, controles abajo que se ocultan */
+:root{--v:0;--lit:rgba(255,250,236,calc(.42 + .58*var(--v)));--gold:#f6c560}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-user-select:none;user-select:none}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+main{position:fixed;inset:0;display:grid;place-items:center;z-index:1}
+.stanza{grid-area:1/1;line-height:1.18;text-align:center;letter-spacing:-.01em;transition:opacity .7s,transform .7s;opacity:0;transform:translateY(3vh);pointer-events:none}
+.stanza.show{opacity:1;transform:none}
+.stanza.gone{opacity:0;transform:translateY(-3vh)}
+.l{white-space:nowrap}
+.w{--p:0;display:inline-block;padding:0 .02em;color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:linear-gradient(90deg,var(--lit) calc(var(--p)*112% - 8%),rgba(255,255,255,.2) calc(var(--p)*112% + 4%));
+  transition:transform .5s cubic-bezier(.3,1.6,.5,1),filter .3s}
+.w.on{transform:scale(calc(1.02 + .1*var(--v)));filter:drop-shadow(0 0 calc(2px + 38px*var(--v)) rgba(255,205,105,calc(var(--v)*1.1)))}
+#dots{position:fixed;left:0;right:0;bottom:84px;display:flex;justify-content:center;gap:8px;z-index:3;transition:opacity .6s}
+#dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2)}
+#dots i.on{background:var(--gold)}
+#live{position:fixed;top:12px;right:14px;z-index:3;display:flex;gap:8px;align-items:center;font-size:13px;color:rgba(255,255,255,.5)}
+#dot{width:10px;height:10px;border-radius:50%;background:#555}
+#live.on #dot{background:var(--gold);box-shadow:0 0 calc(4px + 14px*var(--v)) var(--gold)}
+#live.stop #dot{background:#888}
+#heard{position:fixed;top:12px;left:0;right:0;text-align:center;font-size:15px;color:rgba(255,255,255,.45);z-index:3;padding:0 180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .6s}
+#ui{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:16px 76px;transition:opacity .6s}
+body.idle #ui,body.idle #heard,body.idle #dots,body.nohear #heard{opacity:0}
+body.idle{cursor:none}
+button{font:600 16px/1 inherit;font-family:inherit;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.07);color:#fff;cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button.main{background:var(--gold);color:#000;border:0}
+#meter{width:120px;height:8px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden;position:relative}
+#meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#fff)}
+#meter b{position:absolute;top:0;bottom:0;width:1px;background:rgba(0,0,0,.6)}
+#st{font-size:14px;color:rgba(255,255,255,.6);flex-basis:100%;text-align:center}
+label{font-size:14px;color:rgba(255,255,255,.7);display:flex;gap:8px;align-items:center}
+input[type=range]{accent-color:var(--gold);width:110px}
+input[type=checkbox]{accent-color:var(--gold);width:18px;height:18px}
+a.pg{position:fixed;bottom:14px;z-index:4;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.55);color:#fff;text-decoration:none;font-size:24px;transition:opacity .6s}
+a.pg:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+a.pg.pl{left:14px}a.pg.pr{right:14px}
+body.idle a.pg{opacity:.15}
+#edit{position:fixed;inset:0;z-index:5;background:rgba(0,0,0,.92);display:none;place-items:center;padding:20px}
+#edit.open{display:grid}
+#edit form{width:min(720px,100%);display:flex;flex-direction:column;gap:12px}
+#edit h2{margin:0;font-size:24px}
+#edit p{margin:0;color:rgba(255,255,255,.7);font-size:15px;line-height:1.5}
+#edit textarea{width:100%;height:min(55vh,460px);font:16px/1.5 inherit;font-family:inherit;color:#fff;background:#111;border:1px solid rgba(246,197,96,.35);border-radius:16px;padding:14px;resize:vertical}
+#edit .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+@media (max-width:600px){#heard{padding:0 150px 0 16px;text-align:left}#ui{padding:12px 70px}#dots{bottom:auto;top:44px}}
+@media (prefers-reduced-motion:reduce){.w,.stanza{transition:none}}
+</style>
+</head>
+<body>
+<main id="song"></main>
+<canvas id="sky"></canvas>
+<div id="live"><span id="lt">Micrófono apagado</span><span id="dot"></span></div>
+<div id="heard"></div>
+<div id="dots"></div>
+<div id="ui">
+  <button class="main" id="go">Empezar a escuchar</button>
+  <button id="demo">Demostración</button>
+  <button id="fs">Pantalla completa</button>
+  <button id="rst">Reiniciar</button>
+  <button id="edbtn">Letra</button>
+  <label>Ritmo <input id="tempo" type="range" min="0.4" max="5" step="0.05" value="2"></label>
+  <label><input id="auto" type="checkbox" checked> Ritmo automático</label>
+  <label>Sensibilidad <input id="sens" type="range" min="0.5" max="2.5" step="0.1" value="1"></label>
+  <div id="meter" title="Volumen: silencio · bajito · fuerte · muy fuerte · ¡a tope!"><i></i><b style="left:12%"></b><b style="left:35%"></b><b style="left:58%"></b><b style="left:78%"></b></div>
+  <div id="st">Pulsa «Empezar a escuchar» y permite el micrófono. Si no se canta, la letra se queda quieta. Espacio = siguiente palabra · ← atrás · ↑ ↓ estrofa · R reiniciar · F pantalla completa · H ocultar lo que se oye</div>
+</div>
+<a class="pg pl" href="../historias/" aria-label="Página anterior: historias">←</a>
+<div id="edit" role="dialog" aria-modal="true" aria-labelledby="edh">
+  <form id="edform">
+    <h2 id="edh">Letra de la canción</h2>
+    <p>Pega aquí la letra. Deja una línea en blanco entre estrofas: cada estrofa se verá en pantalla por separado. Se guarda en este ordenador. Para que salga en cualquier ordenador, sube la letra como <b>letra.txt</b> a la carpeta <b>static/ven/alabanza</b> de la web.</p>
+    <textarea id="ta" spellcheck="false" placeholder="Primera línea de la primera estrofa&#10;Segunda línea…&#10;&#10;Primera línea de la segunda estrofa…"></textarea>
+    <div class="row"><button type="button" id="edcancel">Cancelar</button><button class="main" type="submit">Guardar</button></div>
+  </form>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id),root=document.documentElement;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const median=a=>{const s=[...a].sort((x,y)=>x-y);return s[s.length>>1]};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zñ]/g,'');
+const lev=(a,b)=>{const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]};
+/* sílabas aproximadas en español: grupos vocálicos, separando vocales fuertes juntas y í/ú acentuadas */
+function syl(w){
+  const s=w.toLowerCase().replace(/[^a-záéíóúüñ]/g,'');if(!s)return 1;
+  let n=0;for(const g of s.match(/[aeiouáéíóúü]+/g)||['x']){let k=(g.match(/[aeoáéóíú]/g)||[]).length;n+=Math.max(1,k)}
+  return Math.max(1,n);
+}
+
+/* ---------- Letra → estrofas, palabras y posiciones ---------- */
+let T=[],ST=[],S=0,els=[];
+function build(text){
+  const blocks=text.replace(/\r/g,'').split(/\n\s*\n/).map(b=>b.split('\n').map(l=>l.trim()).filter(Boolean)).filter(b=>b.length);
+  T=[];ST=[];S=0;const song=$('song');song.textContent='';$('dots').textContent='';
+  blocks.forEach((lines,si)=>{
+    const div=document.createElement('div');div.className='stanza';
+    const first=T.length;
+    lines.forEach((line,li)=>{
+      const ld=document.createElement('div');ld.className='l';
+      const words=line.split(/\s+/);
+      words.forEach((w,wi)=>{
+        const sp=document.createElement('span');sp.className='w';sp.textContent=w;
+        const last=wi===words.length-1,s=syl(w)+(last?1:0); // la última de cada línea se alarga
+        T.push({w,n:norm(w),s,st:S,si,el:sp});S+=s;
+        ld.append(sp);if(!last)ld.append(' ');
+      });
+      div.append(ld);
+    });
+    ST.push({el:div,a:first,b:T.length-1});song.append(div);
+    $('dots').append(document.createElement('i'));
+  });
+  els=T.map(t=>t.el);reset();fit();
+}
+function fit(){ // cada estrofa lo más grande posible sin pasar del 90% del ancho y 62% del alto
+  for(const s of ST){
+    s.el.style.fontSize='100px';
+    const w=s.el.scrollWidth,h=s.el.scrollHeight;
+    s.el.style.fontSize=Math.max(14,Math.min(100*innerWidth*.9/w,100*innerHeight*.62/h,innerHeight*.13))+'px';
+  }
+}
+addEventListener('resize',()=>{fit();size()});
+
+/* ---------- Estado y seguidor (igual que /ven) ---------- */
+let pos=0,allow=0,rate=+$('tempo').value,corr=1,cur=-1,shownSt=-1,vol=0,voiced=false,lastVoice=-9,silence=99,started=false,listening=false,demoOn=false;
+const tokAt=p=>{let lo=0,hi=T.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(T[m].st<=p)lo=m;else hi=m-1}return lo};
+function showStanza(i){
+  if(i===shownSt)return;
+  ST.forEach((s,k)=>{s.el.classList.toggle('show',k===i);s.el.classList.toggle('gone',k<i)});
+  [...$('dots').children].forEach((d,k)=>d.classList.toggle('on',k===i));shownSt=i;
+}
+function clearAll(){els.forEach(e=>{e.classList.remove('on','past');e.style.setProperty('--p',0)});cur=-1}
+function reset(){pos=0;allow=0;started=false;clearAll();shownSt=-1;if(ST.length)showStanza(0)}
+function enter(i){
+  if(cur>=0){els[cur].classList.remove('on');els[cur].classList.add('past');els[cur].style.setProperty('--p',1)}
+  for(let k=0;k<i;k++)if(!els[k].classList.contains('past')){els[k].classList.add('past');els[k].style.setProperty('--p',1)}
+  cur=i;els[i].classList.add('on');els[i].classList.remove('past');
+  showStanza(T[i].si);
+  requestAnimationFrame(()=>burstAt(i));
+}
+function onset(){if(!T.length)return;if(!started){started=true;pos=0;allow=0;clearAll()}allow=Math.max(allow,pos)+1}
+let iois=[],lastOn=0;
+function tempoFromOnset(t){
+  if(lastOn&&t-lastOn<2.5&&t-lastOn>.12){iois.push(t-lastOn);if(iois.length>12)iois.shift();
+    if(iois.length>=3&&$('auto').checked){const est=clamp(1/median(iois),.4,5);rate+=(est-rate)*.35;$('tempo').value=rate.toFixed(2)}}
+  lastOn=t;
+}
+function advance(dt){
+  if(!T.length)return;
+  silence=voiced?0:silence+dt;
+  if(silence>15&&started){reset();return}
+  if(!started||!voiced)return;
+  const r=rate*corr;
+  allow+=r*dt*.3;
+  pos=Math.min(pos+r*dt,allow,S-.001);
+  const i=tokAt(pos);
+  if(i!==cur)enter(i);
+  els[i].style.setProperty('--p',Math.min(1,(pos-T[i].st)/T[i].s).toFixed(3));
+}
+/* Lo que entiende el reconocimiento solo corrige el paso: busca la palabra cerca de donde vamos. */
+function hear(raw){
+  const w=norm(raw);if(w.length<3||!T.length)return;
+  let best=null,bd=1e9;
+  for(let i=0;i<T.length;i++){
+    const t=T[i];if(t.n.length<3)continue;
+    if(!(t.n===w||(w.length>=4&&t.n.length>=4&&lev(w,t.n)<=Math.floor(t.n.length/4))))continue;
+    const d=(t.st+t.s*.6)-pos;
+    if(Math.abs(d)<Math.abs(bd)&&d>-6&&d<14){bd=d;best=i}
+  }
+  if(best===null)return;
+  if(!started){started=true;pos=T[best].st;allow=pos;clearAll()}
+  if(bd>0){pos=Math.min(S-.001,pos+bd*.7);allow=Math.max(allow,pos+.5);corr=Math.min(1.5,corr*1.05)}
+  else{const i=tokAt(pos);pos=Math.max(T[i].st,pos+bd*.5);allow=pos;corr=Math.max(.67,corr*.95)}
+}
+function jump(p){started=true;p=clamp(p,0,S-.001);if(p<pos)clearAll();pos=p+.01;allow=pos+.5;silence=0;const k=tokAt(pos);cur=-1;enter(k)}
+function step(d){if(!T.length)return;const i=tokAt(pos);jump(T[clamp(started?i+d:0,0,T.length-1)].st)}
+function stanzaStep(d){if(!T.length)return;const s=clamp((started?T[tokAt(pos)].si:0)+d,0,ST.length-1);jump(T[ST[s].a].st)}
+
+/* ---------- Estrellas, brillo y temblor según el volumen ---------- */
+const cv=$('sky'),cx=cv.getContext('2d');let W=0,H=0;
+function size(){const dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+size();
+const P=[],COL=['255,214,120','255,240,200','255,255,255','255,190,90'];
+function spawn(x,y,sp,big){
+  if(P.length>1800)return;
+  const a=Math.random()*Math.PI*2,s=(Math.random()*.8+.2)*sp;
+  P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-sp*.25,r:(Math.random()*5+2)*(big?1.4:1),life:0,max:55+Math.random()*65,rot:Math.random()*6,vr:(Math.random()-.5)*.2,c:COL[Math.random()*4|0]});
+}
+function burstAt(i){
+  const v=vol,r=els[i].getBoundingClientRect();
+  const n=v<.35?0:v<.58?8:v<.78?45:140;
+  for(let k=0;k<n;k++)spawn(r.left+r.width/2+(Math.random()-.5)*r.width*.6,r.top+r.height/2+(Math.random()-.5)*r.height*.5,2+v*10,false);
+}
+function star(x,y,r,rot){cx.beginPath();for(let k=0;k<10;k++){const rr=k%2?r*.42:r,a=rot+k*Math.PI/5;cx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}cx.closePath();cx.fill()}
+let shook=false,last=performance.now();
+function frame(t){
+  const dt=Math.min(.1,(t-last)/1000);last=t;
+  if(demoOn)demoTick(t/1000);
+  advance(dt);
+  const v=vol,lv=voiced?v:v*.3;
+  root.style.setProperty('--v',lv.toFixed(3));$('meter').firstChild.style.width=(v*100)+'%';
+  const a=voiced?clamp((v-.78)/.22,0,1):0;
+  if(a>0&&cur>=0){
+    const s0=ST[T[cur].si].a;
+    for(let i=s0;i<=cur;i++){const e=els[i],m=(i===cur?7:3)*a;e.style.translate=`${(Math.random()-.5)*2*m}px ${(Math.random()-.5)*2*m}px`;e.style.rotate=`${(Math.random()-.5)*m}deg`}shook=true;
+  }else if(shook){els.forEach(e=>{e.style.translate='';e.style.rotate=''});shook=false}
+  cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';
+  if(cur>=0&&voiced&&v>=.35){
+    const r=els[cur].getBoundingClientRect(),n=v<.58?(v-.35)*3:v<.78?1+(v-.58)*20:5+(v-.78)*45;
+    const fill=Math.max(.1,+els[cur].style.getPropertyValue('--p')||.1);
+    for(let k=0;k<n;k++){if(n<1&&Math.random()>n)break;spawn(r.left+Math.random()*r.width*fill,r.top+Math.random()*r.height,1+v*5,false)}
+  }
+  for(let k=P.length-1;k>=0;k--){
+    const p=P[k];p.life++;p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985-.03;p.rot+=p.vr;
+    const f=1-p.life/p.max;if(f<=0){P.splice(k,1);continue}
+    cx.fillStyle=`rgba(${p.c},${(f*.95).toFixed(3)})`;star(p.x,p.y,p.r*(.5+f*.7),p.rot);
+  }
+  cx.globalCompositeOperation='source-over';
+  const lt=!listening&&!demoOn?'Micrófono apagado':!voiced?'Escuchando · en pausa':`Cantando · ${(rate*corr).toFixed(1)} síl/s · ${v<.35?'bajito':v<.58?'fuerte':v<.78?'muy fuerte':'¡a tope!'}`;
+  if($('lt').textContent!==lt)$('lt').textContent=lt;
+  $('live').className=(listening||demoOn)?(voiced?'on':'stop'):'';
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---------- Micrófono: volumen de la voz, ataques de sílaba y ritmo ---------- */
+let env=[],recent=[],ac,an,fb,prev,lo,hi,hist=[],nf=null,fluxH=[],above=false,cnt=0,lastAtk=0;
+function analyse(){
+  an.getFloatFrequencyData(fb);
+  let pw=0,flux=0,sum=0;
+  for(let k=lo;k<=hi;k++){const m=fb[k]>-160?Math.pow(10,fb[k]/20):0;pw+=m*m;sum+=m;const d=m-prev[k];if(d>0)flux+=d;prev[k]=m}
+  const db=10*Math.log10(pw+1e-14),now=performance.now()/1000;
+  hist.push(db);if(hist.length>2500)hist.shift();
+  if(nf===null||++cnt%25===0){const s=[...hist].sort((x,y)=>x-y);nf=s[Math.floor(s.length*.05)]}
+  const sing=db>nf+7,tgt=sing?clamp((db-nf-9)/30*+$('sens').value,.13,1):0;
+  vol+=(tgt-vol)*(tgt>vol?.3:.06);
+  if(sing)lastVoice=now;
+  voiced=now-lastVoice<.35;
+  recent.push(db);if(recent.length>9)recent.shift();
+  const rise=db-Math.min(...recent.slice(0,-1)),rf=sum>0?flux/sum:0;
+  fluxH.push(rf);if(fluxH.length>75)fluxH.shift();
+  const isAbove=rise>5&&rf>median(fluxH)*1.3;
+  if(isAbove&&!above&&voiced&&now-lastAtk>.15){lastAtk=now;onset()}
+  env.push(sing?db-nf-7:0);if(env.length>400)env.shift();
+  if(cnt%25===0&&voiced&&env.length>=200&&$('auto').checked){
+    const n=env.length,on=env.filter(x=>x>0).length;
+    if(on>n*.5){
+      const m=env.reduce((a,b)=>a+b,0)/n,e=env.map(x=>x-m);
+      let e0=0;for(const x of e)e0+=x*x;
+      const acf=[];let best=0;
+      for(let L=10;L<=125;L++){let c=0;for(let i=L;i<n;i++)c+=e[i]*e[i-L];c/=(n-L);acf[L]=c;if(c>best)best=c}
+      if(best>.15*e0/n){
+        for(let L=11;L<125;L++){if(acf[L]>=.8*best&&acf[L]>=acf[L-1]&&acf[L]>=acf[L+1]){const est=clamp(50/L,.4,5);rate+=(est-rate)*.3;$('tempo').value=rate.toFixed(2);break}}
+      }
+    }
+  }
+  above=rise>2.5&&(above||isAbove);
+}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec,done={};
+const st=t=>$('st').textContent=t;
+async function start(){
+  if(listening){if(ac&&ac.state==='suspended')ac.resume();return}
+  try{
+    const ms=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    ac=new (window.AudioContext||window.webkitAudioContext)();await ac.resume().catch(()=>{});
+    an=ac.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=0;
+    fb=new Float32Array(an.frequencyBinCount);prev=new Float32Array(an.frequencyBinCount);
+    const bin=ac.sampleRate/an.fftSize;lo=Math.round(120/bin);hi=Math.round(3200/bin);
+    ac.createMediaStreamSource(ms).connect(an);setInterval(analyse,20);
+  }catch(e){st('No se pudo abrir el micrófono. Ábrelo en Chrome y permite el acceso. Mientras, puedes avanzar con la barra espaciadora.');return}
+  listening=true;if(demoOn)demo();$('go').textContent='Escuchando…';
+  if(!SR){st('Siguiendo el canto por el sonido. (Con Chrome o Edge además entiende palabras y corrige mejor.)');return}
+  rec=new SR();rec.lang='es-ES';rec.continuous=true;rec.interimResults=true;
+  rec.onstart=()=>{done={};st('Escuchando. La letra sigue al canto y se para en el silencio.')};
+  rec.onresult=e=>{
+    let txt='';
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      const words=e.results[i][0].transcript.trim().split(/\s+/).filter(Boolean),c=done[i]||0;
+      for(let j=c;j<words.length;j++)hear(words[j]);
+      done[i]=Math.max(c,words.length);txt=e.results[i][0].transcript;
+    }
+    $('heard').textContent='«'+txt.trim().slice(-60)+'»';
+  };
+  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='network')st('Siguiendo el canto solo por el sonido (el reconocimiento de palabras no está disponible aquí).')};
+  rec.onend=()=>{if(listening)setTimeout(()=>{try{rec.start()}catch(_){}},150)};
+  try{rec.start()}catch(_){}
+}
+try{navigator.permissions.query({name:'microphone'}).then(p=>{if(p.state==='granted'&&T.length)start()}).catch(()=>{})}catch(_){}
+addEventListener('pointerdown',()=>{if(ac&&ac.state==='suspended')ac.resume()});
+
+/* ---------- Demostración: gente que canta cada vez más fuerte ---------- */
+let plan=[],total=0,d0=0,dIdx=-1;
+function buildDemo(){
+  plan=[];let t=1,k=0;
+  T.forEach((tk,i)=>{
+    const sps=[1.8,2.2,2.6,2.3][tk.si%4],loud=[.25,.48,.7,.95][tk.si%4];
+    for(let s=0;s<tk.s;s++){plan.push({t,d:1/sps,loud});t+=1/sps}
+    if(i<T.length-1&&T[i+1].si!==tk.si)t+=1.5;
+  });
+  total=t+2;
+}
+function demoTick(now){
+  const t=(now-d0)%total;
+  const i=plan.findIndex(p=>t>=p.t&&t<p.t+p.d*.85);
+  if(i>=0){const p=plan[i];vol=clamp(p.loud+(Math.random()-.5)*.06,0,1);voiced=true;if(i!==dIdx){dIdx=i;onset();tempoFromOnset(now)}}
+  else{vol*=.85;voiced=plan.some(p=>t>=p.t+p.d*.85&&t<p.t+p.d);if(t<.05)reset()}
+}
+function demo(){
+  if(demoOn){demoOn=false;vol=0;voiced=false;$('demo').textContent='Demostración';return}
+  if(!T.length)return openEdit();
+  if(listening)return st('La demostración solo funciona con el micrófono apagado: recarga la página para verla.');
+  buildDemo();reset();iois=[];lastOn=0;d0=performance.now()/1000;dIdx=-1;demoOn=true;$('demo').textContent='Parar demo';
+}
+
+/* ---------- Letra: letra.txt de la web, o la guardada en este ordenador ---------- */
+const KEY='alabanza-letra';
+function openEdit(){let s='';try{s=localStorage.getItem(KEY)||''}catch(_){}$('ta').value=s||T.map((t,i)=>(i&&T[i-1].si!==t.si?'\n\n':i?' ':'')+t.w).join('');$('edit').classList.add('open');$('ta').focus()}
+$('edbtn').onclick=openEdit;$('edcancel').onclick=()=>$('edit').classList.remove('open');
+$('edform').onsubmit=e=>{e.preventDefault();const s=$('ta').value.trim();if(!s)return;try{localStorage.setItem(KEY,s)}catch(_){}$('edit').classList.remove('open');build(s)};
+(async()=>{
+  let s='';try{s=localStorage.getItem(KEY)||''}catch(_){}
+  if(!s){try{const r=await fetch('letra.txt',{cache:'no-cache'});if(r.ok)s=(await r.text()).trim()}catch(_){}}
+  if(s)build(s);else{st('Falta la letra: pulsa «Letra» y pégala.');openEdit()}
+})();
+
+window.__ven=()=>({pos:+pos.toFixed(2),rate:+(rate*corr).toFixed(2),voiced,vol:+vol.toFixed(2),cur,S});
+/* ---------- Controles ---------- */
+$('go').onclick=start;$('demo').onclick=demo;$('rst').onclick=reset;
+$('tempo').oninput=e=>{rate=+e.target.value;corr=1};
+$('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(_){}};
+addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||$('edit').classList.contains('open'))return;
+  if(e.code==='Space'||e.key==='ArrowRight'){e.preventDefault();step(1)}
+  else if(e.key==='ArrowLeft')step(-1);
+  else if(e.key==='ArrowDown'){e.preventDefault();stanzaStep(1)}
+  else if(e.key==='ArrowUp'){e.preventDefault();stanzaStep(-1)}
+  else if(e.key==='r'||e.key==='R')reset();
+  else if(e.key==='f'||e.key==='F')$('fs').click();
+  else if(e.key==='h'||e.key==='H')document.body.classList.toggle('nohear');
+});
+$('song').addEventListener('click',()=>step(1));
+let idleT;const wake=()=>{document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>{if(listening||demoOn)document.body.classList.add('idle')},4000)};
+addEventListener('pointermove',wake);addEventListener('keydown',wake);wake();
+}
+</script>
+</body>
+</html>

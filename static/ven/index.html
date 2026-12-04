@@ -47,6 +47,11 @@ label{font-size:14px;color:rgba(255,255,255,.7);display:flex;gap:8px;align-items
 input[type=range]{accent-color:#f6c560;width:110px}
 input[type=checkbox]{accent-color:#f6c560;width:18px;height:18px}
 @media (max-width:600px){#heard{padding:0 150px 0 16px;text-align:left}}
+a.pg{position:fixed;bottom:14px;z-index:4;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.55);color:#fff;text-decoration:none;font-size:24px;transition:opacity .6s}
+a.pg:focus-visible{outline:2px solid #f6c560;outline-offset:2px}
+a.pg.pl{left:14px}a.pg.pr{right:14px}
+body.idle a.pg{opacity:.15}
+#ui{padding-inline:76px}
 @media (prefers-reduced-motion:reduce){.w,.e{transition:none}.e.pop{animation:none}}
 </style>
 </head>
@@ -60,13 +65,13 @@ input[type=checkbox]{accent-color:#f6c560;width:18px;height:18px}
   <button id="demo">Demostración</button>
   <button id="fs">Pantalla completa</button>
   <button id="rst">Reiniciar</button>
-  <button id="hist" onclick="location.href='historias/'">Historias →</button>
   <label>Ritmo <input id="tempo" type="range" min="0.4" max="4" step="0.05" value="1.3"></label>
   <label><input id="auto" type="checkbox" checked> Ritmo automático</label>
   <label>Sensibilidad <input id="sens" type="range" min="0.5" max="3" step="0.1" value="1"></label>
   <div id="meter" title="Volumen: silencio · bajito · fuerte · muy fuerte · ¡a tope!"><i></i><b style="left:12%"></b><b style="left:35%"></b><b style="left:58%"></b><b style="left:78%"></b></div>
   <div id="st">Pulsa «Empezar a escuchar» y permite el micrófono. Si no se canta, la letra se queda quieta. Espacio = siguiente palabra · ← atrás · R reiniciar · F pantalla completa · H ocultar lo que se oye</div>
 </div>
+<a class="pg pr" href="historias/" aria-label="Página siguiente: historias">→</a>
 <script>
 {
 /* s = duración relativa de cada palabra, en sílabas cantadas */
