@@ -63,6 +63,12 @@ Instalación (una sola vez, con la cuenta sansebastianmartir@gmail.com):
    - Copia la URL que termina en `/exec`.
 5. En `site.json` pega esa URL en `"roma_endpoint"` (y la dirección de la hoja en `"roma_sheet"`).
 
+## Instalación actual
+
+- Hoja: https://docs.google.com/spreadsheets/d/1NiRJsM7Pu8G5x5zKnmO8VNSMByRtzgdWkHUhIrbaLVc/edit
+- Script: proyecto independiente «Web - Peregrinación Roma 2027» en script.google.com
+  (cuenta sansebastianmartir@gmail.com); escribe en la hoja por su ID (`HOJA_ID`).
+
 ## Uso
 
 - La columna **estado** es para la parroquia: `preinscrito` (por defecto), `señal pagada`,

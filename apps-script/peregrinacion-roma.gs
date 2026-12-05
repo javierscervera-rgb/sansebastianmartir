@@ -22,7 +22,7 @@ var ENVIAR_CONFIRMACION = true;
 // Aviso de cada nueva preinscripción a la parroquia ('' = no avisar)
 var AVISAR_A = 'secretaria@sansebastianmartir.es';
 
-// Calendario de pagos (si cambia, cámbialo también en site.json → "roma")
+// Calendario de pagos (si cambia, cámbialo también en static/peregrinacion-roma/roma.js)
 var PRECIO = 780, SENAL = 200, RESTO = 580, SEGURO = 35;
 var CALENDARIO = [
   'Hasta el 26 de febrero de 2027: reserva con el primer pago de 200 € por persona.',
