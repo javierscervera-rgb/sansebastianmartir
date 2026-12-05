@@ -14,7 +14,7 @@
  */
 
 // Hoja de cálculo donde se guardan los datos (vacío = la hoja a la que está unido el script)
-var HOJA_ID = '';
+var HOJA_ID = '1NiRJsM7Pu8G5x5zKnmO8VNSMByRtzgdWkHUhIrbaLVc';
 var HOJA = 'Preinscripciones';
 
 // Correo de confirmación al inscrito (sale de la cuenta que instala el script)
