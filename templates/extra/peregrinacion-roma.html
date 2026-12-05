@@ -1,0 +1,193 @@
+<style>
+/* ---------- Peregrinación a Roma 2027 ---------- */
+.pr{--oro:#c99a3a;--oro-2:#f3d48a;--crema:#fbf6ec}
+.pr-hero{position:relative;overflow:hidden;color:#fff;background:#1d0f0c;min-height:min(78vh,620px);display:flex;align-items:flex-end}
+.pr-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 45%;transform:scale(1.06);animation:pr-zoom 18s ease-out forwards}
+@keyframes pr-zoom{to{transform:scale(1)}}
+.pr-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,6,4,.15) 0%,rgba(20,6,4,.35) 45%,rgba(60,0,6,.92) 100%)}
+.pr-hero .wrap{position:relative;padding:120px 20px 56px;width:100%}
+.pr-flags{font-size:1.6rem;letter-spacing:.2em}
+.pr-hero h1{margin:.15em 0 .1em;color:#fff;font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.02;text-shadow:0 2px 24px rgba(0,0,0,.4)}
+.pr-hero .pr-fecha{display:inline-block;margin:.4em 0 0;padding:.45em 1.1em;border-radius:999px;background:var(--granate);font-weight:700;letter-spacing:.02em;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.pr-hero p.pr-lema{font-family:var(--serif);font-size:clamp(1.1rem,2.6vw,1.35rem);margin:.8em 0 0;max-width:640px;color:rgba(255,255,255,.92)}
+.pr-cont{display:inline-flex;align-items:center;gap:.6em;margin-top:22px;padding:.55em 1.1em .55em .7em;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25);font-weight:600}
+.pr-cont b{display:inline-grid;place-items:center;min-width:2.2em;height:2.2em;padding:0 .4em;border-radius:999px;background:var(--oro-2);color:#3a1a00;font-size:1.05rem}
+.pr-cont[hidden]{display:none}
+
+.pr-body{max-width:860px;margin:0 auto;padding:40px 20px 80px}
+.pr-intro{font-family:var(--serif);font-size:clamp(1.1rem,2.3vw,1.25rem);line-height:1.75;color:#2a2323}
+.pr-intro strong{color:var(--granate)}
+.pr-aviso{margin:24px 0 0;padding:14px 18px;border-radius:16px;background:var(--granate-50);border-left:5px solid var(--granate);font-weight:600}
+
+.pr-h{text-align:center;margin:64px 0 24px;font-family:var(--serif);font-size:clamp(1.7rem,4vw,2.3rem);color:var(--granate)}
+.pr-h small{display:block;font-family:var(--sans);font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:#a77a1f;margin-bottom:.4em;font-weight:700}
+
+.pr-tres{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+.pr-tres div{background:#fff;border:1px solid var(--linea);border-radius:20px;padding:20px 16px;text-align:center;box-shadow:0 6px 22px rgba(40,10,10,.05)}
+.pr-tres span{display:block;font-size:2rem;margin-bottom:.2em}
+.pr-tres h3{margin:0;font-size:1.02rem;color:var(--tinta)}
+@media (max-width:620px){.pr-tres{grid-template-columns:1fr;gap:10px}.pr-tres div{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px}.pr-tres span{margin:0;font-size:1.7rem}}
+
+.pr-cal{list-style:none;margin:0;padding:0;position:relative}
+.pr-cal::before{content:"";position:absolute;left:31px;top:12px;bottom:12px;width:2px;background:linear-gradient(var(--oro),var(--granate))}
+.pr-cal li{position:relative;display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;margin:0 0 14px}
+.pr-d{position:relative;z-index:1;text-align:center;border-radius:16px;padding:7px 2px;background:linear-gradient(160deg,var(--granate-2),var(--granate));color:#fff;line-height:1.05;box-shadow:0 4px 14px rgba(122,0,6,.25)}
+.pr-cal li.opc .pr-d{background:linear-gradient(160deg,#d9b15a,#a77a1f)}
+.pr-cal li.hecho .pr-d{background:linear-gradient(160deg,#4d8a52,#2f6a35)}
+.pr-d b{display:block;font-size:1.5rem}
+.pr-d small{display:block;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+.pr-t{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:12px 16px}
+.pr-t h3{margin:0 0 .15em;font-size:1rem}
+.pr-t p{margin:0;color:var(--gris);font-size:.93rem}
+.pr-t .imp{color:var(--granate);font-weight:800;white-space:nowrap}
+.pr-add{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;border:1.5px solid var(--linea);color:var(--granate);background:#fff;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.pr-add:hover,.pr-add:focus-visible{background:var(--granate-50);border-color:var(--granate);transform:translateY(-2px)}
+.pr-add svg{width:22px;height:22px}
+.pr-add span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.pr-total{text-align:center;margin:18px 0 0;font-size:1.05rem}
+.pr-total b{color:var(--granate);font-size:1.25rem}
+
+.pr-fotos{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;align-items:stretch}
+.pr-fotos figure{margin:0;border-radius:18px;overflow:hidden;position:relative;background:#eee}
+.pr-fotos img{width:100%;height:100%;object-fit:cover;display:block}
+.pr-fotos figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 14px 10px;color:#fff;font-size:.85rem;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.pr-fotos .cartel{grid-row:span 2}
+@media (max-width:620px){.pr-fotos{grid-template-columns:1fr}.pr-fotos .cartel{grid-row:auto}}
+
+.pr-form{max-width:720px;margin:0 auto}
+.pr-form .fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pr-form .fila>div{display:grid;gap:6px}
+@media (max-width:560px){.pr-form .fila{grid-template-columns:1fr}}
+.pr-form fieldset{border:0;padding:0;margin:6px 0 0;display:grid;gap:6px}
+.pr-form legend{font-weight:600;font-size:.92rem;padding:0;margin-bottom:4px}
+.pr-opc{display:flex;flex-wrap:wrap;gap:8px}
+.pr-opc label{margin:0;display:inline-flex;align-items:center;gap:.4em;padding:.55em .95em;border:1.5px solid #d9d2ce;border-radius:999px;background:#fff;font-weight:500;cursor:pointer}
+.pr-opc input{accent-color:var(--granate)}
+.pr-opc label:has(input:checked){border-color:var(--granate);background:var(--granate-50);color:var(--granate);font-weight:700}
+.pr-num{display:inline-flex;align-items:center;border:1.5px solid #d9d2ce;border-radius:999px;background:#fff;overflow:hidden;width:max-content}
+.pr-num button{margin:0!important;width:46px;height:46px;padding:0!important;border-radius:0!important;background:none!important;color:var(--granate)!important;font-size:1.4rem!important}
+.pr-num output{min-width:44px;text-align:center;font-weight:800;font-size:1.15rem}
+#pr-acomp{display:grid;gap:8px}
+.check{display:flex;gap:.6em;align-items:flex-start;font-weight:400!important;font-size:.88rem!important}
+.check input{margin-top:.25em;accent-color:var(--granate)}
+.pr-err{color:#b00020;font-weight:600;margin:0}
+.pr-cerrado{text-align:center;padding:26px 18px;border-radius:20px;background:var(--crema);border:1px dashed var(--oro)}
+.pr-cerrado h3{margin:0 0 .3em;color:var(--granate)}
+
+.pr-ok{text-align:center;max-width:720px;margin:0 auto}
+.pr-ok .sello{width:84px;height:84px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font-size:2.4rem;background:var(--granate-50);border:3px solid var(--granate);animation:pr-pop .6s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes pr-pop{from{transform:scale(.3);opacity:0}}
+.pr-ok h2{font-family:var(--serif);color:var(--granate);font-size:clamp(1.8rem,4.5vw,2.4rem);margin:.2em 0}
+.pr-ok .pr-cal{text-align:left;margin-top:24px}
+.pr-ok .pr-aviso{text-align:left}
+</style>
+
+<div class="pr" id="pr" data-endpoint="{{endpoint}}" data-respaldo="{{respaldo}}" data-abre="{{abre}}">
+
+<section class="pr-hero">
+ <img src="/peregrinacion-roma/san-sebastian.jpg?v={{v}}" alt="Escultura de San Sebastián yacente en la Basílica de San Sebastián Extramuros, en Roma" fetchpriority="high" width="900" height="600">
+ <div class="wrap">
+  <div class="pr-flags" aria-hidden="true">🇻🇦 🇮🇹</div>
+  <h1>Peregrinación parroquial a Roma</h1>
+  <span class="pr-fecha">14 – 16 de junio de 2027</span>
+  <p class="pr-lema">Un hermanamiento junto a nuestro santo patrón.</p>
+  <a class="pr-cont" href="#preinscripcion" id="pr-cont" hidden><b id="pr-n">–</b><span id="pr-nt">personas ya apuntadas</span></a>
+ </div>
+</section>
+
+<div class="pr-body">
+ <p class="pr-intro">Del <strong>14 al 16 de junio de 2027</strong>, nuestra parroquia peregrinará a Roma para celebrar el acto de <strong>hermanamiento con la Basílica de San Sebastián Extramuros</strong>, junto a las reliquias de nuestro santo patrón.</p>
+ <p class="pr-intro">Visitaremos las grandes basílicas de Roma, descubriremos las catacumbas y, si es posible, participaremos en la audiencia general con el Papa.</p>
+
+ <div class="pr-tres">
+  <div><span aria-hidden="true">🤝</span><h3>Hermanamiento con la Basílica de San Sebastián Extramuros</h3></div>
+  <div><span aria-hidden="true">⛪</span><h3>Audiencia general con el Papa</h3></div>
+  <div><span aria-hidden="true">🕯️</span><h3>Grandes basílicas y catacumbas</h3></div>
+ </div>
+
+ <h2 class="pr-h"><small>Inscripción y pagos</small>Calendario</h2>
+ <ol class="pr-cal" id="pr-cal-info"></ol>
+ <p class="pr-total">Precio estimado: <b>780 €</b> por persona</p>
+
+ <h2 class="pr-h"><small>¡Vayamos juntos a Roma!</small>Peregrinos de esperanza</h2>
+ <div class="pr-fotos">
+  <figure class="cartel"><img src="/peregrinacion-roma/cartel.jpg?v={{v}}" alt="Cartel: ¡Nuestra parroquia peregrina a Roma! Del 14 al 16 de junio de 2027. Precio estimado 780 € por persona." loading="lazy" width="1024" height="1536"></figure>
+  <figure><img src="/peregrinacion-roma/grupo.jpg?v={{v}}" alt="Peregrinos de la parroquia ante la Catedral de la Almudena en el Jubileo 2025" loading="lazy" width="1400" height="1050"><figcaption>Jubileo 2025 en la Almudena</figcaption></figure>
+  <figure><img src="/peregrinacion-roma/procesion.jpg?v={{v}}" alt="Peregrinación de la parroquia por Madrid con el estandarte de San Sebastián" loading="lazy" width="1050" height="1400"><figcaption>Con el estandarte de San Sebastián</figcaption></figure>
+ </div>
+
+ <h2 class="pr-h" id="preinscripcion"><small>Sin compromiso económico</small>Preinscripción</h2>
+
+ <div id="pr-p1">
+  <p style="text-align:center;max-width:620px;margin:0 auto 6px">Esta preinscripción nos ayudará a conocer cuántas personas están interesadas y organizar el viaje.</p>
+  <p class="pr-aviso">IMPORTANTE: rellenar este formulario no supone una reserva definitiva ni ningún compromiso económico.</p>
+
+  <div class="pr-cerrado" id="pr-cerrado" hidden>
+   <h3>La preinscripción se abre el domingo 6 de diciembre</h3>
+   <p style="margin:0">Vuelve a partir de ese día para apuntarte.</p>
+  </div>
+
+  <form class="form pr-form" id="pr-form" novalidate>
+   <div class="fila">
+    <div><label for="pr-nombre">Nombre</label><input id="pr-nombre" name="nombre" autocomplete="given-name" required maxlength="80"></div>
+    <div><label for="pr-apellidos">Apellidos</label><input id="pr-apellidos" name="apellidos" autocomplete="family-name" required maxlength="120"></div>
+   </div>
+   <div class="fila">
+    <div><label for="pr-tel">Teléfono</label><input id="pr-tel" name="telefono" type="tel" autocomplete="tel" required maxlength="20" placeholder="600 000 000"></div>
+    <div><label for="pr-email">Correo electrónico</label><input id="pr-email" name="email" type="email" autocomplete="email" required maxlength="120" placeholder="nombre@correo.com"></div>
+   </div>
+
+   <fieldset>
+    <legend>¿Cuántas personas os apuntáis (contándote a ti)?</legend>
+    <div class="pr-num"><button type="button" id="pr-menos" aria-label="Una persona menos">−</button><output id="pr-pers" aria-live="polite">1</output><button type="button" id="pr-mas" aria-label="Una persona más">+</button></div>
+   </fieldset>
+   <div id="pr-acomp-box" hidden>
+    <label>Nombre y apellidos de tus acompañantes</label>
+    <div id="pr-acomp"></div>
+   </div>
+
+   <fieldset>
+    <legend>Habitación que preferiríais <span class="form-note">(orientativo)</span></legend>
+    <div class="pr-opc">
+     <label><input type="radio" name="habitacion" value="doble" checked> Doble</label>
+     <label><input type="radio" name="habitacion" value="individual"> Individual</label>
+     <label><input type="radio" name="habitacion" value="triple"> Triple</label>
+     <label><input type="radio" name="habitacion" value="familiar"> Familiar</label>
+    </div>
+   </fieldset>
+
+   <fieldset>
+    <legend>¿Os interesa el seguro de cancelación? <span class="form-note">(35 € por persona, opcional)</span></legend>
+    <div class="pr-opc">
+     <label><input type="radio" name="seguro" value="sí"> Sí</label>
+     <label><input type="radio" name="seguro" value="no"> No</label>
+     <label><input type="radio" name="seguro" value="no lo sé" checked> Aún no lo sé</label>
+    </div>
+   </fieldset>
+
+   <label for="pr-mov">¿Alguien necesita ayuda con la movilidad o tiene alguna necesidad especial? <span class="form-note">(opcional)</span></label>
+   <input id="pr-mov" name="movilidad" maxlength="200" placeholder="Por ejemplo: silla de ruedas, dieta…">
+
+   <label for="pr-com">Comentarios <span class="form-note">(opcional)</span></label>
+   <textarea id="pr-com" name="comentarios" maxlength="800" style="min-height:90px"></textarea>
+
+   <input type="text" name="web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <label class="check"><input type="checkbox" id="pr-ok" required> <span>Acepto que la Parroquia San Sebastián Mártir guarde estos datos solo para organizar esta peregrinación y contactar conmigo sobre ella. Puedes pedir que los borremos cuando quieras en <a href="mailto:secretaria@sansebastianmartir.es">secretaria@sansebastianmartir.es</a>.</span></label>
+   <p class="pr-err" id="pr-err" hidden></p>
+   <button type="submit" class="btn" id="pr-enviar">Enviar preinscripción</button>
+  </form>
+ </div>
+
+ <div class="pr-ok" id="pr-p2" hidden tabindex="-1">
+  <div class="sello" aria-hidden="true">🙏</div>
+  <h2 id="pr-ok-t">¡Ya estás preinscrito!</h2>
+  <p id="pr-ok-n"></p>
+  <p class="pr-aviso">Recuerda: la preinscripción no supone ningún compromiso económico. <span style="font-weight:400">La plaza queda reservada al hacer el primer pago. Te avisaremos con la forma de pago antes de cada fecha.</span></p>
+  <h3 style="margin:28px 0 0;font-family:var(--serif);color:var(--granate);font-size:1.4rem">Apunta estas fechas</h3>
+  <ol class="pr-cal" id="pr-cal-ok"></ol>
+  <p class="form-note" id="pr-ok-mail"></p>
+  <p style="margin-top:20px"><a class="btn ghost" href="/">Volver al inicio</a> <button type="button" class="btn ghost" id="pr-otra" style="border:1.5px solid var(--granate);cursor:pointer">Apuntar a otra familia</button></p>
+ </div>
+</div>
+</div>
+<script src="/peregrinacion-roma/roma.js?v={{v}}" defer></script>

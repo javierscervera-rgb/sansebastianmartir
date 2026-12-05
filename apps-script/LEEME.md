@@ -39,3 +39,37 @@ Si más adelante cambias el script, usa **Implementar → Gestionar implementaci
 
 El mapa y la estimación de viviendas salen de `data/nuevos-vecinos/` (OpenStreetMap). Si se
 actualizan esos archivos, regenera con `python tools/nuevos_vecinos.py`.
+
+---
+
+# Peregrinación a Roma 2027 · conexión con Google Sheets
+
+La página `/peregrinacion-roma` (enlazada en *Destacados* de la portada; `/roma` redirige a ella)
+guarda las preinscripciones en una hoja de Google, muestra cuántas personas hay apuntadas y envía
+a cada inscrito un correo con las fechas de pago. Mientras no esté instalado el script, el
+formulario funciona igualmente: las preinscripciones llegan por correo a
+`secretaria@sansebastianmartir.es` (sin contador).
+
+Instalación (una sola vez, con la cuenta sansebastianmartir@gmail.com):
+
+1. Crea una hoja de cálculo nueva en Google Drive: «Peregrinación Roma 2027».
+2. En la hoja: **Extensiones → Apps Script**. Borra lo que haya y pega el contenido de
+   `peregrinacion-roma.gs`. Guarda.
+3. En el desplegable de funciones elige **configurar** y pulsa **Ejecutar**. Acepta los permisos
+   (hoja de cálculo y envío de correo). Se crea la pestaña *Preinscripciones*.
+4. **Implementar → Nueva implementación** → tipo **Aplicación web**:
+   - Ejecutar como: **Yo**
+   - Quién tiene acceso: **Cualquier usuario**
+   - Copia la URL que termina en `/exec`.
+5. En `site.json` pega esa URL en `"roma_endpoint"` (y la dirección de la hoja en `"roma_sheet"`).
+
+## Uso
+
+- La columna **estado** es para la parroquia: `preinscrito` (por defecto), `señal pagada`,
+  `pagado`, `baja`… Las filas en `baja` no cuentan en el contador de la web.
+- Si alguien se apunta dos veces con el mismo correo o teléfono, se actualiza su fila en lugar
+  de duplicarla.
+- Fechas e importes de pago: están en `peregrinacion-roma.gs` (correo) y en
+  `static/peregrinacion-roma/roma.js` (web). Si cambian, cambia los dos.
+- El formulario se abre solo el 6 de diciembre de 2026. Para probarlo antes:
+  `/peregrinacion-roma?abrir` (borra luego las filas de prueba).

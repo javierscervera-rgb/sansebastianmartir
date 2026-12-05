@@ -659,26 +659,41 @@ def optimize_media():
 
 
 # ---------------------------------------------------------------- páginas sueltas
-# Páginas ocultas (sin enlace en el menú ni en el sitemap) hechas a mano en templates/extra/.
+# Páginas hechas a mano en templates/extra/. Las "ocultas" no salen en el menú ni en el sitemap.
+# (ruta, plantilla, título, descripción, opciones)
 EXTRA_PAGES = [
     ("/nuevos-vecinos", "nuevos-vecinos.html", "Nuevos vecinos",
-     "Ayúdanos a llegar a todos los vecinos de las zonas nuevas de la parroquia."),
-    ("/nuevos-vecinos/admin", "nuevos-vecinos-admin.html", "Nuevos vecinos · administración", ""),
+     "Ayúdanos a llegar a todos los vecinos de las zonas nuevas de la parroquia.",
+     {"static": "nuevos-vecinos", "endpoint": "nuevos_vecinos_endpoint"}),
+    ("/nuevos-vecinos/admin", "nuevos-vecinos-admin.html", "Nuevos vecinos · administración", "",
+     {"static": "nuevos-vecinos", "endpoint": "nuevos_vecinos_endpoint"}),
+    ("/peregrinacion-roma", "peregrinacion-roma.html", "Peregrinación parroquial a Roma 2027",
+     "Del 14 al 16 de junio de 2027 peregrinamos a Roma para hermanarnos con la Basílica de San Sebastián "
+     "Extramuros. Preinscripción sin compromiso económico.",
+     {"static": "peregrinacion-roma", "endpoint": "roma_endpoint", "public": True,
+      "image": "/peregrinacion-roma/og.jpg", "abre": "2026-12-06"}),
 ]
 
 
 def extra_pages():
     import hashlib
-    d = os.path.join(ROOT, "static", "nuevos-vecinos")
-    h = hashlib.sha1()
-    for fn in sorted(os.listdir(d)) if os.path.isdir(d) else []:
-        h.update(open(os.path.join(d, fn), "rb").read())
-    v = h.hexdigest()[:8]
-    endpoint = SITE.get("forms", {}).get("nuevos_vecinos_endpoint", "")
-    for path, tpl, title, desc in EXTRA_PAGES:
+    forms = SITE.get("forms", {})
+    publicas = []
+    for path, tpl, title, desc, opt in EXTRA_PAGES:
+        d = os.path.join(ROOT, "static", opt["static"])
+        h = hashlib.sha1()
+        for fn in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+            h.update(open(os.path.join(d, fn), "rb").read())
+        v = h.hexdigest()[:8]
         body = open(os.path.join(ROOT, "templates", "extra", tpl), encoding="utf-8").read()
-        body = body.replace("{{endpoint}}", esc(endpoint)).replace("{{v}}", v)
-        write(path, layout(title, body, path, desc, extra_head='<meta name="robots" content="noindex,nofollow">'))
+        body = (body.replace("{{endpoint}}", esc(forms.get(opt["endpoint"], ""))).replace("{{v}}", v)
+                .replace("{{respaldo}}", esc(forms.get("action", "").replace("formsubmit.co/", "formsubmit.co/ajax/")))
+                .replace("{{abre}}", esc(opt.get("abre", ""))))
+        head = "" if opt.get("public") else '<meta name="robots" content="noindex,nofollow">'
+        write(path, layout(title, body, path, desc, opt.get("image", ""), extra_head=head))
+        if opt.get("public"):
+            publicas.append(path)
+    return publicas
 
 
 # ---------------------------------------------------------------- main
@@ -755,7 +770,7 @@ def main():
                '<h1>¡Gracias!</h1><p>Hemos recibido tu mensaje. Te responderemos lo antes posible.</p>'
                '<p><a class="btn" href="/">Volver al inicio</a></p></article>')
     write("/gracias", layout("Gracias", gracias, "/gracias"))
-    extra_pages()
+    urls += extra_pages()
     nf = ('<div class="page-hero"></div><article class="prose" style="text-align:center">'
           '<h1>Página no encontrada</h1><p>La página que buscas no existe o ha cambiado de dirección.</p>'
           '<p><a class="btn" href="/">Ir al inicio</a> <a class="btn ghost" href="/contacto">Contactar</a></p></article>')

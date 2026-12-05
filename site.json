@@ -11,7 +11,9 @@
     "macroboda_endpoint": "https://script.google.com/macros/s/AKfycbwJY8aYVnBlQoYK2I7vdqHiknw83Jf9y3zPwOWnar5eBqxvrjvFObzQtOz_A3coCXAi/exec",
     "macroboda_sheet": "https://docs.google.com/spreadsheets/d/1x_i6Q-B_bGTockGO6oOTF7VXLkgi0HaxoUqfg-7mmhw/edit",
     "nuevos_vecinos_endpoint": "https://script.google.com/macros/s/AKfycbz8tZPkmIGUQBE8_VSQYmyi--ph8JkkqyjlMiqBesUo-fMwsmQd54WqQZxUABB1ltfo/exec",
-    "nuevos_vecinos_sheet": "https://docs.google.com/spreadsheets/d/1biYtKwFyMdsm9nUupd_D1ie58EkhwQTOqy4WMHNsXh8/edit"
+    "nuevos_vecinos_sheet": "https://docs.google.com/spreadsheets/d/1biYtKwFyMdsm9nUupd_D1ie58EkhwQTOqy4WMHNsXh8/edit",
+    "roma_endpoint": "",
+    "roma_sheet": ""
   },
   "contact": {
     "email": "sansebastianmartir@gmail.com",
@@ -138,7 +140,8 @@
     "/resultados-de-la-rifa": "/noticias",
     "/sanse-con-el-papa": "/noticias",
     "/sinodo-sobre-la-sinodalidad": "/noticias",
-    "/visita-de-la-tilma-de-guadalupe": "/noticias"
+    "/visita-de-la-tilma-de-guadalupe": "/noticias",
+    "/roma": "/peregrinacion-roma"
   },
   "skip": [
     "/gente",
