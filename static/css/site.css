@@ -393,3 +393,24 @@ ol.exam li::marker{color:var(--granate);font-weight:700}
 @keyframes xmas-fall{0%{transform:translate(0,0)}50%{transform:translate(6px,40px)}100%{transform:translate(-2px,84px)}}
 @keyframes xmas-sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
 @media (prefers-reduced-motion:reduce){.xmas-btn{opacity:1;animation:none}.xmas-snow i,.xmas-ico{animation:none}}
+
+/* ===== Movimiento con el scroll ===== */
+.scroll-bar{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;pointer-events:none;transform-origin:0 50%;transform:scaleX(var(--sp,0));background:linear-gradient(90deg,#c99a3a,var(--granate))}
+.site-header{transition:box-shadow .3s,background .3s}
+.site-header.scrolled{box-shadow:0 6px 24px rgba(40,10,10,.08);background:rgba(255,255,255,.97)}
+.site-header .wrap{transition:min-height .3s}
+.site-header.scrolled .wrap{min-height:56px}
+/* parallax: usa "translate" para no chocar con las animaciones de entrada (transform) */
+.hero img,.page-banner img,.pr-hero img{translate:0 var(--py,0px);will-change:translate}
+.page-banner .wrap,.pr-hero .wrap{translate:0 var(--ty,0px);opacity:var(--to,1)}
+/* fotos de tarjetas: zoom suave al recorrerlas */
+.card img,.pr-fotos img{scale:var(--zs,1);transition:scale .15s linear}
+/* variantes de aparición */
+.rv.rv-l{transform:translateX(-36px)}
+.rv.rv-r{transform:translateX(36px)}
+.rv.rv-z{transform:translateY(26px) scale(.94)}
+.rv.in.rv-l,.rv.in.rv-r,.rv.in.rv-z{transform:none}
+.section-title{position:relative}
+.section-title::after{content:"";display:block;width:64px;height:3px;margin:.45em auto 0;border-radius:3px;background:linear-gradient(90deg,#c99a3a,var(--granate));transform:scaleX(0);transition:transform .9s .2s cubic-bezier(.2,.7,.2,1)}
+.section-title.in::after,.section-title:not(.rv)::after{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){.scroll-bar{display:none}.hero img,.page-banner img,.pr-hero img,.page-banner .wrap,.pr-hero .wrap{translate:none;opacity:1}.card img,.pr-fotos img{scale:1}.section-title::after{transform:none}}

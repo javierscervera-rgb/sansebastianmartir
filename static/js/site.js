@@ -10,7 +10,8 @@
   function reveal(root) {
     var sel = [
       ".prose > *:not(.page-hero)", ".section-title", ".card", ".sched .box", ".faq a",
-      ".cta", ".hero-card", ".news .noticia", ".post-card", ".site-footer .footer-grid > div"
+      ".cta", ".hero-card", ".news .noticia", ".post-card", ".site-footer .footer-grid > div",
+      ".pr-intro", ".pr-h", ".pr-tres > div", "#pr-cal-info li", ".pr-fotos figure", ".pr-aviso"
     ].join(",");
     var els = (root || document).querySelectorAll(sel);
     if (reduce || !("IntersectionObserver" in window)) return;
@@ -27,6 +28,11 @@
       var sibs = el.parentElement ? Array.prototype.filter.call(el.parentElement.children, function (c) { return c.matches(sel); }) : [];
       var i = sibs.indexOf(el);
       if (i > 0 && sibs.length > 1 && !el.parentElement.classList.contains("prose")) el.style.transitionDelay = Math.min(i, 6) * 70 + "ms";
+      // variantes: tarjetas entran alternando lados (en móvil, con zoom), cuadros con zoom
+      if (el.matches(".card, .post-card, .news .noticia, .pr-tres > div, .pr-fotos figure")) {
+        el.classList.add(window.innerWidth < 700 ? "rv-z" : (i % 3 === 0 ? "rv-l" : i % 3 === 2 ? "rv-r" : "rv-z"));
+      } else if (el.matches(".cta, .sched .box, .hero-card")) el.classList.add("rv-z");
+      else if (el.matches("#pr-cal-info li")) el.classList.add("rv-l");
       el.classList.add("rv");
       io.observe(el);
     });
@@ -35,6 +41,54 @@
   var quick = document.querySelectorAll(".quick a");
   quick.forEach(function (a, i) { a.style.animationDelay = (reduce ? 0 : 120 + i * 60) + "ms"; a.classList.add("pop"); });
   reveal();
+
+  /* ---------- Movimiento con el scroll: barra de progreso, cabecera, parallax y zoom ---------- */
+  (function () {
+    var header = document.querySelector(".site-header");
+    var bar = document.createElement("div");
+    bar.className = "scroll-bar"; bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+    var heroes = Array.prototype.slice.call(document.querySelectorAll(".hero, .page-banner, .pr-hero"));
+    var zooms = [], vis = new Set();
+    if (!reduce && "IntersectionObserver" in window) {
+      zooms = Array.prototype.slice.call(document.querySelectorAll(".card img, .pr-fotos img"));
+      var zio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) vis.add(e.target); else vis.delete(e.target); });
+        pedir();
+      });
+      zooms.forEach(function (im) { zio.observe(im); });
+    }
+    var pend = false;
+    function pedir() { if (!pend) { pend = true; requestAnimationFrame(pinta); } }
+    function pinta() {
+      pend = false;
+      var y = window.scrollY || window.pageYOffset, vh = window.innerHeight;
+      var max = document.documentElement.scrollHeight - vh;
+      bar.style.setProperty("--sp", max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
+      if (header) header.classList.toggle("scrolled", y > 24);
+      if (reduce) return;
+      heroes.forEach(function (h) {
+        var r = h.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        var p = Math.max(0, -r.top);              // cuánto se ha subido el bloque
+        var img = h.querySelector("img"), txt = h.querySelector(".wrap");
+        if (img) img.style.setProperty("--py", (p * 0.35).toFixed(1) + "px");
+        if (txt && !h.classList.contains("hero")) {
+          txt.style.setProperty("--ty", (p * -0.12).toFixed(1) + "px");
+          txt.style.setProperty("--to", Math.max(0, 1 - p / (r.height * 0.9)).toFixed(3));
+        }
+      });
+      vis.forEach(function (im) {
+        var r = im.getBoundingClientRect();
+        var c = (r.top + r.height / 2) / vh;      // 1 = abajo, 0 = arriba
+        var k = Math.max(0, Math.min(1, c));
+        im.style.setProperty("--zs", (1 + 0.1 * k).toFixed(3));
+      });
+    }
+    window.addEventListener("scroll", pedir, { passive: true });
+    window.addEventListener("resize", pedir);
+    pinta();
+  })();
 
   /* ---------- Carruseles (móvil): puntos indicadores ---------- */
   function dots(track) {
