@@ -23,14 +23,14 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:Georgia,"Iowan Ol
   font-size:var(--fs);line-height:1.7;transition:background .2s,color .2s}
 #barra{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:.5rem;padding:0 1rem;
   background:var(--bg);border-bottom:1px solid var(--line);z-index:10;font-family:system-ui,sans-serif;font-size:15px}
-#barra .tit{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#barra .tit{flex:1;min-width:0;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #barra button{background:none;border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:.35rem .7rem;cursor:pointer;font:inherit}
 #barra button:hover{background:var(--card)}
 #prog{position:fixed;top:52px;left:0;height:3px;background:var(--lucia);width:0;z-index:11}
 #menu{position:fixed;top:55px;left:0;bottom:0;width:min(360px,90vw);background:var(--bg);border-right:1px solid var(--line);
   transform:translateX(-102%);transition:transform .25s;z-index:9;overflow:auto;padding:1rem 1.2rem;font-family:system-ui,sans-serif;font-size:15px}
 #menu.abierto{transform:none}
-main{max-width:var(--measure);margin:0 auto;padding:80px 1.3rem 6rem}
+main{overflow-x:clip;max-width:var(--measure);margin:0 auto;padding:80px 1.3rem 6rem}
 .portada{text-align:center;padding:3rem 0 4rem;border-bottom:1px solid var(--line)}
 .portada img{max-width:100%;width:440px}
 .nombres{text-align:center;margin:3rem 0}
@@ -71,10 +71,10 @@ blockquote p{text-align:left}
 .hoja p{margin:0 0 var(--lh);text-align:left;hyphens:none}
 .hoja p:last-child{margin-bottom:.6rem}
 .hoja i{font-style:normal}.hoja b{font-weight:700}
-.hoja .w{display:inline-block;clip-path:inset(-20% 100% -20% 0);opacity:.2}
+.hoja .w{display:inline-block;clip-path:inset(-60% 140% -60% -40%);opacity:.2;padding:0 .08em;margin:0 -.08em}
 .testimonio.go .hoja .w{animation:escribir var(--d) steps(var(--n),end) var(--t) forwards}
 .testimonio.fin .hoja .w{animation:none;clip-path:none;opacity:1}
-@keyframes escribir{0%{clip-path:inset(-20% 100% -20% 0);opacity:.6}100%{clip-path:inset(-20% -5% -20% 0);opacity:1}}
+@keyframes escribir{0%{clip-path:inset(-60% 140% -60% -40%);opacity:.6}100%{clip-path:inset(-60% -40% -60% -40%);opacity:1}}
 .hoja .w.pluma{position:relative}
 .saltar{position:absolute;right:.8rem;bottom:.35rem;border:0;background:none;color:var(--ink);opacity:.5;
   font-family:"Caveat",cursive;font-size:1rem;cursor:pointer}
@@ -147,16 +147,31 @@ body.oscuro .testimonio{--paper:#efe7d2;--rule:#b4c4d4}
 #auto #aplay{width:52px;height:52px;background:var(--fg);color:var(--bg);border:0;font-size:18px}
 #auto .vel{min-width:2.8em;text-align:center;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 @media print{#auto,#aviso-marca{display:none}}
+@media (max-width:600px){
+  #barra{gap:.35rem;padding:0 .5rem}
+  #barra button{padding:.35rem .5rem;flex:none}
+  #barra .txt{display:none}
+  #barra .tit{font-size:13px}
+  main{padding-left:1rem;padding-right:1rem}
+  .testimonio{margin-left:.35rem;margin-right:.35rem;padding:2rem .9rem 1rem 2.6rem;
+    background:
+      linear-gradient(90deg,transparent 1.9rem,#e7a3a0 1.9rem,#e7a3a0 2rem,transparent 2rem),
+      repeating-linear-gradient(to bottom,var(--paper) 0,var(--paper) calc(var(--lh) - 1px),var(--rule) calc(var(--lh) - 1px),var(--rule) var(--lh));
+    background-position:0 0,0 1.45rem}
+  .testimonio::before,.testimonio::after{left:.6rem;width:9px;height:9px}
+  .hoja{font-size:1.2em}
+  #auto{right:10px;bottom:10px}
+}
 </style>
 </head>
 <body>
 <div id="barra">
-  <button id="bmenu" aria-label="Índice">☰ Índice</button>
+  <button id="bmenu" aria-label="Índice">☰<span class="txt"> Índice</span></button>
   <span class="tit" id="ctit">Cristoterapia</span>
   <button id="bmarca" aria-label="Poner marcador" title="Poner marcador aquí">🔖</button>
   <button id="menos" aria-label="Letra más pequeña">A−</button>
   <button id="mas" aria-label="Letra más grande">A+</button>
-  <button id="modo" aria-label="Modo oscuro">☾ Noche</button>
+  <button id="modo" aria-label="Modo oscuro"><span>☾</span><span class="txt"> Noche</span></button>
 </div>
 <div id="prog"></div>
 <div id="aviso-marca" role="status"><span id="am-txt"></span><button class="ir" id="am-ir">Seguir leyendo</button><button class="cerrar" id="am-x" aria-label="Cerrar">✕</button></div>
