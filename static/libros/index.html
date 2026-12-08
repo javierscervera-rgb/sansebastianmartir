@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca · San Sebastián Mártir</title>
+<link rel="icon" href="/favicon.png">
+<style>
+:root{--bg:#fbf8f2;--fg:#2a2522;--muted:#8a8078;--line:#e6ded2;--card:#fff;--acento:#b5523b}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1b19;--fg:#e8e1d7;--muted:#9a9087;--line:#3a352f;--card:#27241f;--acento:#e0866f}
+  .portada img{filter:invert(1);mix-blend-mode:screen}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+header{max-width:62rem;margin:0 auto;padding:4rem 1.3rem 2rem}
+header small{font:600 12px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{font:700 clamp(2rem,6vw,3rem)/1.1 system-ui,sans-serif;letter-spacing:-.02em;margin:.4rem 0 .6rem}
+header p{color:var(--muted);margin:0;max-width:36rem}
+main{max-width:62rem;margin:0 auto;padding:1rem 1.3rem 5rem;display:grid;gap:1.6rem}
+.libro{display:grid;grid-template-columns:200px 1fr;gap:1.6rem;align-items:start;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:1.3rem;box-shadow:0 10px 30px -18px rgba(60,40,20,.35);
+  opacity:0;transform:translateY(18px);animation:entra .7s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes entra{to{opacity:1;transform:none}}
+.portada{aspect-ratio:2/3;border-radius:6px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  padding:1rem;background:var(--c,#efe7d9);color:#2a2522;box-shadow:inset 6px 0 0 rgba(0,0,0,.08),0 6px 16px -8px rgba(0,0,0,.4);overflow:hidden}
+.portada img{width:100%;mix-blend-mode:multiply}
+.portada .pt{font:700 1.35rem/1.15 system-ui,sans-serif}
+.portada .pa{font:13px system-ui,sans-serif;opacity:.7;margin-top:.6rem}
+.libro h2{font:700 1.5rem/1.2 system-ui,sans-serif;margin:0}
+.autor{font:14px system-ui,sans-serif;color:var(--muted);margin:.2rem 0 1rem}
+.dequeva{margin:0 0 1rem}
+.etiquetas{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1.2rem;padding:0;list-style:none}
+.etiquetas li{font:12px system-ui,sans-serif;padding:.2rem .6rem;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.leer{display:inline-block;font:600 15px system-ui,sans-serif;text-decoration:none;color:var(--bg);background:var(--fg);padding:.7rem 1.2rem;border-radius:10px}
+.leer:hover{opacity:.85}
+.progreso{font:13px system-ui,sans-serif;color:var(--acento);margin-left:.8rem}
+@media (max-width:640px){.libro{grid-template-columns:1fr}.portada{max-width:170px}}
+</style>
+</head>
+<body>
+<header>
+  <small>San Sebastián Mártir</small>
+  <h1>Biblioteca</h1>
+  <p>Libros para leer con calma, con anotaciones por capítulo, marcador y desplazamiento automático.</p>
+</header>
+<main id="lista"></main>
+<script>
+/* Para añadir un libro, copia un bloque { … } y rellénalo.
+   portada: imagen opcional; si no hay, se dibuja una portada con el título y el color. */
+const LIBROS = [
+  {
+    titulo: "Cristoterapia",
+    autor: "José María García Castro",
+    url: "/cristoterapia/",
+    portada: "/libros/cristoterapia-portada.png",
+    color: "#f1e9db",
+    dequeva: "El autor, que acompaña a personas heridas, muestra cómo Cristo puede sanar las heridas del pasado. A lo largo de diecinueve capítulos se alternan sus reflexiones, las conversaciones que mantiene en su despacho y los testimonios escritos en primera persona por Lucía, Fabio, Esther y Valeria: historias de abandono, culpa, miedo y soledad que, poco a poco, se abren a la misericordia y a una vida nueva.",
+    etiquetas: ["Sanación interior", "Testimonios", "Acompañamiento"],
+    clave: "cf"   // prefijo con el que el libro guarda el marcador en el navegador
+  }
+];
+const lista=document.getElementById('lista');
+const ls=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+LIBROS.forEach((l,i)=>{
+  const empezado = l.clave && (ls(l.clave+'-marca')!==null || ls(l.clave+'-pos')!==null);
+  const art=document.createElement('article'); art.className='libro'; art.style.animationDelay=(i*120)+'ms';
+  art.innerHTML=`
+    <a class="portada" href="${esc(l.url)}" style="--c:${esc(l.color||'#efe7d9')}" aria-label="Leer ${esc(l.titulo)}">
+      ${l.portada?`<img src="${esc(l.portada)}" alt="">`:`<span class="pt">${esc(l.titulo)}</span><span class="pa">${esc(l.autor)}</span>`}
+    </a>
+    <div>
+      <h2>${esc(l.titulo)}</h2>
+      <p class="autor">${esc(l.autor)}</p>
+      <p class="dequeva">${esc(l.dequeva)}</p>
+      <ul class="etiquetas">${(l.etiquetas||[]).map(e=>`<li>${esc(e)}</li>`).join('')}</ul>
+      <a class="leer" href="${esc(l.url)}">${empezado?'Seguir leyendo':'Empezar a leer'} →</a>
+      ${empezado?'<span class="progreso">🔖 Ya lo has empezado</span>':''}
+    </div>`;
+  lista.appendChild(art);
+});
+</script>
+</body>
+</html>
