@@ -33,6 +33,7 @@ main{max-width:62rem;margin:0 auto;padding:1rem 1.3rem 5rem;display:grid;gap:1.6
 .etiquetas li{font:12px system-ui,sans-serif;padding:.2rem .6rem;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 .leer{display:inline-block;font:600 15px system-ui,sans-serif;text-decoration:none;color:var(--bg);background:var(--fg);padding:.7rem 1.2rem;border-radius:10px}
 .leer:hover{opacity:.85}
+.personal{font:14px system-ui,sans-serif;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:.6rem .9rem;display:inline-block}
 .progreso{font:13px system-ui,sans-serif;color:var(--acento);margin-left:.8rem}
 @media (max-width:640px){.libro{grid-template-columns:1fr}.portada{max-width:170px}}
 </style>
@@ -57,6 +58,14 @@ const LIBROS = [
     dequeva: "El autor, que acompaña a personas heridas, muestra cómo Cristo puede sanar las heridas del pasado. A lo largo de diecinueve capítulos se alternan sus reflexiones, las conversaciones que mantiene en su despacho y los testimonios escritos en primera persona por Lucía, Fabio, Esther y Valeria: historias de abandono, culpa, miedo y soledad que, poco a poco, se abren a la misericordia y a una vida nueva.",
     etiquetas: ["Sanación interior", "Testimonios", "Acompañamiento"],
     clave: "cf"   // prefijo con el que el libro guarda el marcador en el navegador
+  },
+  {
+    titulo: "Tiempo para Dios",
+    autor: "Jacques Philippe",
+    url: null,     // sin enlace: es un lector personal que se abre desde el propio dispositivo
+    color: "#e9dcc2",
+    dequeva: "Una guía sencilla y práctica para la oración personal. Parte de una idea central: la oración no es una técnica sino una gracia, y lo que nos toca es disponernos a recibirla con fe, confianza, humildad y, sobre todo, perseverancia. Explica cómo emplear el tiempo de oración, cómo madura la vida interior (de la inteligencia al corazón), qué condiciones de tiempo, lugar y postura ayudan, y presenta la meditación, la oración del corazón y el rosario, con consejos ante la aridez y las distracciones. Se apoya en santa Teresa de Jesús, san Juan de la Cruz, santa Teresa del Niño Jesús y san Francisco de Sales.",
+    etiquetas: ["Oración", "Vida interior", "Guía práctica"]
   }
 ];
 const lista=document.getElementById('lista');
@@ -66,7 +75,7 @@ LIBROS.forEach((l,i)=>{
   const empezado = l.clave && (ls(l.clave+'-marca')!==null || ls(l.clave+'-pos')!==null);
   const art=document.createElement('article'); art.className='libro'; art.style.animationDelay=(i*120)+'ms';
   art.innerHTML=`
-    <a class="portada" href="${esc(l.url)}" style="--c:${esc(l.color||'#efe7d9')}" aria-label="Leer ${esc(l.titulo)}">
+    <a class="portada" ${l.url?`href="${esc(l.url)}"`:''} style="--c:${esc(l.color||'#efe7d9')}" aria-label="Leer ${esc(l.titulo)}">
       ${l.portada?`<img src="${esc(l.portada)}" alt="">`:`<span class="pt">${esc(l.titulo)}</span><span class="pa">${esc(l.autor)}</span>`}
     </a>
     <div>
@@ -74,8 +83,8 @@ LIBROS.forEach((l,i)=>{
       <p class="autor">${esc(l.autor)}</p>
       <p class="dequeva">${esc(l.dequeva)}</p>
       <ul class="etiquetas">${(l.etiquetas||[]).map(e=>`<li>${esc(e)}</li>`).join('')}</ul>
-      <a class="leer" href="${esc(l.url)}">${empezado?'Seguir leyendo':'Empezar a leer'} →</a>
-      ${empezado?'<span class="progreso">🔖 Ya lo has empezado</span>':''}
+      ${l.url?`<a class="leer" href="${esc(l.url)}">${empezado?'Seguir leyendo':'Empezar a leer'} →</a>
+      ${empezado?'<span class="progreso">🔖 Ya lo has empezado</span>':''}`:'<span class="personal">📄 Lector personal: ábrelo desde tu dispositivo</span>'}
     </div>`;
   lista.appendChild(art);
 });
