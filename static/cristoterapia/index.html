@@ -474,7 +474,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 revs.forEach(el=>io.observe(el));
 
 /* ===== Testimonios: escritura a mano ===== */
-const MS_LETRA=165; /* ≈ 60 palabras por minuto */
+const MS_LETRA=330; /* ≈ 120 palabras por minuto */
 function prepararHoja(q){
   const hoja=q.querySelector('.hoja'); let t=0;
   const walker=document.createTreeWalker(hoja,NodeFilter.SHOW_TEXT); const nodos=[];
