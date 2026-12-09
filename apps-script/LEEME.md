@@ -118,11 +118,12 @@ y la gestión no puede guardar.
 
 Instalación (una sola vez, con la cuenta sansebastianmartir@gmail.com):
 
-1. Crea una hoja de cálculo nueva en Google Drive: «Ruleta de los 40».
-2. En la hoja: **Extensiones → Apps Script**. Borra lo que haya y pega el contenido de
+1. La hoja ya existe en el Drive de sansebastianmartir@gmail.com, con los datos de partida:
+   «Ruleta de los 40» — https://docs.google.com/spreadsheets/d/1fHjegLJvvPMXEujSb3f9jr53yi5CAyDbuTKHjZbw1VU/edit
+2. Ábrela y entra en **Extensiones → Apps Script**. Borra lo que haya y pega el contenido de
    `ruleta.gs`. Guarda.
 3. En el desplegable de funciones elige **configurar** y pulsa **Ejecutar**. Acepta los permisos.
-   Se crean las pestañas *Ruleta* (con los 40 y los nombres que ya había) y *Ajustes* (con la
+   La primera pestaña pasa a llamarse *Ruleta* y se crea *Ajustes* (con la
    clave de la gestión en B2 y los nombres de las columnas 2 a 6).
 4. **Implementar → Nueva implementación** → tipo **Aplicación web**:
    - Ejecutar como: **Yo**

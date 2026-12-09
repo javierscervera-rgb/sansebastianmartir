@@ -13,7 +13,7 @@
  */
 
 // Hoja de cálculo donde se guardan los datos (vacío = la hoja a la que está unido el script)
-var HOJA_ID = '';
+var HOJA_ID = '1fHjegLJvvPMXEujSb3f9jr53yi5CAyDbuTKHjZbw1VU';
 
 var HOJA = 'Ruleta';
 var COLS = ['n', 'nombre', 'cara', 'tipo', 'campo2', 'campo3', 'campo4', 'campo5', 'campo6', 'actualizado'];
@@ -36,6 +36,16 @@ function libro_() {
 function hoja_() {
   var ss = libro_();
   var h = ss.getSheetByName(HOJA);
+  if (!h) {
+    // La hoja creada desde Drive ya trae los datos en su primera pestaña: se le cambia el nombre
+    var p = ss.getSheets()[0];
+    if (p && String(p.getRange('A1').getValue()) === 'n') {
+      p.setName(HOJA);
+      p.getRange(1, 1, 1, COLS.length).setFontWeight('bold');
+      p.setFrozenRows(1);
+      return p;
+    }
+  }
   if (!h) {
     h = ss.insertSheet(HOJA);
     h.getRange('A:Z').setNumberFormat('@');
