@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Gestión de la ruleta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rye&family=Nunito:wght@500;700;800;900&display=swap">
+<style>
+/* Gestión de la ruleta de los 40: tabla de 40 fichas con cara, nombre, tipo y 5 campos libres.
+   Mismo rojo feria y dorado que la ruleta; la tabla sobre blanco para trabajar cómodo. */
+:root{color-scheme:light dark;--bg:light-dark(#b3122a,#2c0710);--bg2:light-dark(#9c0e23,#1f050b);--gold:#f5b700;--gold2:#ffd65a;--card:light-dark(#fff,#1d0a0e);--ink:light-dark(#2a0a10,#fbeff1);--muted:light-dark(#7a4a52,#c9a3aa);--line:light-dark(#ecd3d7,#4a1c25);--soft:light-dark(#fff7f8,#25090f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:repeating-conic-gradient(from 0deg at 50% 0,var(--bg) 0 7.5deg,var(--bg2) 7.5deg 15deg) fixed;background-color:var(--bg);color:#fff;font:16px/1.5 Nunito,system-ui,sans-serif}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:1500px;margin:0 auto;padding:clamp(18px,3vw,36px) max(3vw,12px) 60px}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 20px;margin-bottom:16px}
+.head h1{margin:0;font:400 clamp(30px,4vw,44px)/1.05 Rye,Georgia,serif;color:var(--gold2);text-shadow:0 3px 0 #5a0412}
+.head p{margin:4px 0 0;color:#ffe2e6}
+.estado{font-size:14px;color:#ffe2e6;min-height:1.5em;margin-top:4px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--gold);background:var(--gold);color:#4a0410;font-weight:800;text-decoration:none}
+.btn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.panel{background:var(--card);color:var(--ink);border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.login{max-width:420px;margin:8vh auto 0}
+.login h2{margin:0 0 6px;font:400 26px/1.1 Rye,Georgia,serif}
+.login p{margin:0 0 14px;color:var(--muted)}
+.login input{width:100%;font-size:16px;min-height:46px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:transparent;color:inherit;margin-bottom:12px}
+.err{color:#c8102e;font-weight:700;min-height:1.4em;margin:0}
+</style>
+<div class="wrap">
+  <div class="head">
+    <div>
+      <h1>Gestión de la ruleta</h1>
+      <p>Nombre, cara y los datos de cada uno. Todo se guarda solo.</p>
+      <div class="estado" id="estado" role="status"></div>
+    </div>
+    <div class="acts"><a class="btn" href="../">Ir a la ruleta</a><button class="btn alt" id="salir" hidden>Salir</button></div>
+  </div>
+
+  <form class="panel login" id="login" hidden>
+    <h2>Entrar</h2>
+    <p>Escribe la clave de la gestión. Está en la pestaña «Ajustes» de la hoja de Google de la ruleta.</p>
+    <label for="clave" class="sr">Clave</label>
+    <input id="clave" type="password" autocomplete="current-password" required>
+    <p class="err" id="lerr"></p>
+    <button class="btn" type="submit">Entrar</button>
+  </form>
+
+  <div class="panel login" id="sinconexion" hidden>
+    <h2>Falta conectar la hoja</h2>
+    <p>La gestión guarda los datos en una hoja de Google que todavía no está instalada. Las instrucciones están en <b>apps-script/LEEME.md</b> del repositorio de la web.</p>
+  </div>
+
+<style>
+.tabla{overflow-x:auto;border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+table{border-collapse:collapse;width:100%;min-width:1180px}
+th,td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+thead th{position:sticky;top:0;background:var(--soft);font-size:13px;color:var(--muted);font-weight:800;z-index:1}
+thead input{width:100%;font:inherit;font-size:14px;font-weight:800;color:var(--ink);min-height:36px;padding:4px 8px;border:2px dashed var(--line);border-radius:8px;background:transparent}
+tbody tr:nth-child(even){background:var(--soft)}
+td.k{font-weight:900;color:#b3122a;text-align:right;width:3ch;padding-top:22px}
+.fb{width:56px;height:56px;border-radius:50%;padding:0;border:3px solid var(--gold);overflow:hidden;background:var(--line);display:grid;place-items:center;color:var(--muted);font-size:11px;font-weight:800;line-height:1.1}
+.fb img{width:100%;height:100%;object-fit:cover;display:block}
+td input,td select,td textarea{width:100%;font:inherit;font-size:16px;min-height:42px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:inherit}
+td textarea{resize:vertical;min-height:42px;height:42px;line-height:1.35}
+td input:focus,td select:focus,td textarea:focus{border-color:var(--gold)}
+.c-nom{width:170px}.c-tipo{width:140px}
+.dot{display:block;font-size:12px;color:var(--muted);margin-top:4px;min-height:1em}
+.lab{display:none}
+@media(max-width:900px){
+  table{min-width:0}thead{display:none}
+  tbody tr{display:grid;grid-template-columns:auto 56px minmax(0,1fr);gap:8px 12px;padding:14px 12px;border-bottom:1px solid var(--line)}
+  td{border:0;padding:0}td.k{padding-top:16px}.c-nom,.c-tipo{width:auto}
+  td.x{grid-column:1/-1}
+  .lab{display:block;font-size:13px;font-weight:800;color:var(--muted);margin-bottom:2px}
+}
+</style>
+  <div id="app" hidden>
+    <div class="tabla">
+      <table>
+        <thead><tr id="cab"></tr></thead>
+        <tbody id="filas"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<style>
+.pick{position:fixed;inset:0;z-index:40;background:rgba(20,2,6,.8);display:grid;place-items:center;padding:16px}
+.pbox{background:var(--card);color:var(--ink);border-radius:20px;padding:20px;width:min(96vw,780px);max-height:90dvh;overflow:auto;border:4px solid var(--gold)}
+.pbox h2{margin:0 0 4px;font:400 26px/1.1 Rye,Georgia,serif}
+.pbox p{margin:0 0 14px;color:var(--muted)}
+.faces{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px}
+.fopt{border:3px solid transparent;border-radius:14px;padding:6px;background:transparent;color:inherit;text-align:center;font-size:13px;font-weight:700}
+.fopt img{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;display:block;margin-bottom:4px}
+.fopt.sel{border-color:var(--gold);background:light-dark(#fff6d6,#3a2a05)}
+.fopt.used img{opacity:.45}
+.fopt span{display:block;color:var(--muted);font-weight:600}
+.pfoot{display:flex;gap:10px;justify-content:end;margin-top:16px;flex-wrap:wrap}
+.pfoot button{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:transparent;color:inherit;font-weight:800}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+<div class="pick" id="pick" hidden role="dialog" aria-modal="true" aria-labelledby="ptitle">
+  <div class="pbox">
+    <h2 id="ptitle">Elegir cara</h2>
+    <p id="psub"></p>
+    <div class="faces" id="faces"></div>
+    <div class="pfoot"><button id="pnone">Quitar la cara</button><button id="pclose">Cerrar</button></div>
+  </div>
+</div>
+
+<script src="../ajustes.js"></script>
+<script>
+{
+const EP=window.RULETA_ENDPOINT||'',NC=window.RULETA_CARAS||22,N=40;
+const CARAS=Array.from({length:NC},(_,i)=>`caras/cara${String(i+1).padStart(2,'0')}.jpg`);
+const TIPOS=['Poesía','Canción','Adivinanza'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const est=t=>{$('estado').textContent=t};
+let clave='';try{clave=sessionStorage.getItem('ruleta-clave')||''}catch(e){}
+let P=[],ET=['Título','Autor','Letra o texto','Duración','Notas'];
+
+function api(o){o.clave=clave;return fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(r=>r.json())}
+
+function mostrar(v){$('login').hidden=v!=='login';$('app').hidden=v!=='app';$('sinconexion').hidden=v!=='sin';$('salir').hidden=v!=='app'}
+
+async function entrar(){
+  est('Cargando…');
+  try{const j=await api({op:'leer'});
+    if(!j.ok){est('');mostrar('login');$('lerr').textContent=j.error||'No se ha podido entrar';try{sessionStorage.removeItem('ruleta-clave')}catch(e){}return}
+    try{sessionStorage.setItem('ruleta-clave',clave)}catch(e){}
+    P=(j.personas||[]).map(p=>({n:+p.n,nombre:p.nombre||'',cara:CARAS.includes(p.cara)?p.cara:'',tipo:p.tipo||'',campos:[p.campo2,p.campo3,p.campo4,p.campo5,p.campo6].map(x=>x||'')}));
+    if(Array.isArray(j.etiquetas)&&j.etiquetas.length===5)ET=j.etiquetas;
+    pintar();mostrar('app');est('Todo guardado.');
+  }catch(e){est('No se puede conectar con la hoja. Revisa la conexión y recarga.');mostrar('login')}
+}
+
+function pintar(){
+  $('cab').innerHTML=`<th>Nº</th><th>Cara</th><th class="c-nom">Nombre</th><th class="c-tipo">Tipo</th>`+
+    ET.map((e,i)=>`<th><label class="sr" for="et${i}">Nombre del campo ${i+2}</label><input id="et${i}" data-et="${i}" value="${esc(e)}" maxlength="40" title="Puedes cambiar el nombre de la columna"></th>`).join('');
+  $('filas').innerHTML=P.map(p=>`<tr data-n="${p.n}">
+    <td class="k">${p.n}</td>
+    <td><button class="fb" data-f="${p.n}" aria-label="Cambiar cara del ${p.n}">${p.cara?`<img src="../${esc(p.cara)}" alt="">`:'Sin cara'}</button></td>
+    <td class="c-nom"><span class="lab">Nombre</span><input data-k="nombre" value="${esc(p.nombre)}" placeholder="Nombre" maxlength="60" aria-label="Nombre del ${p.n}"><span class="dot" id="d${p.n}"></span></td>
+    <td class="c-tipo x"><span class="lab">Tipo</span><select data-k="tipo" aria-label="Tipo del ${p.n}"><option value="">—</option>${TIPOS.map(t=>`<option${p.tipo===t?' selected':''}>${t}</option>`).join('')}</select></td>
+    ${p.campos.map((c,i)=>`<td class="x"><span class="lab">${esc(ET[i])}</span><textarea data-k="c${i}" rows="1" maxlength="2000" aria-label="${esc(ET[i])} del ${p.n}">${esc(c)}</textarea></td>`).join('')}
+  </tr>`).join('');
+  document.querySelectorAll('#filas textarea').forEach(crece);
+}
+function crece(t){t.style.height='auto';t.style.height=Math.max(42,t.scrollHeight+4)+'px'}
+
+const pend={},enCurso={};
+function programar(p,ms){clearTimeout(pend[p.n]);$('d'+p.n).textContent='Sin guardar…';pend[p.n]=setTimeout(()=>guardar(p),ms)}
+async function guardar(p){
+  if(enCurso[p.n]){programar(p,600);return}
+  enCurso[p.n]=true;est('Guardando…');$('d'+p.n).textContent='Guardando…';
+  try{const j=await api({op:'guardar',n:p.n,nombre:p.nombre,cara:p.cara,tipo:p.tipo,campos:p.campos});
+    if(j.ok){$('d'+p.n).textContent='Guardado';est('Todo guardado.')}else{$('d'+p.n).textContent='Error';est(j.error||'No se ha podido guardar')}}
+  catch(e){$('d'+p.n).textContent='Error';est('No se ha podido guardar. Revisa la conexión.')}
+  enCurso[p.n]=false;
+}
+
+$('filas').addEventListener('input',e=>{const k=e.target.dataset.k,tr=e.target.closest('tr');if(!k||!tr)return;const p=P[tr.dataset.n-1];
+  if(k==='nombre')p.nombre=e.target.value;else if(k==='tipo')p.tipo=e.target.value;else{p.campos[+k.slice(1)]=e.target.value;crece(e.target)}
+  programar(p,k==='tipo'?0:900)});
+$('filas').addEventListener('focusout',e=>{const tr=e.target.closest&&e.target.closest('tr');if(!tr)return;const n=tr.dataset.n;if(pend[n]&&$('d'+n).textContent==='Sin guardar…'){clearTimeout(pend[n]);guardar(P[n-1])}});
+$('cab').addEventListener('change',async e=>{const i=e.target.dataset.et;if(i==null)return;ET[+i]=e.target.value.trim()||ET[+i];est('Guardando…');
+  try{const j=await api({op:'etiquetas',etiquetas:ET});if(j.ok){ET=j.etiquetas;pintar();est('Todo guardado.')}else est(j.error||'Error')}catch(x){est('No se ha podido guardar.')}});
+
+let editando=0;
+$('filas').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;editando=+b.dataset.f;abrir()});
+function abrir(){const p=P[editando-1];$('psub').textContent=`Para el número ${p.n}${p.nombre.trim()?' · '+p.nombre.trim():''}`;
+  $('faces').innerHTML=CARAS.map((c,i)=>{const u=P.find(x=>x.cara===c&&x.n!==p.n);
+    return `<button class="fopt${p.cara===c?' sel':''}${u?' used':''}" data-c="${c}"><img src="../${c}" alt="">Cara ${i+1}<span>${u?'Ya en el '+u.n:'Libre'}</span></button>`}).join('');
+  $('pick').hidden=false;$('pclose').focus()}
+function cerrar(){$('pick').hidden=true;const b=document.querySelector(`[data-f="${editando}"]`);if(b)b.focus()}
+$('faces').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const p=P[editando-1],c=b.dataset.c;
+  const u=P.find(x=>x.cara===c&&x.n!==p.n);if(u){u.cara='';guardar(u)}
+  p.cara=c;pintar();guardar(p);cerrar()});
+$('pnone').addEventListener('click',()=>{const p=P[editando-1];p.cara='';pintar();guardar(p);cerrar()});
+$('pclose').addEventListener('click',cerrar);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pick').hidden)cerrar()});
+
+$('login').addEventListener('submit',e=>{e.preventDefault();clave=$('clave').value.trim();$('lerr').textContent='';entrar()});
+$('salir').addEventListener('click',()=>{try{sessionStorage.removeItem('ruleta-clave')}catch(e){}clave='';P=[];mostrar('login');est('')});
+addEventListener('beforeunload',e=>{if(Object.keys(pend).some(n=>$('d'+n)&&$('d'+n).textContent==='Sin guardar…')){e.preventDefault();e.returnValue=''}});
+
+if(!EP)mostrar('sin');else if(clave)entrar();else mostrar('login');
+}
+</script>
+</body>
+</html>

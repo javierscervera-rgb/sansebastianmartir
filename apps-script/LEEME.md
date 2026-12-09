@@ -106,3 +106,33 @@ Instalación (una sola vez, con la cuenta sansebastianmartir@gmail.com):
 
 Para comprobar que el script responde, abre la URL `/exec` en el navegador: debe mostrar
 `{"ok":true,"servicio":"contacto-kiosco"}`.
+
+---
+
+# Ruleta de los 40 · conexión con Google Sheets
+
+La ruleta (`/ruleta/`, sin enlace en el menú) y su gestión (`/ruleta/gestion/`) guardan los
+nombres, la cara de cada uno, el tipo (poesía, canción o adivinanza) y cinco campos más en una
+hoja de Google. Mientras no esté instalado el script, la ruleta usa `static/ruleta/personas.json`
+y la gestión no puede guardar.
+
+Instalación (una sola vez, con la cuenta sansebastianmartir@gmail.com):
+
+1. Crea una hoja de cálculo nueva en Google Drive: «Ruleta de los 40».
+2. En la hoja: **Extensiones → Apps Script**. Borra lo que haya y pega el contenido de
+   `ruleta.gs`. Guarda.
+3. En el desplegable de funciones elige **configurar** y pulsa **Ejecutar**. Acepta los permisos.
+   Se crean las pestañas *Ruleta* (con los 40 y los nombres que ya había) y *Ajustes* (con la
+   clave de la gestión en B2 y los nombres de las columnas 2 a 6).
+4. **Implementar → Nueva implementación** → tipo **Aplicación web**:
+   - Ejecutar como: **Yo**
+   - Quién tiene acceso: **Cualquier usuario**
+   - Pulsa *Implementar* y copia la URL que termina en `/exec`.
+5. En el repositorio, edita `static/ruleta/ajustes.js` y pega esa URL en `RULETA_ENDPOINT`.
+
+Uso:
+
+- Ruleta: `https://www.sansebastianmartir.es/ruleta/`
+- Gestión: `https://www.sansebastianmartir.es/ruleta/gestion/` (pide la clave de *Ajustes*)
+- Las fotos están en `static/ruleta/caras/` (`cara01.jpg`, `cara02.jpg`…). Si se añaden más,
+  sube `RULETA_CARAS` en `ajustes.js`.
