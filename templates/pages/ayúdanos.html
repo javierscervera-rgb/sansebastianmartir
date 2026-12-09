@@ -3,9 +3,13 @@
 .ay{max-width:var(--ancho);margin:0 auto;padding:28px 20px 72px}
 .ay-intro{max-width:760px;font-size:1.08rem}
 .ay-intro .lema{font-family:var(--serif);font-size:1.25rem;color:var(--granate);margin-bottom:.6em}
-.ay-goal{display:flex;gap:14px;align-items:center;background:var(--granate-50);border-radius:16px;padding:14px 18px;margin:1.2em 0 0;max-width:760px}
-.ay-goal strong{font-family:var(--serif);font-size:1.6rem;color:var(--granate);white-space:nowrap}
-.ay-goal span{font-size:.96rem;color:#3a2f2f}
+.ay-plan{max-width:760px;margin:1.2em 0 0;background:var(--granate-50);border-radius:16px;padding:0 18px}
+.ay-plan summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;font-weight:700;color:var(--granate);font-size:1.05rem}
+.ay-plan summary::-webkit-details-marker{display:none}
+.ay-plan summary::after{content:"";width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s;margin-right:4px}
+.ay-plan[open] summary::after{transform:rotate(-135deg)}
+.ay-plan ul{margin:0;padding:0 0 16px 1.2em}
+.ay-plan li{margin:.3em 0}
 .ay-ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:30px 0 8px;padding:0;list-style:none}
 .ay-ways a{display:flex;flex-direction:column;gap:4px;height:100%;padding:18px;border:1px solid var(--linea);border-radius:var(--radio);background:#fff;text-decoration:none;color:var(--tinta);box-shadow:0 4px 16px rgba(40,10,10,.05);transition:transform .2s,box-shadow .2s,border-color .2s}
 .ay-ways a:hover{transform:translateY(-3px);box-shadow:var(--sombra);border-color:#e2cfcf;color:var(--tinta)}
@@ -48,9 +52,17 @@
 <div class="ay">
   <div class="ay-intro">
     <p class="lema">Desde 1508 llevando la luz de Cristo y la alegría del Evangelio a los hombres y mujeres de nuestro pueblo.</p>
-    <p>Estamos creciendo: comenzamos nuevos programas de formación y más grupos de catequesis para niños, jóvenes y adultos. Puedes ayudarnos con tu tiempo o con medios para sostener el templo y el centro parroquial. Queremos llegar a todos, que el templo siga siendo un lugar acogedor y bien conservado, terminar de pagar el Centro Parroquial y ayudar a otras parroquias que lo necesitan más.</p>
+    <p>Estamos creciendo: comenzamos nuevos programas de formación y más grupos de catequesis para niños, jóvenes y adultos. Puedes ayudarnos con tu tiempo o con medios para sostener el templo y el centro parroquial. Queremos llegar a todos, que el templo siga siendo un lugar acogedor y bien conservado y ayudar a otras parroquias que lo necesitan más.</p>
   </div>
-  <div class="ay-goal"><strong>490.000 €</strong><span>es lo que aún debemos del Centro Parroquial. Cada donativo, por pequeño que sea, nos acerca a saldarlo.</span></div>
+  <details class="ay-plan">
+    <summary>Lo que queremos hacer con tu ayuda</summary>
+    <ul>
+      <li>Pulido y abrillantado del suelo del templo</li>
+      <li>Arreglar el baño de la sacristía</li>
+      <li>Arreglos menores en el Centro Parroquial</li>
+      <li>Estudio para la posible instalación de aire acondicionado</li>
+    </ul>
+  </details>
 
   <ul class="ay-ways">
     <li><a href="#donativo"><span class="ic">💳</span><b>Donativo con tarjeta</b><small>Puntual o mensual, en un minuto. También Apple Pay y Google Pay.</small></a></li>
@@ -154,9 +166,6 @@
     <div class="ay-obj">
       <div><h3>Afianzar Life Teen y jóvenes</h3><p>El programa Life Teen para adolescentes: formación integral católica nacida en EE. UU. que está dando mucho fruto en todo el mundo y en muchas parroquias de España.</p></div>
       <div><h3>Proyecto Templo</h3><p>Una base de datos de todos los que hacemos la parroquia e informatizar procesos —como la inscripción a catequesis— para que las gestiones sean cada vez más sencillas.</p></div>
-      <div><h3>El suelo del templo</h3><p>Hace casi 20 años del arreglo del templo y queremos pulir el suelo y dejarlo perfecto, ¡como un espejo!</p></div>
-      <div><h3>Baño de la sacristía</h3><p>Arreglar el baño de la sacristía y sanear toda la zona de entrada a la iglesia por la calle Viento.</p></div>
-      <div><h3>¿Aire acondicionado?</h3><p>Hoy ni nos lo planteamos, pero quizá podríamos ponerlo en el templo si tuviéramos medios…</p></div>
       <div><h3>Y mucho más…</h3><p>Iremos proponiendo entre todos nuevas iniciativas para una parroquia que, con más de 500 años de vida, está más viva que nunca.</p></div>
     </div>
     <p style="margin-top:28px"><a class="btn" href="#donativo">Quiero colaborar</a></p>
