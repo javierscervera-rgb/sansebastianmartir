@@ -1,0 +1,175 @@
+<style>
+/* ---------- Ayúdanos (página propia) ---------- */
+.ay{max-width:var(--ancho);margin:0 auto;padding:28px 20px 72px}
+.ay-intro{max-width:760px;font-size:1.08rem}
+.ay-intro .lema{font-family:var(--serif);font-size:1.25rem;color:var(--granate);margin-bottom:.6em}
+.ay-goal{display:flex;gap:14px;align-items:center;background:var(--granate-50);border-radius:16px;padding:14px 18px;margin:1.2em 0 0;max-width:760px}
+.ay-goal strong{font-family:var(--serif);font-size:1.6rem;color:var(--granate);white-space:nowrap}
+.ay-goal span{font-size:.96rem;color:#3a2f2f}
+.ay-ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:30px 0 8px;padding:0;list-style:none}
+.ay-ways a{display:flex;flex-direction:column;gap:4px;height:100%;padding:18px;border:1px solid var(--linea);border-radius:var(--radio);background:#fff;text-decoration:none;color:var(--tinta);box-shadow:0 4px 16px rgba(40,10,10,.05);transition:transform .2s,box-shadow .2s,border-color .2s}
+.ay-ways a:hover{transform:translateY(-3px);box-shadow:var(--sombra);border-color:#e2cfcf;color:var(--tinta)}
+.ay-ways b{font-size:1.05rem;color:var(--granate)}
+.ay-ways small{color:var(--gris);font-size:.9rem;line-height:1.4}
+.ay-ways .ic{font-size:1.5rem;line-height:1}
+.ay-sec{scroll-margin-top:90px;margin-top:56px}
+.ay-sec>h2{font-family:var(--serif);color:var(--granate);margin:0 0 .3em}
+.ay-sec>.lead{color:var(--gris);max-width:760px}
+.ay-don{display:grid;grid-template-columns:minmax(300px,520px) 1fr;gap:28px;align-items:start;margin-top:18px}
+@media (max-width:860px){.ay-don{grid-template-columns:1fr}}
+.ay-box{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);box-shadow:var(--sombra);padding:22px}
+.ay-box h3{margin:0 0 .4em;font-size:1.15rem}
+.ay-donorbox{padding:14px 10px 10px}
+.ay-donorbox iframe{display:block;width:100%;max-width:500px;min-width:250px;margin:0 auto;border:0;max-height:none!important}
+.ay-donorbox .alt{text-align:center;font-size:.88rem;color:var(--gris);margin:8px 0 0}
+.ay-side{display:grid;gap:18px}
+.ay .bizum{margin:0;max-width:none}
+.ay-iban{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.ay-iban code{font:600 1.08rem/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.04em;background:var(--fondo-2);border:1px solid var(--linea);border-radius:10px;padding:8px 12px}
+.ay-copy{font:600 .88rem var(--sans);border:1.5px solid var(--granate);color:var(--granate);background:#fff;border-radius:999px;padding:.45em 1em;cursor:pointer}
+.ay-copy:hover{background:var(--granate-50)}
+.ay-tax{background:linear-gradient(135deg,#fff8ea,#fff);border-color:#f0dfb8}
+.ay-tax ul{margin:.4em 0 0;padding-left:1.2em}
+.ay-tax li{margin:.2em 0}
+.ay-split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;margin-top:18px}
+@media (max-width:860px){.ay-split{grid-template-columns:1fr}}
+.ay .form{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.ay .form label{display:flex;flex-direction:column;gap:4px;margin:0}
+.ay .form .wide,.ay .form button,.ay .form .form-note{grid-column:1/-1}
+@media (max-width:560px){.ay .form{grid-template-columns:1fr}}
+.ay-obj{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:18px}
+.ay-obj div{background:var(--fondo-2);border-radius:var(--radio);padding:18px 20px}
+.ay-obj h3{margin:0 0 .35em;font-size:1.08rem;color:var(--granate)}
+.ay-obj p{margin:0;font-size:.97rem}
+</style>
+
+<header class="page-banner low"><img src="/assets/media/116568-1920w-a14d7d.jpeg" alt="" fetchpriority="high" decoding="async" style="object-position:center 45%"><div class="wrap"><nav class="crumbs" aria-label="Migas"><a href="/">Inicio</a></nav><h1>Ayúdanos</h1><p>La parroquia se sostiene gracias a ti</p></div></header>
+
+<div class="ay">
+  <div class="ay-intro">
+    <p class="lema">Desde 1508 llevando la luz de Cristo y la alegría del Evangelio a los hombres y mujeres de nuestro pueblo.</p>
+    <p>Estamos creciendo: comenzamos nuevos programas de formación y más grupos de catequesis para niños, jóvenes y adultos. Puedes ayudarnos con tu tiempo o con medios para sostener el templo y el centro parroquial. Queremos llegar a todos, que el templo siga siendo un lugar acogedor y bien conservado, terminar de pagar el Centro Parroquial y ayudar a otras parroquias que lo necesitan más.</p>
+  </div>
+  <div class="ay-goal"><strong>490.000 €</strong><span>es lo que aún debemos del Centro Parroquial. Cada donativo, por pequeño que sea, nos acerca a saldarlo.</span></div>
+
+  <ul class="ay-ways">
+    <li><a href="#donativo"><span class="ic">💳</span><b>Donativo con tarjeta</b><small>Puntual o mensual, en un minuto. También Apple Pay y Google Pay.</small></a></li>
+    <li><a href="#donativo"><span class="ic">📱</span><b>Bizum</b><small>Código de donativo 00227.</small></a></li>
+    <li><a href="#suscripcion"><span class="ic">🏦</span><b>Suscripción bancaria</b><small>Una cuota mensual o anual domiciliada en tu cuenta.</small></a></li>
+    <li><a href="#tiempo"><span class="ic">🤝</span><b>Con tu tiempo</b><small>Catequesis, actividades… o lo que se te ocurra.</small></a></li>
+  </ul>
+
+  <section class="ay-sec" id="donativo">
+    <h2>Haz un donativo</h2>
+    <p class="lead">Elige la cantidad y si quieres que sea un donativo único o mensual. El pago es seguro y lo procesa Donorbox con Stripe; la parroquia no ve ni guarda los datos de tu tarjeta.</p>
+    <div class="ay-don">
+      <div class="ay-box ay-donorbox">
+        <script src="https://donorbox.org/widget.js" paypalExpress="false"></script>
+        <iframe src="https://donorbox.org/embed/sansebastianmartir" name="donorbox" allowpaymentrequest="allowpaymentrequest" allow="payment" seamless="seamless" frameborder="0" scrolling="no" height="900px" width="100%" title="Donativo a la Parroquia San Sebastián Mártir"></iframe>
+        <p class="alt">¿No se ve el formulario? <a href="https://donorbox.org/sansebastianmartir" target="_blank" rel="noopener">Ábrelo en una ventana nueva</a>.</p>
+      </div>
+      <div class="ay-side">
+        <div class="bizum"><img src="/assets/media/bizum-1920w-d62fc6.png" alt="Bizum" width="120"><span>Código de donativo<br><strong>00227</strong></span></div>
+        <div class="ay-box">
+          <h3>Transferencia bancaria</h3>
+          <div class="ay-iban"><code id="iban">ES02 0075 0654 1606 0023 3935</code><button type="button" class="ay-copy" data-copy="ES0200750654160600233935">Copiar</button></div>
+          <p style="margin:.7em 0 0;font-size:.93rem;color:var(--gris)">Indica en el concepto «Donativo» y tu nombre.</p>
+        </div>
+        <div class="ay-box ay-tax">
+          <h3>Tu donativo desgrava</h3>
+          <ul>
+            <li>Recuperas el <strong>80 %</strong> de los primeros 250 € al año en la declaración de la renta.</li>
+            <li>Del resto, el 40 % (45 % si también donaste a la parroquia los dos años anteriores).</li>
+          </ul>
+          <p style="margin:.7em 0 0;font-size:.93rem">Para que conste en Hacienda necesitamos tu nombre completo y DNI: <a href="#tiempo">escríbenos</a> o pásate por el despacho parroquial.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ay-sec" id="suscripcion">
+    <h2>Suscripción bancaria</h2>
+    <p class="lead">Con una suscripción, cada mes (o cada año) se carga en tu cuenta la cantidad que tú decidas. Es la ayuda que más agradecemos, porque nos permite hacer planes.</p>
+    <div class="ay-split">
+      <div>
+        <form class="form" action="https://formsubmit.co/secretaria@sansebastianmartir.es" method="POST">
+          <input type="hidden" name="_subject" value="NUEVA SUSCRIPCIÓN!!!">
+          <input type="hidden" name="_next" value="https://www.sansebastianmartir.es/gracias">
+          <input type="hidden" name="_template" value="table">
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label>Nombre<input name="Nombre" autocomplete="given-name" required></label>
+          <label>Primer apellido<input name="Primer apellido" autocomplete="family-name" required></label>
+          <label>Segundo apellido<input name="Segundo apellido"></label>
+          <label>DNI<input name="DNI" required></label>
+          <label>Teléfono<input type="tel" name="Teléfono" autocomplete="tel" required></label>
+          <label>Correo electrónico<input type="email" name="Correo electrónico" autocomplete="email"></label>
+          <label class="wide">Número de cuenta (IBAN)<input name="Número de cuenta corriente" placeholder="ES00 0000 0000 0000 0000 0000" required></label>
+          <label>Periodicidad<select name="Periodicidad" required><option>Mensual</option><option>Anual</option></select></label>
+          <label>Cantidad por periodo (€)<input name="Cantidad a donar en el periodo indicado" inputmode="decimal" required></label>
+          <label class="wide">Dirección<input name="Dirección" autocomplete="street-address"></label>
+          <label>Fecha de nacimiento<input type="date" name="Fecha de nacimiento"></label>
+          <button type="submit">Enviar suscripción</button>
+          <p class="form-note">Te llamaremos para confirmarla antes de dar de alta el recibo. Tus datos solo se usarán para gestionar tu suscripción y el certificado de donativos.</p>
+        </form>
+      </div>
+      <div class="ay-box">
+        <h3>¿Prefieres en papel?</h3>
+        <p>Descarga la ficha de suscripción, rellénala y tráela al despacho parroquial.</p>
+        <div class="btn-row"><a href="/assets/media/p_suscripcion-9e4c4f.pdf" target="_blank" rel="noopener" class="btn">Ficha en PDF</a> <a href="/assets/media/w_suscripcion-39e5c8.docx" target="_blank" rel="noopener" class="btn ghost">Ficha en Word</a></div>
+        <p style="margin-top:1em;font-size:.95rem;color:var(--gris)">También puedes hacerte donante mensual con tarjeta desde el <a href="#donativo">formulario de donativo</a>, marcando «Mensual».</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ay-sec" id="tiempo">
+    <h2>Ayúdanos de otra forma</h2>
+    <p class="lead">¿Quieres echar una mano en la catequesis o en cualquier actividad de la parroquia? ¿Necesitas el certificado de tus donativos? Escríbenos o acude a los sacerdotes de la parroquia.</p>
+    <div style="max-width:760px;margin-top:18px">
+      <form class="form" action="https://formsubmit.co/secretaria@sansebastianmartir.es" method="POST">
+        <input type="hidden" name="_subject" value="mensaje desde la web">
+        <input type="hidden" name="_next" value="https://www.sansebastianmartir.es/gracias">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label>Nombre<input name="Nombre" autocomplete="name" required></label>
+        <label>Teléfono<input type="tel" name="Teléfono" autocomplete="tel"></label>
+        <label class="wide">Correo electrónico<input type="email" name="E-mail" autocomplete="email" required></label>
+        <label class="wide">Quiero ayudar
+          <select name="Quiero ayudar">
+            <option value="">Elige una opción</option>
+            <option>Echando una mano en las actividades de catequesis</option>
+            <option>Con un donativo o una aportación habitual</option>
+            <option>Necesito el certificado de mis donativos</option>
+            <option>De otro modo (lo explico en el mensaje)</option>
+          </select></label>
+        <label class="wide">Mensaje<textarea name="Mensaje"></textarea></label>
+        <button type="submit">Enviar</button>
+        <p class="form-note">Tus datos solo se usarán para responder a tu mensaje.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="ay-sec" id="objetivos">
+    <h2>Nuestros objetivos</h2>
+    <p class="lead">Nos esperan años difíciles en algunos aspectos, pero apasionantes en otros. Esto es lo que estamos haciendo y para lo que necesitamos tu ayuda:</p>
+    <div class="ay-obj">
+      <div><h3>Afianzar Life Teen y jóvenes</h3><p>El programa Life Teen para adolescentes: formación integral católica nacida en EE. UU. que está dando mucho fruto en todo el mundo y en muchas parroquias de España.</p></div>
+      <div><h3>Proyecto Templo</h3><p>Una base de datos de todos los que hacemos la parroquia e informatizar procesos —como la inscripción a catequesis— para que las gestiones sean cada vez más sencillas.</p></div>
+      <div><h3>El suelo del templo</h3><p>Hace casi 20 años del arreglo del templo y queremos pulir el suelo y dejarlo perfecto, ¡como un espejo!</p></div>
+      <div><h3>Baño de la sacristía</h3><p>Arreglar el baño de la sacristía y sanear toda la zona de entrada a la iglesia por la calle Viento.</p></div>
+      <div><h3>¿Aire acondicionado?</h3><p>Hoy ni nos lo planteamos, pero quizá podríamos ponerlo en el templo si tuviéramos medios…</p></div>
+      <div><h3>Y mucho más…</h3><p>Iremos proponiendo entre todos nuevas iniciativas para una parroquia que, con más de 500 años de vida, está más viva que nunca.</p></div>
+    </div>
+    <p style="margin-top:28px"><a class="btn" href="#donativo">Quiero colaborar</a></p>
+  </section>
+</div>
+
+<script>
+document.querySelectorAll(".ay-copy").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var t = b.getAttribute("data-copy");
+    var ok = function () { b.textContent = "¡Copiado!"; setTimeout(function () { b.textContent = "Copiar"; }, 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+    else { var r = document.createRange(); r.selectNodeContents(document.getElementById("iban")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  });
+});
+</script>
