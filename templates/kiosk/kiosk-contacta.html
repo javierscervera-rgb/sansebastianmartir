@@ -1,0 +1,94 @@
+<div class="kc">
+  <div class="kc-top">
+    <a href="/kiosk" class="btn">REGRESAR</a>
+    <h1>Envíanos un mensaje</h1>
+  </div>
+  <div class="kc-main">
+    <div class="kc-texto">
+      <p>Si tienes alguna pregunta, quieres contactar con los sacerdotes o te ofreces para ayudarnos en algo, rellena este formulario y en breve nos pondremos en contacto contigo.</p>
+      <p>También nos puedes llamar en horario de despacho o acudir a cualquiera de los sacerdotes en cualquier momento.</p>
+    </div>
+    <form class="kc-form" id="kc-form" action="{action}" method="POST" novalidate>
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label>Nombre<input name="Nombre" autocomplete="off" required></label>
+      <label>Teléfono<input type="tel" name="Teléfono" autocomplete="off"></label>
+      <label class="kc-wide">Correo electrónico<input type="email" name="Correo electrónico" autocomplete="off"></label>
+      <label class="kc-wide kc-msg">Mensaje<textarea name="Mensaje" required></textarea></label>
+      <p class="kc-aviso" id="kc-aviso" role="status"></p>
+      <button type="submit" id="kc-enviar">Enviar</button>
+      <p class="kc-nota">Tus datos solo se usarán para responder a tu mensaje.</p>
+    </form>
+    <div class="kc-gracias" id="kc-gracias" hidden>
+      <h2>¡Gracias!</h2>
+      <p>Hemos recibido tu mensaje y nos pondremos en contacto contigo pronto.</p>
+      <a href="/kiosk" class="btn">VOLVER AL INICIO</a>
+    </div>
+  </div>
+</div>
+<style>
+.kc{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden}
+.kc-top{display:flex;align-items:center;gap:28px;padding:18px 28px 6px;flex:none}
+.kc-top .btn{flex:none;margin:0}
+.kc-top h1{margin:0;font-size:clamp(2rem,4vw,3rem)}
+.kc-main{flex:1 1 auto;min-height:0;overflow-y:auto;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px;padding:12px 28px 24px;align-content:start}
+.kc-texto p{margin:0 0 .8em;font-size:clamp(1.3rem,2.2vw,1.7rem);line-height:1.45;color:#333}
+.kc-form{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;background:#faf8f6;border:1px solid #ece7e4;border-radius:18px;padding:22px 24px;margin:0}
+.kc-form label{display:flex;flex-direction:column;gap:6px;margin:0;font-size:clamp(1.15rem,1.8vw,1.35rem);font-weight:700;color:#1d1a1a}
+.kc-form .kc-wide{grid-column:1/-1}
+.kc-form input,.kc-form textarea{width:100%;box-sizing:border-box;font:inherit;font-weight:400;font-size:clamp(1.25rem,2vw,1.5rem);padding:16px 18px;min-height:64px;border:2px solid #d9d2ce;border-radius:12px;background:#fff;color:#1d1a1a;-webkit-user-select:text;user-select:text}
+.kc-form textarea{min-height:170px;resize:none}
+.kc-form input:focus,.kc-form textarea:focus{outline:none;border-color:#760000;box-shadow:0 0 0 3px rgba(118,0,0,.15)}
+.kc-form .kc-error{border-color:#c0392b}
+.kc-form button{grid-column:1/-1;justify-self:center;font:inherit;font-size:1.5rem;font-weight:700;padding:16px 72px;min-height:64px;border:0;border-radius:999px;background:#760000;color:#fff;cursor:pointer}
+.kc-form button[disabled]{opacity:.6}
+.kc-aviso{grid-column:1/-1;margin:0;min-height:1.2em;text-align:center;font-size:1.15rem;color:#c0392b}
+.kc-nota{grid-column:1/-1;margin:0;text-align:center;font-size:1rem;color:#5f5a5a}
+.kc-gracias{grid-column:2;align-self:start;text-align:center;background:#faf8f6;border:1px solid #ece7e4;border-radius:18px;padding:40px 24px}
+.kc-gracias h2{margin:0 0 .3em;font-size:2.4rem;color:#760000}
+.kc-gracias p{font-size:1.5rem;margin:0 0 1.2em}
+.kc .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+@media (orientation:portrait),(max-width:900px){
+  .kc-main{grid-template-columns:1fr}
+  .kc-gracias{grid-column:1}
+}
+</style>
+<script>
+(function(){
+  /* Volver a la portada del kiosco tras 3 minutos sin tocar la pantalla */
+  var t;function r(){clearTimeout(t);t=setTimeout(function(){location.href="/kiosk";},180000);}
+  ["mousemove","mousedown","keydown","touchstart","click","wheel","input"].forEach(function(e){document.addEventListener(e,r,{passive:true});});r();
+
+  /* Envío sin salir de la página (FormSubmit en modo AJAX): nunca se abre una web externa */
+  var f=document.getElementById("kc-form"), aviso=document.getElementById("kc-aviso"),
+      boton=document.getElementById("kc-enviar"), gracias=document.getElementById("kc-gracias");
+  var destino=f.getAttribute("action").replace("formsubmit.co/","formsubmit.co/ajax/");
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var nombre=f.elements["Nombre"], tel=f.elements["Teléfono"], mail=f.elements["Correo electrónico"], msg=f.elements["Mensaje"];
+    [nombre,tel,mail,msg].forEach(function(c){c.classList.remove("kc-error");});
+    var falta=[];
+    if(!nombre.value.trim())falta.push(nombre);
+    if(!msg.value.trim())falta.push(msg);
+    if(!tel.value.trim()&&!mail.value.trim())falta.push(tel,mail);
+    if(falta.length){
+      falta.forEach(function(c){c.classList.add("kc-error");});
+      aviso.textContent="Escribe tu nombre, el mensaje y un teléfono o correo para poder responderte.";
+      return;
+    }
+    if(f.elements["_honey"].value)return;
+    aviso.textContent="";boton.disabled=true;boton.textContent="Enviando…";
+    fetch(destino,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({"_subject":"mensaje desde el kiosco","_template":"table","_captcha":"false",
+        "Nombre":nombre.value,"Teléfono":tel.value,"Correo electrónico":mail.value,"Mensaje":msg.value})})
+    .then(function(res){return res.json().catch(function(){return {};}).then(function(j){if(!res.ok||String(j.success)==="false")throw 0;});})
+    .then(function(){
+      f.hidden=true;gracias.hidden=false;
+      setTimeout(function(){location.href="/kiosk";},15000);
+    })
+    .catch(function(){
+      boton.disabled=false;boton.textContent="Enviar";
+      aviso.textContent="No se ha podido enviar. Inténtalo de nuevo o pregunta en el despacho parroquial.";
+    });
+  });
+})();
+</script>
