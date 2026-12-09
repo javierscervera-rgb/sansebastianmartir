@@ -429,7 +429,7 @@ def kiosk_page(page):
     title = page.get("title") or "Kiosco"
     tpl = os.path.join(ROOT, "templates", "kiosk", page["final"].strip("/") + ".html")
     if os.path.exists(tpl):
-        html = open(tpl, encoding="utf-8").read().replace("{action}", SITE["forms"]["action"]).replace("{domain}", DOMAIN)
+        html = open(tpl, encoding="utf-8").read().replace("{action}", SITE["forms"]["action"]).replace("{domain}", DOMAIN).replace("{contacto}", SITE["forms"].get("contacto_endpoint", ""))
         blocks = []
     # ¿la última pieza ya está pensada para llenar la pantalla (iframe / 100vh)?
     blocks = html.split('<div class="k-block">')

@@ -61,7 +61,30 @@
   /* Envío sin salir de la página (FormSubmit en modo AJAX): nunca se abre una web externa */
   var f=document.getElementById("kc-form"), aviso=document.getElementById("kc-aviso"),
       boton=document.getElementById("kc-enviar"), gracias=document.getElementById("kc-gracias");
-  var destino=f.getAttribute("action").replace("formsubmit.co/","formsubmit.co/ajax/");
+  /* Destino: el script de Google de la parroquia (si está configurado) o, si no, FormSubmit */
+  var SCRIPT="{contacto}";
+  var FORMSUBMIT=f.getAttribute("action").replace("formsubmit.co/","formsubmit.co/ajax/");
+  function conLimite(url,opciones,ms){
+    /* si el servidor no contesta en "ms", se da por fallido: el botón nunca se queda colgado */
+    var ctl=window.AbortController?new AbortController():null;
+    if(ctl)opciones.signal=ctl.signal;
+    return Promise.race([
+      fetch(url,opciones),
+      new Promise(function(_,mal){setTimeout(function(){if(ctl)ctl.abort();mal(new Error("tiempo"));},ms);})
+    ]);
+  }
+  function enviar(d){
+    if(SCRIPT){
+      return conLimite(SCRIPT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body:JSON.stringify({nombre:d.nombre,telefono:d.telefono,email:d.email,mensaje:d.mensaje,_honey:d.honey})},20000)
+      .then(function(res){return res.json();})
+      .then(function(j){if(!j||!j.ok)throw new Error((j&&j.error)||"error");});
+    }
+    return conLimite(FORMSUBMIT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({"_subject":"Mensaje desde el kiosco","_template":"table","_captcha":"false",
+        "Nombre":d.nombre,"Teléfono":d.telefono,"Correo electrónico":d.email,"Mensaje":d.mensaje})},20000)
+    .then(function(res){return res.json().catch(function(){return {};}).then(function(j){if(!res.ok||String(j.success)!=="true")throw new Error(j.message||"error");});});
+  }
   f.addEventListener("submit",function(e){
     e.preventDefault();
     var nombre=f.elements["Nombre"], tel=f.elements["Teléfono"], mail=f.elements["Correo electrónico"], msg=f.elements["Mensaje"];
@@ -77,17 +100,15 @@
     }
     if(f.elements["_honey"].value)return;
     aviso.textContent="";boton.disabled=true;boton.textContent="Enviando…";
-    fetch(destino,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
-      body:JSON.stringify({"_subject":"mensaje desde el kiosco","_template":"table","_captcha":"false",
-        "Nombre":nombre.value,"Teléfono":tel.value,"Correo electrónico":mail.value,"Mensaje":msg.value})})
-    .then(function(res){return res.json().catch(function(){return {};}).then(function(j){if(!res.ok||String(j.success)==="false")throw 0;});})
+    enviar({nombre:nombre.value.trim(),telefono:tel.value.trim(),email:mail.value.trim(),mensaje:msg.value.trim(),honey:""})
     .then(function(){
       f.hidden=true;gracias.hidden=false;
       setTimeout(function(){location.href="/kiosk";},15000);
     })
-    .catch(function(){
+    .catch(function(err){
+      if(window.console)console.warn("kiosco-contacta:",err);
       boton.disabled=false;boton.textContent="Enviar";
-      aviso.textContent="No se ha podido enviar. Inténtalo de nuevo o pregunta en el despacho parroquial.";
+      aviso.textContent="No se ha podido enviar el mensaje. Pregunta en el despacho parroquial o a cualquiera de los sacerdotes.";
     });
   });
 })();

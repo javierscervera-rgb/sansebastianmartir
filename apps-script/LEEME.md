@@ -79,3 +79,30 @@ Instalación (una sola vez, con la cuenta sansebastianmartir@gmail.com):
   `static/peregrinacion-roma/roma.js` (web). Si cambian, cambia los dos.
 - El formulario se abre solo el 6 de diciembre de 2026. Para probarlo antes:
   `/peregrinacion-roma?abrir` (borra luego las filas de prueba).
+
+---
+
+# Contacto del kiosco · mensajes a secretaría
+
+El formulario de `/kiosk-contacta` (pantalla del templo) envía cada mensaje a un pequeño script de
+Google de la cuenta de la parroquia, que lo **apunta en la hoja «Mensajes del kiosco»** y avisa por
+correo a `secretaria@sansebastianmartir.es` (con «Responder» dirigido a quien escribió, si dejó su
+correo). En la hoja se ve siempre qué ha llegado y si el correo de aviso salió (columna
+`correo_enviado`). Mientras el script no esté instalado, el formulario usa FormSubmit, que solo
+entrega los mensajes después de que alguien confirme el correo de activación en el buzón de
+secretaría.
+
+Instalación (una sola vez, con la cuenta sansebastianmartir@gmail.com):
+
+1. Entra en https://script.google.com → **Nuevo proyecto**. Llámalo «Web - Contacto kiosco».
+2. Borra lo que haya y pega el contenido de `contacto-kiosco.gs`. Guarda.
+3. En el desplegable de funciones elige **configurar** y pulsa **Ejecutar**. Acepta los permisos
+   (hojas de cálculo y envío de correo). Se crea la hoja «Mensajes del kiosco» en tu Drive.
+4. **Implementar → Nueva implementación** → tipo **Aplicación web**:
+   - Ejecutar como: **Yo**
+   - Quién tiene acceso: **Cualquier usuario**
+   - Copia la URL que termina en `/exec`.
+5. En `site.json` pega esa URL en `"contacto_endpoint"`. Al guardar, la web se publica sola.
+
+Para comprobar que el script responde, abre la URL `/exec` en el navegador: debe mostrar
+`{"ok":true,"servicio":"contacto-kiosco"}`.
