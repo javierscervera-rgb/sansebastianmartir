@@ -45,9 +45,47 @@
 .ay-obj div{background:var(--fondo-2);border-radius:var(--radio);padding:18px 20px}
 .ay-obj h3{margin:0 0 .35em;font-size:1.08rem;color:var(--granate)}
 .ay-obj p{margin:0;font-size:.97rem}
+
+/* ---------- Movimiento ---------- */
+@keyframes ay-up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes ay-bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-6deg)}}
+@keyframes ay-glow{0%,100%{box-shadow:0 0 0 0 rgba(163,20,28,.0)}50%{box-shadow:0 0 0 6px rgba(163,20,28,.12)}}
+@keyframes ay-shine{from{transform:translateX(-120%) skewX(-20deg)}to{transform:translateX(320%) skewX(-20deg)}}
+@keyframes ay-beat{0%,100%{transform:scale(1)}12%{transform:scale(1.07)}24%{transform:scale(1)}36%{transform:scale(1.05)}48%{transform:scale(1)}}
+@keyframes ay-rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.9}100%{transform:translateY(-220px) scale(1.1);opacity:0}}
+.ay-intro .lema,.ay-intro p,.ay-plan,.ay-ways li{animation:ay-up .8s cubic-bezier(.2,.7,.2,1) both}
+.ay-intro p{animation-delay:.12s}.ay-plan{animation-delay:.24s}
+.ay-ways li:nth-child(1){animation-delay:.34s}.ay-ways li:nth-child(2){animation-delay:.42s}.ay-ways li:nth-child(3){animation-delay:.5s}.ay-ways li:nth-child(4){animation-delay:.58s}
+.ay-ways .ic{display:inline-block;animation:ay-bob 3.4s ease-in-out infinite}
+.ay-ways li:nth-child(2) .ic{animation-delay:.5s}.ay-ways li:nth-child(3) .ic{animation-delay:1s}.ay-ways li:nth-child(4) .ic{animation-delay:1.5s}
+.ay-ways a:hover .ic{animation-duration:.8s}
+.ay-plan summary{border-radius:12px;animation:ay-glow 2.6s 1.4s ease-in-out 3}
+.ay-plan .ay-plan-body{overflow:hidden;transition:height .45s cubic-bezier(.2,.7,.2,1)}
+.ay-plan li{opacity:0;transform:translateX(-14px);transition:opacity .4s ease,transform .4s cubic-bezier(.2,.7,.2,1)}
+.ay-plan[open] li{opacity:1;transform:none}
+.ay-plan[open] li:nth-child(2){transition-delay:.08s}.ay-plan[open] li:nth-child(3){transition-delay:.16s}.ay-plan[open] li:nth-child(4){transition-delay:.24s}
+.ay-plan li::marker{color:var(--oro)}
+.ay .bizum{position:relative;overflow:hidden}
+.ay .bizum::after{content:"";position:absolute;top:0;bottom:0;left:0;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:ay-shine 4.5s ease-in-out 1.5s infinite}
+.ay-cta{animation:ay-beat 2.4s ease-in-out infinite}
+.ay-sv{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.ay-sv.ay-l{transform:translateX(-40px)}.ay-sv.ay-r{transform:translateX(40px)}.ay-sv.ay-z{transform:translateY(24px) scale(.95)}
+.ay-sv.in{opacity:1;transform:none}
+.ay-sec>h2{position:relative;display:inline-block}
+.ay-sec>h2::after{content:"";position:absolute;left:0;bottom:-6px;height:3px;width:100%;background:var(--oro);border-radius:3px;transform:scaleX(0);transform-origin:left;transition:transform .9s .25s cubic-bezier(.2,.7,.2,1)}
+.ay-sec>h2.in::after{transform:scaleX(1)}
+.ay-obj div{transition:transform .25s,box-shadow .25s,background .25s}
+.ay-obj div:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:var(--sombra);background:#fff}
+.ay-sparks{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.ay-sparks i{position:absolute;bottom:-10px;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle,#fff6d8,rgba(217,173,79,.0) 70%);animation:ay-rise linear infinite}
+@media (prefers-reduced-motion:reduce){
+  .ay *,.ay *::after{animation:none!important;transition:none!important}
+  .ay-sv,.ay-plan li{opacity:1!important;transform:none!important}
+  .ay-sparks{display:none}
+}
 </style>
 
-<header class="page-banner low"><img src="/assets/media/116568-1920w-a14d7d.jpeg" alt="" fetchpriority="high" decoding="async" style="object-position:center 45%"><div class="wrap"><nav class="crumbs" aria-label="Migas"><a href="/">Inicio</a></nav><h1>Ayúdanos</h1><p>La parroquia se sostiene gracias a ti</p></div></header>
+<header class="page-banner low"><img src="/assets/media/116568-1920w-a14d7d.jpeg" alt="" fetchpriority="high" decoding="async" style="object-position:center 45%"><div class="ay-sparks" aria-hidden="true"></div><div class="wrap"><nav class="crumbs" aria-label="Migas"><a href="/">Inicio</a></nav><h1>Ayúdanos</h1><p>La parroquia se sostiene gracias a ti</p></div></header>
 
 <div class="ay">
   <div class="ay-intro">
@@ -56,12 +94,12 @@
   </div>
   <details class="ay-plan">
     <summary>Lo que queremos hacer con tu ayuda</summary>
-    <ul>
+    <div class="ay-plan-body"><ul>
       <li>Pulido y abrillantado del suelo del templo</li>
       <li>Arreglar el baño de la sacristía</li>
       <li>Arreglos menores en el Centro Parroquial</li>
       <li>Estudio para la posible instalación de aire acondicionado</li>
-    </ul>
+    </ul></div>
   </details>
 
   <ul class="ay-ways">
@@ -168,7 +206,7 @@
       <div><h3>Proyecto Templo</h3><p>Una base de datos de todos los que hacemos la parroquia e informatizar procesos —como la inscripción a catequesis— para que las gestiones sean cada vez más sencillas.</p></div>
       <div><h3>Y mucho más…</h3><p>Iremos proponiendo entre todos nuevas iniciativas para una parroquia que, con más de 500 años de vida, está más viva que nunca.</p></div>
     </div>
-    <p style="margin-top:28px"><a class="btn" href="#donativo">Quiero colaborar</a></p>
+    <p style="margin-top:28px"><a class="btn ay-cta" href="#donativo">Quiero colaborar</a></p>
   </section>
 </div>
 
@@ -181,4 +219,63 @@ document.querySelectorAll(".ay-copy").forEach(function (b) {
     else { var r = document.createRange(); r.selectNodeContents(document.getElementById("iban")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
   });
 });
+</script>
+<script>
+(function () {
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Desplegable con apertura suave */
+  var d = document.querySelector(".ay-plan"), body = d && d.querySelector(".ay-plan-body");
+  if (d && body && !reduce) {
+    d.querySelector("summary").addEventListener("click", function (e) {
+      e.preventDefault();
+      if (d.open) {
+        body.style.height = body.scrollHeight + "px";
+        requestAnimationFrame(function () { body.style.height = "0px"; d.classList.add("cerrando"); });
+        setTimeout(function () { d.open = false; body.style.height = ""; }, 420);
+        d.querySelectorAll("li").forEach(function (li) { li.style.opacity = 0; });
+      } else {
+        d.querySelectorAll("li").forEach(function (li) { li.style.opacity = ""; });
+        body.style.height = "0px"; d.open = true;
+        requestAnimationFrame(function () { body.style.height = body.scrollHeight + "px"; });
+        setTimeout(function () { body.style.height = ""; }, 470);
+      }
+    });
+  }
+  if (reduce) return;
+  /* Chispas doradas que suben en la cabecera */
+  var sp = document.querySelector(".ay-sparks");
+  if (sp) for (var k = 0; k < 18; k++) {
+    var i = document.createElement("i"), z = 4 + Math.random() * 8;
+    i.style.left = Math.random() * 100 + "%"; i.style.width = i.style.height = z + "px";
+    i.style.animationDuration = 5 + Math.random() * 6 + "s"; i.style.animationDelay = -Math.random() * 10 + "s";
+    sp.appendChild(i);
+  }
+  /* Aparición al hacer scroll */
+  if (!("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  var grupos = [
+    [".ay-sec > h2", ""], [".ay-sec > .lead", ""], [".ay-donorbox", "ay-l"], [".ay-side > *", "ay-r"],
+    [".ay-split > *", "ay-z"], ["#tiempo .form", "ay-z"], [".ay-obj > div", "ay-z"], [".ay-cta", "ay-z"]
+  ];
+  grupos.forEach(function (g) {
+    document.querySelectorAll(".ay " + g[0]).forEach(function (el, n) {
+      if (el.getBoundingClientRect().top < innerHeight * 0.85) { el.classList.add("in"); return; }
+      el.classList.add("ay-sv"); if (g[1]) el.classList.add(g[1]);
+      el.style.transitionDelay = Math.min(n, 5) * 90 + "ms";
+      io.observe(el);
+    });
+  });
+  /* Cuenta del 80 % cuando aparece */
+  var pc = document.querySelector(".ay-tax strong");
+  if (pc) {
+    var io2 = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return; io2.disconnect();
+      var t0 = performance.now();
+      (function f(t) { var p = Math.min(1, (t - t0) / 1200); pc.textContent = Math.round(80 * (1 - Math.pow(1 - p, 3))) + " %"; if (p < 1) requestAnimationFrame(f); })(t0);
+    }, { threshold: 0.6 });
+    io2.observe(pc);
+  }
+})();
 </script>
