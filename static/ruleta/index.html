@@ -148,7 +148,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-
 
 <script>
 {
-const N=40,NCARAS=18;
+const N=40,NCARAS=22;
 const CARAS=Array.from({length:NCARAS},(_,i)=>`caras/cara${String(i+1).padStart(2,'0')}.jpg`);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
