@@ -64,7 +64,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 <style>
 .tabla{overflow-x:auto;border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.25)}
-table{border-collapse:collapse;width:100%;min-width:1180px}
+table{border-collapse:collapse;width:100%;min-width:1330px}
 th,td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
 thead th{position:sticky;top:0;background:var(--soft);font-size:13px;color:var(--muted);font-weight:800;z-index:1}
 thead input{width:100%;font:inherit;font-size:14px;font-weight:800;color:var(--ink);min-height:36px;padding:4px 8px;border:2px dashed var(--line);border-radius:8px;background:transparent}
@@ -75,15 +75,24 @@ td.k{font-weight:900;color:#b3122a;text-align:right;width:3ch;padding-top:22px}
 td input,td select,td textarea{width:100%;font:inherit;font-size:16px;min-height:42px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:inherit}
 td textarea{resize:vertical;min-height:42px;height:42px;line-height:1.35}
 td input:focus,td select:focus,td textarea:focus{border-color:var(--gold)}
-.c-nom{width:170px}.c-tipo{width:140px}
+.c-nom{width:170px}.c-tipo{width:140px}.c-aud{width:150px}
+.aud{display:flex;flex-wrap:wrap;gap:6px}
+.ab{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.ab.up2{background:var(--gold);border-color:var(--gold);color:#4a0410}
+.ab.q{color:#b3122a}
+.up2:focus-within{outline:3px solid var(--gold2);outline-offset:2px}
 .dot{display:block;font-size:12px;color:var(--muted);margin-top:4px;min-height:1em}
 .lab{display:none}
+.c-tg{display:none}
+.tg{width:100%;min-height:40px;border-radius:10px;border:2px dashed var(--line);background:transparent;color:var(--muted);font-weight:800;font-size:14px}
 @media(max-width:900px){
   table{min-width:0}thead{display:none}
   tbody tr{display:grid;grid-template-columns:auto 56px minmax(0,1fr);gap:8px 12px;padding:14px 12px;border-bottom:1px solid var(--line)}
-  td{border:0;padding:0}td.k{padding-top:16px}.c-nom,.c-tipo{width:auto}
+  td{border:0;padding:0}td.k{padding-top:16px}.c-nom,.c-tipo,.c-aud{width:auto}
   td.x{grid-column:1/-1}
   .lab{display:block;font-size:13px;font-weight:800;color:var(--muted);margin-bottom:2px}
+  td.c-tg{display:block;grid-column:1/-1}
+  tr:not(.open) td.mas{display:none}
 }
 </style>
   <div id="app" hidden>
@@ -154,6 +163,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const est=t=>{$('estado').textContent=t};
 let clave='';try{clave=sessionStorage.getItem('ruleta-clave')||''}catch(e){}
+const abiertos=new Set();
 let P=[],ET=['Título','Autor','Letra o texto','Duración','Notas'];
 
 function api(o){o.clave=clave;return fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(r=>r.json())}
@@ -165,21 +175,23 @@ async function entrar(){
   try{const j=await api({op:'leer'});
     if(!j.ok){est('');mostrar('login');$('lerr').textContent=j.error||'No se ha podido entrar';try{sessionStorage.removeItem('ruleta-clave')}catch(e){}return}
     try{sessionStorage.setItem('ruleta-clave',clave)}catch(e){}
-    P=(j.personas||[]).map(p=>({n:+p.n,nombre:p.nombre||'',cara:okCara(p.cara),tipo:p.tipo||'',campos:[p.campo2,p.campo3,p.campo4,p.campo5,p.campo6].map(x=>x||'')}));
+    P=(j.personas||[]).map(p=>({n:+p.n,nombre:p.nombre||'',cara:okCara(p.cara),audio:!!p.audio,tipo:p.tipo||'',campos:[p.campo2,p.campo3,p.campo4,p.campo5,p.campo6].map(x=>x||'')}));
     if(Array.isArray(j.etiquetas)&&j.etiquetas.length===5)ET=j.etiquetas;
     pintar();mostrar('app');est('Todo guardado.');
   }catch(e){est('No se puede conectar con la hoja. Revisa la conexión y recarga.');mostrar('login')}
 }
 
 function pintar(){
-  $('cab').innerHTML=`<th>Nº</th><th>Cara</th><th class="c-nom">Nombre</th><th class="c-tipo">Tipo</th>`+
+  $('cab').innerHTML=`<th>Nº</th><th>Cara</th><th class="c-nom">Nombre</th><th class="c-tipo">Tipo</th><th class="c-aud">Audio</th>`+
     ET.map((e,i)=>`<th><label class="sr" for="et${i}">Nombre del campo ${i+2}</label><input id="et${i}" data-et="${i}" value="${esc(e)}" maxlength="40" title="Puedes cambiar el nombre de la columna"></th>`).join('');
-  $('filas').innerHTML=P.map(p=>`<tr data-n="${p.n}">
+  $('filas').innerHTML=P.map(p=>`<tr data-n="${p.n}"${abiertos.has(p.n)?' class="open"':''}>
     <td class="k">${p.n}</td>
     <td><button class="fb" data-f="${p.n}" aria-label="Cambiar cara del ${p.n}">${p.cara?`<img src="${esc(src(p.cara))}" alt="">`:'Sin cara'}</button></td>
     <td class="c-nom"><span class="lab">Nombre</span><input data-k="nombre" value="${esc(p.nombre)}" placeholder="Nombre" maxlength="60" aria-label="Nombre del ${p.n}"><span class="dot" id="d${p.n}"></span></td>
     <td class="c-tipo x"><span class="lab">Tipo</span><select data-k="tipo" aria-label="Tipo del ${p.n}"><option value="">—</option>${TIPOS.map(t=>`<option${p.tipo===t?' selected':''}>${t}</option>`).join('')}</select></td>
-    ${p.campos.map((c,i)=>`<td class="x"><span class="lab">${esc(ET[i])}</span><textarea data-k="c${i}" rows="1" maxlength="2000" aria-label="${esc(ET[i])} del ${p.n}">${esc(c)}</textarea></td>`).join('')}
+    <td class="c-tg"><button class="tg" data-tg="${p.n}" aria-expanded="${abiertos.has(p.n)}">${abiertos.has(p.n)?'Ocultar datos ▴':'Ver más datos ▾'}</button></td>
+    <td class="c-aud x mas"><span class="lab">Audio</span><div class="aud">${p.audio?`<button class="ab" data-play="${p.n}">▶ Escuchar</button><button class="ab q" data-quita="${p.n}">Quitar</button>`:''}<label class="ab up2">${p.audio?'Cambiar':'Subir audio'}<input type="file" accept="audio/*" data-aud="${p.n}" hidden></label></div><span class="dot" id="a${p.n}"></span></td>
+    ${p.campos.map((c,i)=>`<td class="x mas"><span class="lab">${esc(ET[i])}</span><textarea data-k="c${i}" rows="1" maxlength="2000" aria-label="${esc(ET[i])} del ${p.n}">${esc(c)}</textarea></td>`).join('')}
   </tr>`).join('');
   document.querySelectorAll('#filas textarea').forEach(crece);
 }
@@ -248,6 +260,33 @@ $('cok').addEventListener('click',()=>{
   if(d.length>45000){$('cerr').textContent='La foto pesa demasiado. Prueba a acercarla un poco más.';return}
   const p=P[editando-1];p.cara=d;pintar();guardar(p);cerrarCrop()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('crop').hidden)cerrarCrop()});
+
+$('filas').addEventListener('click',e=>{const b=e.target.closest('[data-tg]');if(!b)return;const n=+b.dataset.tg,tr=b.closest('tr');
+  if(abiertos.has(n))abiertos.delete(n);else abiertos.add(n);const o=abiertos.has(n);tr.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?'Ocultar datos ▴':'Ver más datos ▾';
+  if(o)tr.querySelectorAll('textarea').forEach(crece)});
+
+/* ---- audios ---- */
+let sonando=null;
+function paraAudio(){if(sonando){sonando.a.pause();URL.revokeObjectURL(sonando.u);const b=document.querySelector(`[data-play="${sonando.n}"]`);if(b)b.textContent='▶ Escuchar';sonando=null}}
+async function blobAudio(n){const j=await fetch(EP+'?op=audio&n='+n,{cache:'no-store'}).then(r=>r.json());if(!j.ok)throw new Error(j.error||'Sin audio');
+  const bin=atob(j.data),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);return new Blob([u8],{type:j.mime||'audio/mpeg'})}
+$('filas').addEventListener('click',async e=>{
+  const pl=e.target.closest('[data-play]'),qu=e.target.closest('[data-quita]');
+  if(pl){const n=+pl.dataset.play;if(sonando&&sonando.n===n){paraAudio();return}paraAudio();pl.textContent='Cargando…';
+    try{const b=await blobAudio(n),u=URL.createObjectURL(b),a=new Audio(u);sonando={n,a,u};a.onended=paraAudio;await a.play();pl.textContent='■ Parar'}
+    catch(x){pl.textContent='▶ Escuchar';$('a'+n).textContent='No se puede reproducir'}}
+  if(qu){const n=+qu.dataset.quita,p=P[n-1];paraAudio();$('a'+n).textContent='Quitando…';
+    try{const j=await api({op:'quitarAudio',n});if(j.ok){p.audio=false;pintar();est('Audio quitado.')}else $('a'+n).textContent=j.error||'Error'}catch(x){$('a'+n).textContent='Error de conexión'}}
+});
+$('filas').addEventListener('change',async e=>{const n=e.target.dataset&&e.target.dataset.aud;if(!n)return;const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  const p=P[n-1],st=$('a'+n);
+  if(f.size>15*1024*1024){st.textContent='Máximo 15 MB';return}
+  if(f.type&&!f.type.startsWith('audio/')){st.textContent='Eso no es un audio';return}
+  st.textContent='Subiendo…';est('Subiendo audio…');paraAudio();
+  try{const data=await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=ko;r.readAsDataURL(f)});
+    const j=await api({op:'audio',n:+n,mime:f.type||'audio/mpeg',data,nombreArchivo:f.name});
+    if(j.ok){p.audio=true;pintar();$('a'+n).textContent='Audio guardado';est('Todo guardado.')}else{st.textContent=j.error||'Error';est(j.error||'No se ha podido subir')}}
+  catch(x){st.textContent='Error al subir';est('No se ha podido subir el audio. Revisa la conexión.')}});
 
 $('login').addEventListener('submit',e=>{e.preventDefault();clave=$('clave').value.trim();$('lerr').textContent='';entrar()});
 $('salir').addEventListener('click',()=>{try{sessionStorage.removeItem('ruleta-clave')}catch(e){}clave='';P=[];mostrar('login');est('')});

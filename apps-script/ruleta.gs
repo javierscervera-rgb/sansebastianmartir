@@ -20,6 +20,9 @@ var COLS = ['n', 'nombre', 'cara', 'tipo', 'campo2', 'campo3', 'campo4', 'campo5
 var TIPOS = ['', 'Poesía', 'Canción', 'Adivinanza'];
 var ETIQUETAS = ['Título', 'Autor', 'Letra o texto', 'Duración', 'Notas'];
 var N = 40;
+var COL_AUDIO = 11;            // columna K: id del archivo de audio en Drive
+var CARPETA = 'Ruleta de los 40 - audios';
+var MAX_AUDIO = 15 * 1024 * 1024; // 15 MB
 
 // Datos de partida (los que había en la gestión el 9-12-2026)
 var SEMILLA = {
@@ -67,7 +70,8 @@ function ajustes_() {
 }
 
 function configurar() {
-  hoja_();
+  hoja_().getRange(1, COL_AUDIO).setValue('audio').setFontWeight('bold');
+  carpeta_();
   var a = ajustes_();
   var clave = String(a.getRange('B2').getValue() || '').trim();
   if (clave.length < 8) {
@@ -104,18 +108,53 @@ function limpia_(s, max) {
 
 function personas_() {
   var h = hoja_();
-  return h.getRange(2, 1, N, COLS.length).getDisplayValues().map(function (f) {
+  return h.getRange(2, 1, N, COL_AUDIO).getDisplayValues().map(function (f) {
     var r = {};
     COLS.forEach(function (c, j) { r[c] = f[j]; });
     r.n = Number(r.n);
+    r.audio = !!f[COL_AUDIO - 1];
     return r;
   });
 }
 
+/* ------------------------------------------------------------------ audios (Drive) */
+function carpeta_() {
+  var it = DriveApp.getFoldersByName(CARPETA);
+  return it.hasNext() ? it.next() : DriveApp.createFolder(CARPETA);
+}
+
+function audioId_(n) {
+  return String(hoja_().getRange(n + 1, COL_AUDIO).getValue() || '');
+}
+
+function borraAudio_(n) {
+  var id = audioId_(n);
+  if (id) { try { DriveApp.getFileById(id).setTrashed(true); } catch (x) {} }
+  hoja_().getRange(n + 1, COL_AUDIO).setValue('');
+}
+
+function leeAudio_(n) {
+  var id = audioId_(n);
+  if (!id) return json_({ ok: false, error: 'Sin audio' });
+  var b = DriveApp.getFileById(id).getBlob();
+  return json_({ ok: true, mime: b.getContentType(), data: Utilities.base64Encode(b.getBytes()) });
+}
+
+// Ejecuta esta función una vez desde el editor si Google pide permiso para Drive
+function autorizarDrive() {
+  carpeta_();
+}
+
 /* ------------------------------------------------------------------ web */
 function doGet(e) {
+  var q = (e && e.parameter) || {};
+  if (q.op === 'audio') {
+    var na = Number(q.n);
+    if (!(na >= 1 && na <= N)) return json_({ ok: false, error: 'Número no válido' });
+    return leeAudio_(na);
+  }
   // Público: solo número, nombre y cara (lo que necesita la ruleta)
-  var ps = personas_().map(function (p) { return { n: p.n, nombre: p.nombre, cara: p.cara }; });
+  var ps = personas_().map(function (p) { return { n: p.n, nombre: p.nombre, cara: p.cara, audio: p.audio }; });
   return json_({ ok: true, personas: ps });
 }
 
@@ -143,6 +182,19 @@ function doPost(e) {
       for (var i = 0; i < 5; i++) fila.push(limpia_(c[i], 2000));
       fila.push(Utilities.formatDate(new Date(), 'Europe/Madrid', 'dd/MM/yyyy HH:mm'));
       hoja_().getRange(n + 1, 1, 1, COLS.length).setValues([fila]);
+      return json_({ ok: true });
+    }
+    if (d.op === 'audio' || d.op === 'quitarAudio') {
+      var na = Number(d.n);
+      if (!(na >= 1 && na <= N)) return json_({ ok: false, error: 'Número no válido' });
+      if (d.op === 'quitarAudio') { borraAudio_(na); return json_({ ok: true }); }
+      var mime = /^audio\/[a-z0-9.+-]+$/i.test(d.mime || '') ? d.mime : 'audio/mpeg';
+      var bytes = Utilities.base64Decode(String(d.data || ''));
+      if (!bytes.length || bytes.length > MAX_AUDIO) return json_({ ok: false, error: 'El audio debe ocupar menos de 15 MB' });
+      borraAudio_(na);
+      var nom = 'audio-' + ('0' + na).slice(-2) + '-' + limpia_(d.nombreArchivo, 80);
+      var f = carpeta_().createFile(Utilities.newBlob(bytes, mime, nom));
+      hoja_().getRange(na + 1, COL_AUDIO).setValue(f.getId());
       return json_({ ok: true });
     }
     if (d.op === 'etiquetas') {
