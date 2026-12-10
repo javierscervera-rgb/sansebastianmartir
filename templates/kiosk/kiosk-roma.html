@@ -1,0 +1,65 @@
+<a href="/kiosk" class="btn kr-volver" id="kr-volver">← REGRESAR</a>
+<div class="kr" id="kr">
+{{extra:/peregrinacion-roma}}
+</div>
+<style>
+/* Peregrinación a Roma en el kiosco: la página entera se desplaza dentro de .kr */
+.kr{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;scroll-behavior:smooth;scroll-padding-top:90px}
+.kr-volver{position:fixed;top:18px;left:20px;z-index:50;margin:0;font-size:clamp(1.1rem,1.6vw,1.4rem);padding:.7em 1.3em;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.kr input,.kr textarea{-webkit-user-select:text;user-select:text;font-size:1.2rem}
+.kr .pr-hero .wrap{padding-top:110px}
+/* sin descargas ni enlaces hacia fuera */
+.kr .pr-add{display:none}
+.kr .pr-cal li{grid-template-columns:64px 1fr}
+.kr .pr-cal li>span{display:none}
+.kr .pr-fotos .cartel figcaption{display:none}
+.kr a.k-off{color:inherit;text-decoration:none;cursor:default;pointer-events:none}
+.kr .pr-body{font-size:1.1rem}
+/* el formulario vuelve a su diseño normal (el kiosco pone otro a .form) */
+.kiosk .kr .pr-form{grid-template-columns:1fr;gap:10px;padding:24px;margin:1.6em auto;width:auto;max-width:720px;align-items:stretch}
+.kiosk .kr .pr-form label{margin-top:6px}
+.kiosk .kr .pr-form button[type=submit]{justify-self:start;margin-top:10px}
+</style>
+<script>
+/* Kiosco · Roma: vuelta al inicio tras 30 s sin tocar nada y ningún enlace sale del kiosco */
+(function () {
+  var INICIO = "/kiosk", ESPERA = 30000, t = null;
+  function enKiosco(a) {
+    var h = a.getAttribute("href");
+    if (h == null) return false;
+    if (h.charAt(0) === "#") return true;
+    try {
+      var u = new URL(h, location.href);
+      return u.origin === location.origin && /^\/kiosk(-[\w-]*)?\/?$/i.test(u.pathname) && !a.hasAttribute("download");
+    } catch (e) { return false; }
+  }
+  function limpia(raiz) {
+    Array.prototype.forEach.call((raiz || document).querySelectorAll("a[href]"), function (a) {
+      if (a.getAttribute("href") === "/") { a.setAttribute("href", INICIO); a.textContent = "Volver al inicio"; return; }
+      if (!enKiosco(a)) { a.removeAttribute("href"); a.removeAttribute("download"); a.removeAttribute("target"); a.classList.add("k-off"); }
+    });
+  }
+  limpia();
+  new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.querySelectorAll) limpia(n.parentNode || n); }); }); })
+    .observe(document.body, { childList: true, subtree: true });
+  /* barrera final: cualquier clic en un enlace que no sea del kiosco no hace nada */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a");
+    if (a && !enKiosco(a)) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+  window.open = function () { return null; };
+  document.addEventListener("submit", function (e) {
+    var f = e.target, act = f.getAttribute("action");
+    if (act && new URL(act, location.href).origin !== location.origin) e.preventDefault();
+  }, true);
+
+  function vuelve() { location.replace(INICIO); }
+  function espera() { clearTimeout(t); t = setTimeout(vuelve, ESPERA); }
+  ["pointerdown", "touchstart", "keydown", "input", "wheel", "mousemove"].forEach(function (ev) {
+    document.addEventListener(ev, espera, { passive: true, capture: true });
+  });
+  document.addEventListener("scroll", espera, { passive: true, capture: true });
+  window.addEventListener("pageshow", espera);
+  espera();
+})();
+</script>

@@ -430,6 +430,8 @@ def kiosk_page(page):
     tpl = os.path.join(ROOT, "templates", "kiosk", page["final"].strip("/") + ".html")
     if os.path.exists(tpl):
         html = open(tpl, encoding="utf-8").read().replace("{action}", SITE["forms"]["action"]).replace("{domain}", DOMAIN).replace("{contacto}", SITE["forms"].get("contacto_endpoint", ""))
+        # {{extra:/ruta}} mete el cuerpo de una página de templates/extra/ (p. ej. /kiosk-roma)
+        html = re.sub(r"\{\{extra:([^}]+)\}\}", lambda m: extra_body(m.group(1).strip()), html)
         blocks = []
     # ¿la última pieza ya está pensada para llenar la pantalla (iframe / 100vh)?
     blocks = html.split('<div class="k-block">')
@@ -675,20 +677,29 @@ EXTRA_PAGES = [
 ]
 
 
-def extra_pages():
+def extra_body(path):
+    """Cuerpo (ya con sus datos) de una página de EXTRA_PAGES."""
     import hashlib
     forms = SITE.get("forms", {})
-    publicas = []
-    for path, tpl, title, desc, opt in EXTRA_PAGES:
+    for p, tpl, _t, _d, opt in EXTRA_PAGES:
+        if p != path:
+            continue
         d = os.path.join(ROOT, "static", opt["static"])
         h = hashlib.sha1()
         for fn in sorted(os.listdir(d)) if os.path.isdir(d) else []:
             h.update(open(os.path.join(d, fn), "rb").read())
         v = h.hexdigest()[:8]
         body = open(os.path.join(ROOT, "templates", "extra", tpl), encoding="utf-8").read()
-        body = (body.replace("{{endpoint}}", esc(forms.get(opt["endpoint"], ""))).replace("{{v}}", v)
+        return (body.replace("{{endpoint}}", esc(forms.get(opt["endpoint"], ""))).replace("{{v}}", v)
                 .replace("{{respaldo}}", esc(forms.get("action", "").replace("formsubmit.co/", "formsubmit.co/ajax/")))
                 .replace("{{abre}}", esc(opt.get("abre", ""))))
+    raise KeyError(path)
+
+
+def extra_pages():
+    publicas = []
+    for path, tpl, title, desc, opt in EXTRA_PAGES:
+        body = extra_body(path)
         head = "" if opt.get("public") else '<meta name="robots" content="noindex,nofollow">'
         write(path, layout(title, body, path, desc, opt.get("image", ""), extra_head=head))
         if opt.get("public"):
