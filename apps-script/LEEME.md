@@ -137,3 +137,8 @@ Uso:
 - Gestión: `https://www.sansebastianmartir.es/ruleta/gestion/` (pide la clave de *Ajustes*)
 - Las fotos están en `static/ruleta/caras/` (`cara01.jpg`, `cara02.jpg`…). Si se añaden más,
   sube `RULETA_CARAS` en `ajustes.js`.
+
+## Instalación actual
+
+- Script: proyecto «Web - Contacto kiosco» en script.google.com (cuenta sansebastianmartir@gmail.com)
+- Hoja: «Mensajes del kiosco» en el Drive de la misma cuenta (pestaña *Mensajes*)
