@@ -134,7 +134,10 @@ function doPost(e) {
       var n = Number(d.n);
       if (!(n >= 1 && n <= N)) return json_({ ok: false, error: 'Número no válido' });
       var tipo = TIPOS.indexOf(d.tipo) >= 0 ? d.tipo : '';
-      var cara = /^caras\/cara\d{2}\.jpg$/.test(d.cara || '') ? d.cara : '';
+      // Cara: una de las fotos de la web (caras/caraNN.jpg) o una foto subida desde la gestión (JPEG en base64)
+      var cr = String(d.cara || '');
+      var cara = (/^caras\/cara\d{2}\.jpg$/.test(cr) ||
+                  (cr.length <= 49000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(cr))) ? cr : '';
       var c = Array.isArray(d.campos) ? d.campos : [];
       var fila = [String(n), limpia_(d.nombre, 60), cara, tipo];
       for (var i = 0; i < 5; i++) fila.push(limpia_(c[i], 2000));

@@ -108,6 +108,8 @@ td input:focus,td select:focus,td textarea:focus{border-color:var(--gold)}
 .fopt.used img{opacity:.45}
 .fopt span{display:block;color:var(--muted);font-weight:600}
 .pfoot{display:flex;gap:10px;justify-content:end;margin-top:16px;flex-wrap:wrap}
+.up{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--gold);color:#4a0410;font-weight:800;cursor:pointer;margin-inline-end:auto}
+.up:focus-within{outline:3px solid var(--gold2);outline-offset:2px}
 .pfoot button{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:transparent;color:inherit;font-weight:800}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
@@ -116,9 +118,29 @@ td input:focus,td select:focus,td textarea:focus{border-color:var(--gold)}
     <h2 id="ptitle">Elegir cara</h2>
     <p id="psub"></p>
     <div class="faces" id="faces"></div>
-    <div class="pfoot"><button id="pnone">Quitar la cara</button><button id="pclose">Cerrar</button></div>
+    <div class="pfoot"><label class="up">Subir una foto…<input type="file" id="file" accept="image/*" hidden></label><button id="pnone">Quitar la cara</button><button id="pclose">Cerrar</button></div>
   </div>
 </div>
+
+<style>
+.crop .stage{position:relative;width:min(80vw,360px);aspect-ratio:1;margin:0 auto;touch-action:none;cursor:grab;border-radius:12px;overflow:hidden;background:#111}
+.crop .stage:active{cursor:grabbing}
+.crop canvas{position:absolute;inset:0;width:100%;height:100%}
+.crop .zoom{display:flex;align-items:center;gap:10px;margin:14px auto 0;width:min(80vw,360px)}
+.crop .zoom input{flex:1;accent-color:#b3122a}
+.crop .hint{text-align:center;font-size:14px;color:var(--muted);margin:10px 0 0}
+</style>
+<div class="pick crop" id="crop" hidden role="dialog" aria-modal="true" aria-labelledby="ctitle">
+  <div class="pbox">
+    <h2 id="ctitle">Centrar la cara</h2>
+    <p>Arrastra la foto para dejar la cara dentro del círculo y usa la barra para acercar o alejar.</p>
+    <div class="stage" id="cstage"><canvas id="ccv"></canvas></div>
+    <div class="zoom"><span aria-hidden="true">−</span><input type="range" id="czoom" min="1" max="6" step="0.01" value="1" aria-label="Zoom"><span aria-hidden="true">+</span></div>
+    <p class="hint" id="cerr"></p>
+    <div class="pfoot"><button id="ccancel">Cancelar</button><button id="cok" class="okb">Usar esta cara</button></div>
+  </div>
+</div>
+<style>.okb{background:var(--gold)!important;border-color:var(--gold)!important;color:#4a0410!important}</style>
 
 <script src="../ajustes.js"></script>
 <script>
@@ -126,6 +148,8 @@ td input:focus,td select:focus,td textarea:focus{border-color:var(--gold)}
 const EP=window.RULETA_ENDPOINT||'',NC=window.RULETA_CARAS||22,N=40;
 const CARAS=Array.from({length:NC},(_,i)=>`caras/cara${String(i+1).padStart(2,'0')}.jpg`);
 const TIPOS=['Poesía','Canción','Adivinanza'];
+const okCara=c=>(CARAS.includes(c)||/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(c||''))?c:'';
+const src=c=>c.startsWith('data:')?c:'../'+c;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const est=t=>{$('estado').textContent=t};
@@ -141,7 +165,7 @@ async function entrar(){
   try{const j=await api({op:'leer'});
     if(!j.ok){est('');mostrar('login');$('lerr').textContent=j.error||'No se ha podido entrar';try{sessionStorage.removeItem('ruleta-clave')}catch(e){}return}
     try{sessionStorage.setItem('ruleta-clave',clave)}catch(e){}
-    P=(j.personas||[]).map(p=>({n:+p.n,nombre:p.nombre||'',cara:CARAS.includes(p.cara)?p.cara:'',tipo:p.tipo||'',campos:[p.campo2,p.campo3,p.campo4,p.campo5,p.campo6].map(x=>x||'')}));
+    P=(j.personas||[]).map(p=>({n:+p.n,nombre:p.nombre||'',cara:okCara(p.cara),tipo:p.tipo||'',campos:[p.campo2,p.campo3,p.campo4,p.campo5,p.campo6].map(x=>x||'')}));
     if(Array.isArray(j.etiquetas)&&j.etiquetas.length===5)ET=j.etiquetas;
     pintar();mostrar('app');est('Todo guardado.');
   }catch(e){est('No se puede conectar con la hoja. Revisa la conexión y recarga.');mostrar('login')}
@@ -152,7 +176,7 @@ function pintar(){
     ET.map((e,i)=>`<th><label class="sr" for="et${i}">Nombre del campo ${i+2}</label><input id="et${i}" data-et="${i}" value="${esc(e)}" maxlength="40" title="Puedes cambiar el nombre de la columna"></th>`).join('');
   $('filas').innerHTML=P.map(p=>`<tr data-n="${p.n}">
     <td class="k">${p.n}</td>
-    <td><button class="fb" data-f="${p.n}" aria-label="Cambiar cara del ${p.n}">${p.cara?`<img src="../${esc(p.cara)}" alt="">`:'Sin cara'}</button></td>
+    <td><button class="fb" data-f="${p.n}" aria-label="Cambiar cara del ${p.n}">${p.cara?`<img src="${esc(src(p.cara))}" alt="">`:'Sin cara'}</button></td>
     <td class="c-nom"><span class="lab">Nombre</span><input data-k="nombre" value="${esc(p.nombre)}" placeholder="Nombre" maxlength="60" aria-label="Nombre del ${p.n}"><span class="dot" id="d${p.n}"></span></td>
     <td class="c-tipo x"><span class="lab">Tipo</span><select data-k="tipo" aria-label="Tipo del ${p.n}"><option value="">—</option>${TIPOS.map(t=>`<option${p.tipo===t?' selected':''}>${t}</option>`).join('')}</select></td>
     ${p.campos.map((c,i)=>`<td class="x"><span class="lab">${esc(ET[i])}</span><textarea data-k="c${i}" rows="1" maxlength="2000" aria-label="${esc(ET[i])} del ${p.n}">${esc(c)}</textarea></td>`).join('')}
@@ -183,7 +207,7 @@ let editando=0;
 $('filas').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;editando=+b.dataset.f;abrir()});
 function abrir(){const p=P[editando-1];$('psub').textContent=`Para el número ${p.n}${p.nombre.trim()?' · '+p.nombre.trim():''}`;
   $('faces').innerHTML=CARAS.map((c,i)=>{const u=P.find(x=>x.cara===c&&x.n!==p.n);
-    return `<button class="fopt${p.cara===c?' sel':''}${u?' used':''}" data-c="${c}"><img src="../${c}" alt="">Cara ${i+1}<span>${u?'Ya en el '+u.n:'Libre'}</span></button>`}).join('');
+    return `<button class="fopt${p.cara===c?' sel':''}${u?' used':''}" data-c="${c}"><img src="${src(c)}" alt="">Cara ${i+1}<span>${u?'Ya en el '+u.n:'Libre'}</span></button>`}).join('');
   $('pick').hidden=false;$('pclose').focus()}
 function cerrar(){$('pick').hidden=true;const b=document.querySelector(`[data-f="${editando}"]`);if(b)b.focus()}
 $('faces').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const p=P[editando-1],c=b.dataset.c;
@@ -192,6 +216,38 @@ $('faces').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(
 $('pnone').addEventListener('click',()=>{const p=P[editando-1];p.cara='';pintar();guardar(p);cerrar()});
 $('pclose').addEventListener('click',cerrar);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pick').hidden)cerrar()});
+
+
+/* ---- subir foto y centrar la cara ---- */
+const cv=$('ccv'),cx=cv.getContext('2d'),stage=$('cstage'),zm=$('czoom');
+let im=null,sc=1,base=1,ox=0,oy=0,S=0;
+function cdraw(){if(!im)return;const d=window.devicePixelRatio||1;S=stage.clientWidth;cv.width=S*d;cv.height=S*d;cx.setTransform(d,0,0,d,0,0);
+  const k=base*sc,w=im.width*k,h=im.height*k;ox=Math.min(0,Math.max(S-w,ox));oy=Math.min(0,Math.max(S-h,oy));
+  cx.fillStyle='#111';cx.fillRect(0,0,S,S);cx.drawImage(im,ox,oy,w,h);
+  cx.save();cx.fillStyle='rgba(0,0,0,.55)';cx.beginPath();cx.arc(S/2,S/2,S/2-4,0,Math.PI*2);cx.rect(S,0,-S,S);cx.fill();
+  cx.strokeStyle='#f5b700';cx.lineWidth=3;cx.beginPath();cx.arc(S/2,S/2,S/2-4,0,Math.PI*2);cx.stroke();cx.restore()}
+function zoomA(nv,px,py){const k0=base*sc;sc=Math.min(6,Math.max(1,nv));const k1=base*sc;px??=S/2;py??=S/2;ox=px-(px-ox)*k1/k0;oy=py-(py-oy)*k1/k0;zm.value=sc;cdraw()}
+$('file').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  const url=URL.createObjectURL(f),i=new Image();
+  i.onload=()=>{im=i;$('pick').hidden=true;$('crop').hidden=false;$('cerr').textContent='';S=stage.clientWidth;base=S/Math.min(i.width,i.height);sc=1;zm.value=1;
+    ox=(S-i.width*base)/2;oy=(S-i.height*base)/2;cdraw();$('cok').focus()};
+  i.onerror=()=>{URL.revokeObjectURL(url);est('No se puede abrir esa imagen. Prueba con una foto JPG o PNG.')};
+  i.src=url});
+let drag=null;
+stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,ox,oy};stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(!drag)return;ox=drag.ox+e.clientX-drag.x;oy=drag.oy+e.clientY-drag.y;cdraw()});
+stage.addEventListener('pointerup',()=>{drag=null});stage.addEventListener('pointercancel',()=>{drag=null});
+stage.addEventListener('wheel',e=>{e.preventDefault();const r=stage.getBoundingClientRect();zoomA(sc*(e.deltaY<0?1.08:1/1.08),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+zm.addEventListener('input',()=>zoomA(+zm.value));
+function cerrarCrop(){$('crop').hidden=true;if(im&&im.src.startsWith('blob:'))URL.revokeObjectURL(im.src);im=null;const b=document.querySelector(`[data-f="${editando}"]`);if(b)b.focus()}
+$('ccancel').addEventListener('click',cerrarCrop);
+$('cok').addEventListener('click',()=>{
+  const O=320,c=document.createElement('canvas');c.width=O;c.height=O;const g=c.getContext('2d'),f=O/S,k=base*sc;
+  g.fillStyle='#fff';g.fillRect(0,0,O,O);g.imageSmoothingQuality='high';g.drawImage(im,ox*f,oy*f,im.width*k*f,im.height*k*f);
+  let q=.85,d=c.toDataURL('image/jpeg',q);while(d.length>45000&&q>.4){q-=.1;d=c.toDataURL('image/jpeg',q)}
+  if(d.length>45000){$('cerr').textContent='La foto pesa demasiado. Prueba a acercarla un poco más.';return}
+  const p=P[editando-1];p.cara=d;pintar();guardar(p);cerrarCrop()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('crop').hidden)cerrarCrop()});
 
 $('login').addEventListener('submit',e=>{e.preventDefault();clave=$('clave').value.trim();$('lerr').textContent='';entrar()});
 $('salir').addEventListener('click',()=>{try{sessionStorage.removeItem('ruleta-clave')}catch(e){}clave='';P=[];mostrar('login');est('')});
