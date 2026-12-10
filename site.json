@@ -22,12 +22,13 @@
     "email": "sansebastianmartir@gmail.com",
     "email2": "secretaria@sansebastianmartir.es",
     "whatsapp": "https://api.whatsapp.com/send/?phone=34644706354&text=hola,+tengo+una+duda:&app_absent=0",
-    "noticias": "https://chat.whatsapp.com/IkOvkPmhPPcJsQI0K1xrUO",
+    "noticias": "https://chat.whatsapp.com/IkOvkPmhPPcJsQI0K1xrUO?mode=gi_t",
     "instagram": "https://www.instagram.com/psansemartir",
     "youtube": "https://youtube.com/@parroquiasansebastianmartir",
     "map_parroquia": "https://maps.app.goo.gl/XEVwLj4MDQFPa8386",
     "map_centro": "https://maps.app.goo.gl/gJ9fqDojBYBCo1Ya7",
-    "map_home": "https://maps.app.goo.gl/kh1adCwfDeWiwPKd7"
+    "map_home": "https://maps.app.goo.gl/kh1adCwfDeWiwPKd7",
+    "noticias2": "https://chat.whatsapp.com/GVczwtQJ9cpAdRXA0aTmdS?mode=gi_t"
   },
   "nav": [
     {

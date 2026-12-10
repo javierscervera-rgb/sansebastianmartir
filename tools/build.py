@@ -117,6 +117,15 @@ def layout(title, body, path="/", description="", image="", extra_head="", body_
 <main id="contenido">
 {body}
 </main>
+<dialog id="recibe-noticias" class="dlg" aria-labelledby="recibe-noticias-t">
+  <h2 id="recibe-noticias-t">Recibe noticias</h2>
+  <p>Elige el grupo de WhatsApp al que quieres unirte:</p>
+  <div class="dlg-options">
+    <a href="{c['noticias']}" target="_blank" rel="noopener" data-close>{icon('news')}<span><strong>Noticias de la Parroquia</strong><small>Nuestro día a día.</small></span></a>
+    <a href="{c['noticias2']}" target="_blank" rel="noopener" data-close>{icon('chat')}<span><strong>Más que noticias</strong><small>Documentos, libros, vídeos de interés.</small></span></a>
+  </div>
+  <button type="button" class="dlg-close" data-close aria-label="Cerrar">×</button>
+</dialog>
 <footer class="site-footer">
  <div class="wrap">
   <div class="footer-grid">
@@ -372,7 +381,13 @@ def rebase(content):
     return content
 
 
+NEWS_RE = re.compile(r'<a ((?:(?!data-dialog)[^>])*?href="https://chat\.whatsapp\.com/IkOvkPmhPPcJsQI0K1xrUO[^"]*")')
+
+
 def write(path, content):
+    if 'id="recibe-noticias"' in content:
+        content = NEWS_RE.sub(r'<a data-dialog="recibe-noticias" \1', content)
+        content = re.sub(r'<a data-dialog="recibe-noticias" ([^>]*data-close)', r'<a \1', content)
     content = rebase(content)
     fp = out_path(path)
     os.makedirs(os.path.dirname(fp), exist_ok=True)
