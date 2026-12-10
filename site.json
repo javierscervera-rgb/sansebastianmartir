@@ -14,7 +14,9 @@
     "nuevos_vecinos_endpoint": "https://script.google.com/macros/s/AKfycbz8tZPkmIGUQBE8_VSQYmyi--ph8JkkqyjlMiqBesUo-fMwsmQd54WqQZxUABB1ltfo/exec",
     "nuevos_vecinos_sheet": "https://docs.google.com/spreadsheets/d/1biYtKwFyMdsm9nUupd_D1ie58EkhwQTOqy4WMHNsXh8/edit",
     "roma_endpoint": "https://script.google.com/macros/s/AKfycbwVAjOIUemnSvv6wfLd6m6t-Ye8G9vWAatcuhl3PGU9gnQBJBzwoT9iA99dvuLVJZ6y4w/exec",
-    "roma_sheet": "https://docs.google.com/spreadsheets/d/1NiRJsM7Pu8G5x5zKnmO8VNSMByRtzgdWkHUhIrbaLVc/edit"
+    "roma_sheet": "https://docs.google.com/spreadsheets/d/1NiRJsM7Pu8G5x5zKnmO8VNSMByRtzgdWkHUhIrbaLVc/edit",
+    "ruleta_endpoint": "https://script.google.com/macros/s/AKfycbzHRGCn0JpzZE8UlaKbhLrBiW22ru9R3DxJf5EH5Cr93AMIgtSeKaMrirHloHeCknsA/exec",
+    "ruleta_sheet": "https://docs.google.com/spreadsheets/d/1fHjegLJvvPMXEujSb3f9jr53yi5CAyDbuTKHjZbw1VU/edit"
   },
   "contact": {
     "email": "sansebastianmartir@gmail.com",
