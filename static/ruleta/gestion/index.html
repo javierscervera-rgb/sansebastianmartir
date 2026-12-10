@@ -190,7 +190,7 @@ function pintar(){
     <td class="c-nom"><span class="lab">Nombre</span><input data-k="nombre" value="${esc(p.nombre)}" placeholder="Nombre" maxlength="60" aria-label="Nombre del ${p.n}"><span class="dot" id="d${p.n}"></span></td>
     <td class="c-tipo x"><span class="lab">Tipo</span><select data-k="tipo" aria-label="Tipo del ${p.n}"><option value="">—</option>${TIPOS.map(t=>`<option${p.tipo===t?' selected':''}>${t}</option>`).join('')}</select></td>
     <td class="c-tg"><button class="tg" data-tg="${p.n}" aria-expanded="${abiertos.has(p.n)}">${abiertos.has(p.n)?'Ocultar datos ▴':'Ver más datos ▾'}</button></td>
-    <td class="c-aud x mas"><span class="lab">Audio</span><div class="aud">${p.audio?`<button class="ab" data-play="${p.n}">▶ Escuchar</button><button class="ab q" data-quita="${p.n}">Quitar</button>`:''}<label class="ab up2">${p.audio?'Cambiar':'Subir audio'}<input type="file" accept="audio/*" data-aud="${p.n}" hidden></label></div><span class="dot" id="a${p.n}"></span></td>
+    <td class="c-aud x mas"><span class="lab">Audio</span><div class="aud">${p.audio?`<button class="ab" data-play="${p.n}">▶ Escuchar</button><button class="ab q" data-quita="${p.n}">Quitar</button>`:''}<label class="ab up2">${p.audio?'Cambiar':'Subir audio'}<input type="file" accept=".mp3,.m4a,.aac,.wav,.ogg,.oga,.opus,.flac,.mp4,audio/*" data-aud="${p.n}" hidden></label></div><span class="dot" id="a${p.n}"></span></td>
     ${p.campos.map((c,i)=>`<td class="x mas"><span class="lab">${esc(ET[i])}</span><textarea data-k="c${i}" rows="1" maxlength="2000" aria-label="${esc(ET[i])} del ${p.n}">${esc(c)}</textarea></td>`).join('')}
   </tr>`).join('');
   document.querySelectorAll('#filas textarea').forEach(crece);
@@ -281,10 +281,12 @@ $('filas').addEventListener('click',async e=>{
 $('filas').addEventListener('change',async e=>{const n=e.target.dataset&&e.target.dataset.aud;if(!n)return;const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
   const p=P[n-1],st=$('a'+n);
   if(f.size>15*1024*1024){st.textContent='Máximo 15 MB';return}
-  if(f.type&&!f.type.startsWith('audio/')){st.textContent='Eso no es un audio';return}
+  const ext=(f.name.split('.').pop()||'').toLowerCase(),TIPO={mp3:'audio/mpeg',m4a:'audio/mp4',mp4:'audio/mp4',aac:'audio/aac',wav:'audio/wav',ogg:'audio/ogg',oga:'audio/ogg',opus:'audio/ogg',flac:'audio/flac'};
+  const mime=f.type&&f.type.startsWith('audio/')?f.type:TIPO[ext];
+  if(!mime){st.textContent='Ese archivo no parece un audio (usa MP3, M4A o WAV)';return}
   st.textContent='Subiendo…';est('Subiendo audio…');paraAudio();
   try{const data=await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=ko;r.readAsDataURL(f)});
-    const j=await api({op:'audio',n:+n,mime:f.type||'audio/mpeg',data,nombreArchivo:f.name});
+    const j=await api({op:'audio',n:+n,mime,data,nombreArchivo:f.name});
     if(j.ok){p.audio=true;pintar();$('a'+n).textContent='Audio guardado';est('Todo guardado.')}else{st.textContent=j.error||'Error';est(j.error||'No se ha podido subir')}}
   catch(x){st.textContent='Error al subir';est('No se ha podido subir el audio. Revisa la conexión.')}});
 
