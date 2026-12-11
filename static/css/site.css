@@ -414,3 +414,13 @@ ol.exam li::marker{color:var(--granate);font-weight:700}
 .section-title::after{content:"";display:block;width:64px;height:3px;margin:.45em auto 0;border-radius:3px;background:linear-gradient(90deg,#c99a3a,var(--granate));transform:scaleX(0);transition:transform .9s .2s cubic-bezier(.2,.7,.2,1)}
 .section-title.in::after,.section-title:not(.rv)::after{transform:scaleX(1)}
 @media (prefers-reduced-motion:reduce){.scroll-bar{display:none}.hero img,.page-banner img,.pr-hero img,.page-banner .wrap,.pr-hero .wrap{translate:none;opacity:1}.card img,.pr-fotos img{scale:1}.section-title::after{transform:none}}
+/* Cartel en ventana emergente */
+.dlg-poster{max-width:560px;padding:0;overflow:hidden;max-height:calc(100dvh - 24px)}
+.dlg-poster[open]{display:flex;flex-direction:column}
+.dlg-poster img{display:block;width:100%;height:auto;max-height:62dvh;object-fit:contain;background:#111;border-radius:0}
+.dlg-poster-body{padding:18px 22px 22px;overflow:auto}
+.dlg-poster .dlg-close{z-index:2;background:rgba(255,255,255,.9)}
+.dlg-actions{display:flex;flex-wrap:wrap;gap:8px}
+.dlg-actions .btn{margin:0}
+.card-event img{object-fit:cover}
+@media (max-width:640px){.dlg-poster img{max-height:46dvh}.dlg-poster-body{padding:14px 18px 18px}.dlg-poster-body h2{font-size:1.15rem}.dlg-poster-body p{font-size:.93rem;margin-bottom:.8em}}
