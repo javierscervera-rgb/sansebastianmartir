@@ -424,3 +424,12 @@ ol.exam li::marker{color:var(--granate);font-weight:700}
 .dlg-actions .btn{margin:0}
 .card-event img{object-fit:cover}
 @media (max-width:640px){.dlg-poster img{max-height:46dvh}.dlg-poster-body{padding:14px 18px 18px}.dlg-poster-body h2{font-size:1.15rem}.dlg-poster-body p{font-size:.93rem;margin-bottom:.8em}}
+/* Tarjeta de Navidad en Destacados */
+.card-nv-art{aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;
+  background:radial-gradient(120% 90% at 50% 0%,#2a4277 0%,#1c2f55 40%,#0e1b33 72%,#5a0a10 140%)}
+.card-nv-art svg{width:46px;height:46px;color:#f6dc93;filter:drop-shadow(0 0 12px rgba(246,220,147,.8));animation:nv-star-c 3.2s ease-in-out infinite}
+.card-nv-art .t1{font-family:var(--serif);font-size:2.6rem;line-height:1;background:linear-gradient(100deg,#fff,#f6dc93 40%,#d9ad4f 60%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card-nv-art .t2{font-weight:800;letter-spacing:.3em;color:#f6dc93;font-size:1.1rem;margin-left:.3em}
+@keyframes nv-star-c{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.12) rotate(8deg)}}
+@media (max-width:640px){.card-nv-art{aspect-ratio:16/9}.card-nv-art .t1{font-size:2.1rem}}
+@media (prefers-reduced-motion:reduce){.card-nv-art svg{animation:none}}
