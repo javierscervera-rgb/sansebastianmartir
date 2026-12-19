@@ -203,3 +203,93 @@
     $("preinscripcion").scrollIntoView({ behavior: "smooth" });
   });
 })();
+
+/* ---------- Resumen del viaje: desplegable animado, pestañas y copiar IBAN ---------- */
+(function () {
+  "use strict";
+  var d = document.getElementById("pr-viaje");
+  if (!d) return;
+  var sum = d.querySelector("summary"), cont = d.querySelector(".pv-in");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var anim = null;
+
+  function cuenta() {
+    var b = d.querySelector("[data-cuenta]"), fin = +b.dataset.cuenta, t0 = null;
+    if (reduce) return;
+    requestAnimationFrame(function paso(t) {
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / 1100);
+      b.textContent = Math.round(fin * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(paso);
+    });
+  }
+
+  sum.addEventListener("click", function (e) {
+    e.preventDefault();
+    if (anim) anim.cancel();
+    var abrir = !d.open;
+    if (reduce || !d.animate) { d.open = abrir; if (abrir) cuenta(); return; }
+    var h0 = d.offsetHeight;
+    if (abrir) {
+      d.open = true;
+      d.classList.remove("abriendo"); void d.offsetWidth; d.classList.add("abriendo");
+      cuenta();
+    }
+    var h1 = abrir ? sum.offsetHeight + cont.offsetHeight : sum.offsetHeight;
+    d.style.overflow = "hidden";
+    anim = d.animate({ height: [h0 + "px", h1 + "px"] }, { duration: abrir ? 650 : 420, easing: "cubic-bezier(.2,.7,.2,1)" });
+    anim.onfinish = function () {
+      anim = null; d.style.overflow = "";
+      if (!abrir) { d.open = false; d.classList.remove("abriendo"); }
+    };
+    anim.oncancel = function () { anim = null; };
+    if (abrir) setTimeout(function () {
+      var r = d.getBoundingClientRect();
+      if (r.top < 70 || r.top > window.innerHeight * 0.5) window.scrollBy({ top: r.top - 80, behavior: "smooth" });
+    }, 120);
+  });
+
+  /* pestañas de días */
+  var tabs = d.querySelectorAll(".pv-tabs [role=tab]");
+  function elige(t, foco) {
+    tabs.forEach(function (x) {
+      var on = x === t;
+      x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (foco) t.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { elige(t); });
+    t.addEventListener("keydown", function (e) {
+      var j = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : null;
+      if (j === null) return;
+      e.preventDefault(); elige(tabs[(j + tabs.length) % tabs.length], true);
+    });
+  });
+  /* deslizar entre días en el móvil */
+  var x0 = null, panelBox = d.querySelector(".pv-dias");
+  panelBox.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  panelBox.addEventListener("touchend", function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) < 60) return;
+    var i = Array.prototype.findIndex.call(tabs, function (t) { return t.getAttribute("aria-selected") === "true"; });
+    var j = i + (dx < 0 ? 1 : -1);
+    if (j >= 0 && j < tabs.length) elige(tabs[j]);
+  }, { passive: true });
+
+  /* copiar IBAN */
+  d.querySelectorAll(".pv-copiar").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var txt = b.dataset.copia, ok = function () {
+        b.textContent = "¡Copiado!"; b.classList.add("ok");
+        setTimeout(function () { b.textContent = "Copiar IBAN"; b.classList.remove("ok"); }, 2000);
+      };
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, function () {});
+      else { var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); ok(); }
+    });
+  });
+
+  if (/^#(viaje|resumen|itinerario)$/.test(location.hash)) { d.open = true; cuenta(); }
+})();

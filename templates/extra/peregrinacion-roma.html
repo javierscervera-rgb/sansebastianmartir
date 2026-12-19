@@ -80,6 +80,85 @@
 .pr-ok h2{font-family:var(--serif);color:var(--granate);font-size:clamp(1.8rem,4.5vw,2.4rem);margin:.2em 0}
 .pr-ok .pr-cal{text-align:left;margin-top:24px}
 .pr-ok .pr-aviso{text-align:left}
+
+/* ---------- Resumen del viaje (desplegable) ---------- */
+.pv{margin:40px 0 0;border-radius:24px;background:#fff;border:1px solid var(--linea);box-shadow:0 10px 34px rgba(60,10,10,.08);overflow:hidden}
+.pv summary{list-style:none;display:flex;align-items:center;gap:16px;padding:20px 22px;cursor:pointer;background:linear-gradient(120deg,var(--granate),#a3141c 60%,#c99a3a);color:#fff;position:relative;overflow:hidden}
+.pv summary::-webkit-details-marker{display:none}
+.pv summary::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-100%);animation:pv-brillo 4.5s 1.5s ease-in-out infinite}
+@keyframes pv-brillo{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.pv[open] summary::after{animation:none;opacity:0}
+.pv-ico{display:grid;place-items:center;width:52px;height:52px;flex:none;border-radius:16px;background:rgba(255,255,255,.18);font-size:1.6rem;animation:pv-flota 3s ease-in-out infinite}
+@keyframes pv-flota{50%{transform:translateY(-4px) rotate(-6deg)}}
+.pv-sum{flex:1;display:grid;gap:2px}
+.pv-sum b{font-family:var(--serif);font-size:clamp(1.3rem,3.4vw,1.6rem);line-height:1.1}
+.pv-sum small{opacity:.9;font-size:.9rem}
+.pv-flecha{width:40px;height:40px;flex:none;border-radius:50%;background:rgba(255,255,255,.2);position:relative;transition:transform .45s cubic-bezier(.2,.7,.2,1),background .2s}
+.pv-flecha::before{content:"";position:absolute;left:50%;top:45%;width:11px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:translate(-50%,-50%) rotate(45deg)}
+.pv[open] .pv-flecha{transform:rotate(180deg)}
+.pv summary:hover .pv-flecha,.pv summary:focus-visible .pv-flecha{background:rgba(255,255,255,.35)}
+.pv summary:focus-visible{outline:3px solid #f3d48a;outline-offset:-3px}
+.pv-in{padding:8px 22px 26px}
+.pv-bloque{padding:22px 0;border-bottom:1px dashed var(--linea)}
+.pv-bloque:last-of-type{border-bottom:0}
+.pv.abriendo .pv-bloque,.pv.abriendo .pv-pie{animation:pv-entra .6s cubic-bezier(.2,.7,.2,1) both}
+.pv.abriendo .pv-bloque:nth-child(2){animation-delay:.08s}.pv.abriendo .pv-bloque:nth-child(3){animation-delay:.16s}
+.pv.abriendo .pv-bloque:nth-child(4){animation-delay:.24s}.pv.abriendo .pv-bloque:nth-child(5){animation-delay:.32s}
+.pv.abriendo .pv-bloque:nth-child(6){animation-delay:.4s}.pv.abriendo .pv-pie{animation-delay:.48s}
+@keyframes pv-entra{from{opacity:0;transform:translateY(18px)}}
+.pv-t{margin:0 0 12px;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:#a77a1f}
+.pv-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.pv-tabs button{margin:0;display:grid;gap:1px;padding:10px 6px;border-radius:14px;border:1.5px solid var(--linea);background:#fff;color:var(--tinta);cursor:pointer;transition:all .25s;font:inherit}
+.pv-tabs button b{font-size:1rem}.pv-tabs button small{font-size:.75rem;color:var(--gris)}
+.pv-tabs button[aria-selected=true]{background:var(--granate);border-color:var(--granate);color:#fff;transform:translateY(-2px);box-shadow:0 6px 16px rgba(122,0,6,.25)}
+.pv-tabs button[aria-selected=true] small{color:rgba(255,255,255,.85)}
+.pv-panel h4{margin:0 0 12px;font-family:var(--serif);font-size:1.2rem;color:var(--granate)}
+.pv-panel:not([hidden]) .pv-pasos li{animation:pv-entra .45s cubic-bezier(.2,.7,.2,1) both}
+.pv-pasos{list-style:none;margin:0;padding:0;position:relative}
+.pv-pasos::before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--oro),var(--granate));opacity:.5}
+.pv-pasos li{position:relative;display:flex;gap:14px;align-items:flex-start;margin-bottom:10px}
+.pv-pasos li>span{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50%;background:var(--crema);border:2px solid #fff;box-shadow:0 0 0 1px var(--linea);font-size:1.15rem;z-index:1}
+.pv-pasos li>div{padding-top:10px;line-height:1.45}
+.pv-pasos li.pv-dest>div{background:var(--granate-50);border-radius:12px;padding:10px 12px;margin-top:0}
+.pv-pasos li.pv-dest>span{background:var(--granate);box-shadow:0 0 0 4px rgba(122,0,6,.15)}
+.pv-vuelos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pv-bill{border-radius:18px;padding:14px 16px;background:linear-gradient(135deg,#fff,var(--crema));border:1px solid var(--linea);position:relative}
+.pv-bill::before,.pv-bill::after{content:"";position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#fff;border:1px solid var(--linea);transform:translateY(-50%)}
+.pv-bill::before{left:-9px}.pv-bill::after{right:-9px}
+.pv-bill small{color:var(--gris);font-size:.8rem}
+.pv-ruta{display:flex;align-items:center;gap:10px;margin:6px 0 2px;font-size:1.5rem;color:var(--granate)}
+.pv-ruta i{flex:1;font-style:normal;text-align:center;position:relative;color:#a77a1f;font-size:1.1rem}
+.pv-ruta i::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed #e0cfa9;z-index:0}
+.pv-avion{display:inline-block;position:relative;z-index:1;background:linear-gradient(135deg,#fff,var(--crema));padding:0 4px}
+.pv[open] .pv-avion{animation:pv-vuela 2.6s ease-in-out infinite}
+@keyframes pv-vuela{0%{transform:translateX(-35px)}50%{transform:translateX(35px) translateY(-3px)}100%{transform:translateX(-35px)}}
+.pv-ruta i{z-index:1}
+.pv-bill p{margin:0;font-weight:700}
+.pv-nota{color:var(--gris);font-size:.92rem;margin:10px 0 0}
+.pv-dos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pv-card{display:grid;gap:3px;padding:14px 16px;border-radius:16px;border:1px solid var(--linea);background:#fff;transition:transform .25s,box-shadow .25s}
+.pv-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(60,10,10,.08)}
+.pv-card span{font-size:1.4rem}.pv-card small{color:var(--gris)}
+.pv-lista{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.pv-lista li{position:relative;padding-left:28px;line-height:1.4;font-size:.95rem}
+.pv-lista li::before{position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:800}
+.pv-lista.si li::before{content:"✓";background:#e4f1e5;color:#2f6a35}
+.pv-lista.no li::before{content:"✕";background:#f6e4e4;color:#9b1c1c}
+.pv-precio{display:flex;align-items:baseline;gap:8px;color:var(--granate)}
+.pv-precio b{font-family:var(--serif);font-size:3.2rem;line-height:1}
+.pv-precio span{font-weight:600;color:var(--tinta)}
+.pv-sup{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pv-sup span{padding:.45em .9em;border-radius:999px;background:var(--crema);border:1px solid #ecdcb7;font-size:.9rem}
+.pv-sup b{color:var(--granate)}
+.pv-pagos{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.pv-banco{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:14px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#2a0a0c,#5c0004);color:#fff}
+.pv-banco small{display:block;opacity:.85;font-size:.82rem}
+.pv-banco code{display:block;font-size:clamp(1rem,3.6vw,1.2rem);letter-spacing:.06em;margin:4px 0;font-weight:700;background:none;color:#f3d48a;padding:0}
+.pv-copiar{margin:0!important;padding:.6em 1.1em!important;border-radius:999px!important;border:1.5px solid #f3d48a!important;background:transparent!important;color:#f3d48a!important;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
+.pv-copiar:hover,.pv-copiar.ok{background:#f3d48a!important;color:#3a1a00!important}
+.pv-pie{text-align:center;margin:20px 0 0}
+@media (max-width:620px){.pv-vuelos,.pv-dos{grid-template-columns:1fr}.pv summary{padding:16px}.pv-ico{width:44px;height:44px}.pv-in{padding:4px 16px 20px}}
+@media (prefers-reduced-motion:reduce){.pv *,.pv summary::after{animation:none!important;transition:none!important}}
 </style>
 
 <div class="pr" id="pr" data-endpoint="{{endpoint}}" data-respaldo="{{respaldo}}" data-abre="{{abre}}">
@@ -104,6 +183,129 @@
   <div><span aria-hidden="true">⛪</span><h3>Audiencia general con el Papa</h3></div>
   <div><span aria-hidden="true">🕯️</span><h3>Grandes basílicas y catacumbas</h3></div>
  </div>
+
+
+ <details class="pv" id="pr-viaje">
+  <summary>
+   <span class="pv-ico" aria-hidden="true">✈️</span>
+   <span class="pv-sum"><b>Resumen del viaje</b><small>Itinerario, vuelos, alojamiento, qué incluye y pagos</small></span>
+   <span class="pv-flecha" aria-hidden="true"></span>
+  </summary>
+  <div class="pv-in">
+
+   <div class="pv-bloque pv-dias">
+    <h3 class="pv-t">Itinerario</h3>
+    <div class="pv-tabs" role="tablist" aria-label="Días del viaje">
+     <button type="button" role="tab" aria-selected="true" aria-controls="pv-d1" id="pv-t1"><b>Día 1</b><small>Lun 14 jun</small></button>
+     <button type="button" role="tab" aria-selected="false" aria-controls="pv-d2" id="pv-t2" tabindex="-1"><b>Día 2</b><small>Mar 15 jun</small></button>
+     <button type="button" role="tab" aria-selected="false" aria-controls="pv-d3" id="pv-t3" tabindex="-1"><b>Día 3</b><small>Mié 16 jun</small></button>
+    </div>
+    <div class="pv-panel" role="tabpanel" id="pv-d1" aria-labelledby="pv-t1">
+     <h4>Madrid → Roma · Panorámica de la Roma cristiana</h4>
+     <ol class="pv-pasos">
+      <li><span>🚌</span><div><b>Salida desde la parroquia</b> en autocar a la T4 de Barajas.</div></li>
+      <li><span>✈️</span><div><b>11:35 · Vuelo Iberia IB649</b> a Roma Fiumicino. Llegada a las 13:55 y traslado al alojamiento.</div></li>
+      <li><span>🏛️</span><div><b>16:30 · Panorámica de la Roma cristiana</b>, con parada para fotografiar el Coliseo.</div></li>
+      <li><span>⛪</span><div><b>Misa en Santa María la Mayor</b> y visita a San Juan de Letrán si da tiempo.</div></li>
+      <li><span>🛏️</span><div>Regreso y alojamiento.</div></li>
+     </ol>
+    </div>
+    <div class="pv-panel" role="tabpanel" id="pv-d2" aria-labelledby="pv-t2" hidden>
+     <h4>Catacumbas de San Sebastián · Hermanamiento · San Pablo Extramuros</h4>
+     <ol class="pv-pasos">
+      <li><span>☕</span><div>Desayuno y autocar hasta la <b>Puerta de San Sebastián</b>.</div></li>
+      <li><span>🚶</span><div><b>Peregrinación a pie</b> por la Vía Appia hasta las Catacumbas de San Sebastián.</div></li>
+      <li><span>🕯️</span><div><b>Visita a las catacumbas y misa en su interior.</b> El recorrido termina en la Basílica de San Sebastián Extramuros.</div></li>
+      <li class="pv-dest"><span>🤝</span><div><b>Acto de Hermanamiento</b> con la comunidad de la basílica, junto a las reliquias de nuestro patrón.</div></li>
+      <li><span>🍝</span><div>Almuerzo en restaurante.</div></li>
+      <li><span>🏛️</span><div><b>17:00 · Visita guiada a San Pablo Extramuros.</b> Regreso y alojamiento.</div></li>
+     </ol>
+    </div>
+    <div class="pv-panel" role="tabpanel" id="pv-d3" aria-labelledby="pv-t3" hidden>
+     <h4>Audiencia con el Papa · Roma barroca · Regreso</h4>
+     <ol class="pv-pasos">
+      <li><span>⏰</span><div>Desayuno temprano y a las <b>7:00 salida hacia la Plaza de San Pedro</b>.</div></li>
+      <li class="pv-dest"><span>🙏</span><div><b>Audiencia general con el Papa.</b></div></li>
+      <li><span>⛪</span><div>Misa en una iglesia del centro (por confirmar) y almuerzo en restaurante.</div></li>
+      <li><span>⛲</span><div><b>Roma barroca a pie:</b> Plaza Navona, el Panteón, la Fontana de Trevi y la Plaza de España.</div></li>
+      <li><span>✈️</span><div><b>20:25 · Vuelo Iberia IB656</b> a Madrid. Llegada a las 23:00 y autocar hasta la parroquia.</div></li>
+     </ol>
+    </div>
+   </div>
+
+   <div class="pv-bloque">
+    <h3 class="pv-t">Vuelos previstos</h3>
+    <div class="pv-vuelos">
+     <div class="pv-bill"><small>Lun 14 jun · Iberia IB649</small><div class="pv-ruta"><b>MAD</b><i aria-hidden="true"><span class="pv-avion">✈</span></i><b>FCO</b></div><p>11:35 → 13:55</p></div>
+     <div class="pv-bill"><small>Mié 16 jun · Iberia IB656</small><div class="pv-ruta"><b>FCO</b><i aria-hidden="true"><span class="pv-avion">✈</span></i><b>MAD</b></div><p>20:25 → 23:00</p></div>
+    </div>
+    <p class="pv-nota">Incluye 1 maleta facturada de 23 kg, 1 de cabina de 10 kg y un bolso pequeño.</p>
+   </div>
+
+   <div class="pv-bloque">
+    <h3 class="pv-t">Alojamiento previsto</h3>
+    <div class="pv-dos">
+     <div class="pv-card"><span aria-hidden="true">🏠</span><b>Casa Ravasco San Pietro</b><small>Via della Stazione di S. Pietro, 37 · a 900 m de San Pedro</small></div>
+     <div class="pv-card"><span aria-hidden="true">🏠</span><b>Casa Virgen del Pilar</b><small>Via Alessandro Poerio, 51 D</small></div>
+    </div>
+    <p class="pv-nota">Residencias religiosas con desayuno y tasa turística incluidos.</p>
+   </div>
+
+   <div class="pv-bloque pv-dos">
+    <div>
+     <h3 class="pv-t">Incluye</h3>
+     <ul class="pv-lista si">
+      <li>Autocar parroquia ⇄ aeropuerto y todos los traslados en Roma</li>
+      <li>Vuelos Iberia con equipaje, tasas y gestión</li>
+      <li>2 noches en residencia religiosa con desayuno</li>
+      <li>2 almuerzos en restaurante, con agua</li>
+      <li>Guías locales: Roma cristiana, Roma barroca y San Pablo Extramuros</li>
+      <li>Entradas a las Catacumbas de San Sebastián, San Pablo Extramuros y Santa María la Mayor</li>
+      <li>Misas diarias y Audiencia papal</li>
+      <li>Personal de Ideatur en Roma, audífonos y seguro de asistencia en viaje</li>
+     </ul>
+    </div>
+    <div>
+     <h3 class="pv-t">No incluye</h3>
+     <ul class="pv-lista no">
+      <li>Cenas y otras comidas</li>
+      <li>Otras visitas, actividades y bebidas</li>
+      <li>Maleteros y gastos personales</li>
+     </ul>
+     <h3 class="pv-t" style="margin-top:22px">Documentación</h3>
+     <p class="pv-nota" style="margin:0">DNI o pasaporte en vigor (españoles). Otras nacionalidades, consultar.</p>
+    </div>
+   </div>
+
+   <div class="pv-bloque">
+    <h3 class="pv-t">Precio por persona</h3>
+    <div class="pv-precio"><b data-cuenta="780">780</b><span>€ en habitación doble</span></div>
+    <div class="pv-sup">
+     <span><b>+50 €</b> habitación individual</span>
+     <span><b>−50 €</b> 3.ª plaza en triple</span>
+     <span><b>+35 €</b> seguro de anulación</span>
+    </div>
+   </div>
+
+   <div class="pv-bloque">
+    <h3 class="pv-t">Reserva y pagos</h3>
+    <p class="pv-nota" style="margin-top:0">Cuando se confirme que hay plaza:</p>
+    <ol class="pv-pagos">
+     <li><b>200 €</b> antes del <b>26 de febrero de 2027</b></li>
+     <li><b>580 €</b> + suplementos (seguro, individual) antes del <b>5 de abril de 2027</b></li>
+    </ol>
+    <div class="pv-banco">
+     <div><small>Banco Sabadell · Beneficiario: Logobusiness S.L. (Ideatur)</small>
+      <code id="pv-iban">ES24 0081 0285 3600 0117 5921</code>
+      <small>Concepto: <b>NOMBRE Y APELLIDOS + SS MARTIR</b></small></div>
+     <button type="button" class="pv-copiar" data-copia="ES2400810285360001175921">Copiar IBAN</button>
+    </div>
+    <p class="pv-nota">Organización técnica: Ideatur (C/ Hermosilla, 102 – 1.º D, Madrid · CICMA 1836).</p>
+   </div>
+
+   <p class="pv-pie"><a class="btn ghost" href="/peregrinacion-roma/folleto-peregrinacion-roma-2027.pdf" download>Descargar el folleto (PDF)</a></p>
+  </div>
+ </details>
 
  <h2 class="pr-h"><small>Inscripción y pagos</small>Calendario</h2>
  <ol class="pr-cal" id="pr-cal-info"></ol>
