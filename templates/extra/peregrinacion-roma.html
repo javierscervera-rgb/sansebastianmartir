@@ -81,7 +81,7 @@
 .pr-ok .pr-cal{text-align:left;margin-top:24px}
 .pr-ok .pr-aviso{text-align:left}
 
-/* ---------- Resumen del viaje (desplegable) ---------- */
+/* ---------- Resumen de la peregrinación (desplegable) ---------- */
 .pv{margin:40px 0 0;border-radius:24px;background:#fff;border:1px solid var(--linea);box-shadow:0 10px 34px rgba(60,10,10,.08);overflow:hidden}
 .pv summary{list-style:none;display:flex;align-items:center;gap:16px;padding:20px 22px;cursor:pointer;background:linear-gradient(120deg,var(--granate),#a3141c 60%,#c99a3a);color:#fff;position:relative;overflow:hidden}
 .pv summary::-webkit-details-marker{display:none}
@@ -146,6 +146,7 @@
 .pv-lista.no li::before{content:"✕";background:#f6e4e4;color:#9b1c1c}
 .pv-precio{display:flex;align-items:baseline;gap:8px;color:var(--granate)}
 .pv-precio b{font-family:var(--serif);font-size:3.2rem;line-height:1}
+.pv-aprox{align-self:center;padding:.2em .6em;border-radius:999px;background:var(--granate-50);color:var(--granate);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
 .pv-precio span{font-weight:600;color:var(--tinta)}
 .pv-sup{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .pv-sup span{padding:.45em .9em;border-radius:999px;background:var(--crema);border:1px solid #ecdcb7;font-size:.9rem}
@@ -188,14 +189,14 @@
  <details class="pv" id="pr-viaje">
   <summary>
    <span class="pv-ico" aria-hidden="true">✈️</span>
-   <span class="pv-sum"><b>Resumen del viaje</b><small>Itinerario, vuelos, alojamiento, qué incluye y pagos</small></span>
+   <span class="pv-sum"><b>Resumen de la peregrinación</b><small>Itinerario, vuelos, alojamiento, qué incluye y pagos</small></span>
    <span class="pv-flecha" aria-hidden="true"></span>
   </summary>
   <div class="pv-in">
 
    <div class="pv-bloque pv-dias">
     <h3 class="pv-t">Itinerario</h3>
-    <div class="pv-tabs" role="tablist" aria-label="Días del viaje">
+    <div class="pv-tabs" role="tablist" aria-label="Días de la peregrinación">
      <button type="button" role="tab" aria-selected="true" aria-controls="pv-d1" id="pv-t1"><b>Día 1</b><small>Lun 14 jun</small></button>
      <button type="button" role="tab" aria-selected="false" aria-controls="pv-d2" id="pv-t2" tabindex="-1"><b>Día 2</b><small>Mar 15 jun</small></button>
      <button type="button" role="tab" aria-selected="false" aria-controls="pv-d3" id="pv-t3" tabindex="-1"><b>Día 3</b><small>Mié 16 jun</small></button>
@@ -278,8 +279,9 @@
    </div>
 
    <div class="pv-bloque">
-    <h3 class="pv-t">Precio por persona</h3>
-    <div class="pv-precio"><b data-cuenta="780">780</b><span>€ en habitación doble</span></div>
+    <h3 class="pv-t">Precio aproximado por persona</h3>
+    <div class="pv-precio"><small class="pv-aprox">aprox.</small><b data-cuenta="780">780</b><span>€ en habitación doble</span></div>
+    <p class="pv-nota" style="margin-top:6px">Precio orientativo: el importe final puede variar ligeramente.</p>
     <div class="pv-sup">
      <span><b>+50 €</b> habitación individual</span>
      <span><b>−50 €</b> 3.ª plaza en triple</span>
