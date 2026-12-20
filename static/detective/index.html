@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El detective del Belén</title>
+<meta name="claude:search" content="Juego para niños para recorrer el Belén Monumental de Sanse buscando 17 escenas. Cada escena se marca en una lista y, al completarlas todas, aparece un aviso de enhorabuena con confeti. Estilo de pergamino ilustrado con cielo nocturno, como una gincana o caza del tesoro navideña.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sky:#13284f;--sky2:#1e3d73;--paper:light-dark(#f8ecd0,#2a2115);--paper2:light-dark(#efdcb2,#3a2d1b);--ink:light-dark(#2b1d0e,#f6ead2);--soft:light-dark(#6b5434,#d4c09a);--red:light-dark(#b3261e,#ff8a7a);--navy:#1d3566;--gold:#f2b632;--bg:light-dark(#e9d6a8,#17120b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Lilita One',Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0}
+img{display:block;max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:radial-gradient(circle at 85% 10%,#3a5a9a 0,transparent 40%),linear-gradient(180deg,var(--sky),var(--sky2));color:#fff;position:relative;overflow:hidden}
+header .in{max-width:1000px;margin:auto;padding:24px 16px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:end}
+header .star{position:absolute;color:var(--gold);font-size:14px;opacity:.85}
+.sign{background:linear-gradient(#e9c98a,#d3a862);color:var(--navy);border-radius:14px;padding:14px 18px 12px;box-shadow:0 6px 0 #9b6f32;transform:rotate(-1.5deg);margin-bottom:22px}
+.sign h1{font-size:clamp(36px,8vw,58px)}
+.sign p{margin:6px 0 0;font-weight:800;color:#5a3a12;font-size:clamp(16px,3.6vw,20px)}
+.kid{width:clamp(130px,30vw,230px);border-radius:50% 50% 0 0;align-self:end;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+</style>
+<header>
+  <span class="star" style="left:6%;top:14px">✦</span><span class="star" style="left:46%;top:8px">✧</span><span class="star" style="right:30%;top:40px">✦</span>
+  <div class="in">
+    <div class="sign">
+      <h1>El detective<br>del Belén</h1>
+      <p>¡Una misión para los ojos más despiertos!</p>
+    </div>
+    <img class="kid" src="detective.jpg" alt="Niño detective con lupa y gorra">
+  </div>
+</header>
+
+<style>
+main{max-width:1000px;margin:auto;padding:20px 16px 40px}
+.card{background:var(--paper);border-radius:18px;padding:18px 20px;box-shadow:0 2px 0 var(--paper2),0 8px 24px rgba(60,35,5,.15)}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:18px;align-items:center}
+.intro h2{color:var(--red);font-size:30px;margin-bottom:6px}
+.intro p{margin:0 0 8px}
+.intro img{border-radius:14px}
+.mission{margin-top:16px;text-align:center}
+.mission b{color:var(--red)}
+@media(max-width:600px){.intro{grid-template-columns:1fr}.intro img{max-width:220px;margin:auto}}
+</style>
+<main>
+  <section class="card intro">
+    <div>
+      <h2>¡Atención, detectives!</h2>
+      <p>En el Belén Monumental de Sanse se esconden un montón de historias, personajes y escenas sorprendentes. Algunas cuentan el nacimiento de Jesús; otras esconden pequeños detalles que solo los mejores investigadores son capaces de descubrir.</p>
+    </div>
+    <img src="nacimiento.jpg" alt="El Nacimiento: María, José y el Niño en el portal">
+  </section>
+  <section class="card mission">
+    <p style="margin:0"><b>Tu misión:</b> recorrer el Belén con los ojos bien abiertos y encontrar todas las escenas de esta lista. No vale correr ni mirar por encima. ¡Hay que observar con atención, buscar pistas y fijarse hasta en los rincones más escondidos!</p>
+  </section>
+
+<style>
+.progress{position:sticky;top:0;z-index:5;margin:18px -16px 0;padding:10px 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px)}
+.progress .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:800}
+.progress .n{font-family:'Lilita One';font-size:26px;color:var(--navy)}
+:root[data-theme=dark] .progress .n{color:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .progress .n{color:var(--gold)}}
+.bar{height:16px;border-radius:99px;background:var(--paper2);overflow:hidden;margin-top:6px;border:2px solid var(--paper2)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e9a21e,var(--gold));border-radius:99px;transition:width .4s}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:14px}
+@media(max-width:700px){.cols{grid-template-columns:1fr}}
+.list h3{background:var(--navy);color:#fff;font-size:24px;padding:10px 16px 10px 52px;border-radius:12px;margin:-4px -6px 12px;position:relative}
+.list h3::before{content:'';position:absolute;left:14px;top:50%;width:20px;height:20px;margin-top:-13px;border:4px solid #bfe3ff;border-radius:50%}
+.list h3::after{content:'';position:absolute;left:31px;top:50%;width:5px;height:12px;margin-top:6px;background:#bfe3ff;transform:rotate(-45deg);border-radius:3px}
+.item{display:flex;align-items:center;gap:12px;padding:9px 6px;min-height:48px;border-bottom:1px dashed var(--paper2);cursor:pointer;border-radius:10px;-webkit-tap-highlight-color:transparent}
+.item:last-child{border-bottom:0}
+.item:hover{background:color-mix(in srgb,var(--paper2) 45%,transparent)}
+.item input{position:absolute;opacity:0;pointer-events:none}
+.box{flex:none;width:32px;height:32px;border:3px solid var(--navy);border-radius:8px;background:light-dark(#fffaf0,#1a140c);display:grid;place-items:center;transition:transform .15s}
+.box svg{width:22px;height:22px;stroke:#2e8b3a;stroke-width:4;fill:none;stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .3s}
+.item input:checked+.box{background:#e5f5dd;border-color:#2e8b3a;transform:scale(1.08)}
+.item input:checked+.box svg{stroke-dashoffset:0}
+.item input:focus-visible+.box{outline:3px solid var(--gold);outline-offset:2px}
+.item .t{flex:1}
+.item input:checked~.t{color:var(--soft);text-decoration:line-through;text-decoration-color:#2e8b3a;text-decoration-thickness:2px}
+.item img{flex:none;width:64px;height:52px;object-fit:cover;border-radius:10px}
+:root{--navy-d:light-dark(var(--navy),#9fc0ff)}
+.box{border-color:var(--navy-d)}
+</style>
+  <div class="progress" aria-live="polite">
+    <div class="row"><span>Escenas encontradas</span><span class="n" id="count">0 / 17</span></div>
+    <div class="bar"><i id="fill"></i></div>
+  </div>
+
+  <div class="cols">
+    <section class="card list"><h3>Las grandes escenas de la Navidad</h3><div id="l1"></div></section>
+    <section class="card list"><h3>Los detalles más sorprendentes</h3><div id="l2"></div></section>
+  </div>
+
+<style>
+.final{margin-top:18px;text-align:center}
+.final p{margin:6px 0}
+.final .jesus{font-size:18px}
+.final .jesus b{color:var(--red)}
+.final h2{color:var(--red);font-size:clamp(30px,6vw,42px);margin-top:10px}
+.reset{margin-top:14px;font:800 15px Nunito,sans-serif;color:var(--soft);background:none;border:2px solid var(--paper2);border-radius:99px;padding:10px 18px;min-height:44px;cursor:pointer}
+.reset:focus-visible{outline:3px solid var(--gold)}
+</style>
+  <section class="card final">
+    <p class="jesus">Y, sobre todo, no olvides que el gran protagonista de todo este Belén es <b>Jesús</b>, que ha nacido para estar cerca de nosotros.</p>
+    <h2>¡Buena búsqueda, detective!</h2>
+    <button class="reset" id="reset" type="button">Volver a empezar</button>
+  </section>
+</main>
+
+<style>
+.modal{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:16px;background:rgba(10,20,45,.72)}
+.modal.on{display:grid;animation:fade .3s}
+.win{max-width:460px;width:100%;background:var(--paper);border-radius:22px;padding:24px 22px;text-align:center;box-shadow:0 0 0 6px var(--gold),0 20px 60px rgba(0,0,0,.4);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.win img{width:120px;margin:0 auto 6px;border-radius:50%}
+.win h2{color:var(--red);font-size:40px}
+.win h3{font-size:22px;color:var(--navy-d);margin:6px 0 10px}
+.win p{margin:8px 0}
+.win em{color:var(--soft)}
+.win button{margin-top:12px;font:400 22px 'Lilita One',sans-serif;background:var(--red);color:#fff;border:0;border-radius:99px;padding:12px 28px;min-height:48px;cursor:pointer;box-shadow:0 4px 0 #7a1712}
+.win button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:30;width:100%;height:100%}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@keyframes fade{from{opacity:0}}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="wt">
+  <div class="win">
+    <img src="trofeo.jpg" alt="">
+    <h2 id="wt">¡Prueba superada!</h2>
+    <h3>¡Has encontrado las 17 escenas!</h3>
+    <p>¡Enhorabuena! Has demostrado tener una mirada de auténtico detective belenista.</p>
+    <p><em>Pero recuerda: el mejor detective no es el que encuentra más deprisa, sino el que sabe mirar con más atención.</em></p>
+    <button id="close" type="button">¡Genial!</button>
+  </div>
+</div>
+<canvas id="fx"></canvas>
+
+<script>
+{
+const A=[
+['jose-sueno','El sueño de san José.'],
+['anunciacion','La Anunciación: el ángel Gabriel visita a María.'],
+['herodes','El castillo del rey Herodes.'],
+['posada','José y María buscando posada en Belén.'],
+['anuncio-pastores','El anuncio del nacimiento de Jesús a los pastores.'],
+['angel-pastores','El ángel que anuncia la gran noticia a los pastores.'],
+['reyes','Los tres Reyes Magos.'],
+['nacimiento','¡El nacimiento de Jesús!'],
+['egipto','La huida a Egipto.'],
+['taller','El taller de san José.'],
+['abuelos','Jesús con sus abuelos, Joaquín y Ana.']];
+const B=[
+['encierros','¡Unos pastores de encierros!'],
+['escuela','Una escuela.'],
+['senora','¡Una señora que se está cayendo!'],
+['burros','¡Dos burros peleándose!','burros.jpg'],
+['escondite','Unos niños jugando al escondite.','escondite.jpg'],
+['raton','¡Un ratón escondido!','raton.jpg']];
+const ALL=[...A,...B],KEY='detective-belen-v1';
+const tick='<svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg>';
+const row=([id,t,img])=>`<label class="item"><input type="checkbox" id="${id}"><span class="box">${tick}</span><span class="t">${t}</span>${img?`<img src="${img}" alt="">`:''}</label>`;
+document.getElementById('l1').innerHTML=A.map(row).join('');
+document.getElementById('l2').innerHTML=B.map(row).join('');
+const boxes=[...document.querySelectorAll('.item input')];
+const modal=document.getElementById('modal');
+let done=false;
+function load(){let s=[];try{s=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}return s}
+function save(){const s=boxes.filter(b=>b.checked).map(b=>b.id);try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}return s}
+function update(celebrate){
+  const n=boxes.filter(b=>b.checked).length;
+  document.getElementById('count').textContent=n+' / '+ALL.length;
+  document.getElementById('fill').style.width=(n/ALL.length*100)+'%';
+  if(n===ALL.length&&!done&&celebrate){done=true;modal.classList.add('on');document.getElementById('close').focus();confetti()}
+  if(n<ALL.length)done=false;
+}
+function start(d){
+  const s=(d&&d.checked)||load();
+  boxes.forEach(b=>b.checked=s.includes(b.id));
+  done=boxes.every(b=>b.checked);
+  update(false);
+}
+boxes.forEach(b=>b.addEventListener('change',()=>{save();update(true)}));
+document.getElementById('close').addEventListener('click',()=>modal.classList.remove('on'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('on')});
+const resetBtn=document.getElementById('reset');let armed=false;
+resetBtn.addEventListener('click',()=>{
+  if(!armed){armed=true;resetBtn.textContent='¿Seguro? Pulsa otra vez para borrar';setTimeout(()=>{armed=false;resetBtn.textContent='Volver a empezar'},3000);return}
+  armed=false;resetBtn.textContent='Volver a empezar';boxes.forEach(b=>b.checked=false);save();update(false);scrollTo({top:0,behavior:'smooth'});
+});
+window.claude?.hot?.snapshot(()=>({checked:boxes.filter(b=>b.checked).map(b=>b.id)}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const cv=document.getElementById('fx'),c=cv.getContext('2d'),dpr=devicePixelRatio||1;
+  const W=innerWidth,H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;c.scale(dpr,dpr);
+  const col=['#f2b632','#b3261e','#1d3566','#2e8b3a','#ffffff','#e9a21e'];
+  const P=Array.from({length:160},()=>({x:Math.random()*W,y:-20-Math.random()*H*.6,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,r:Math.random()*6,s:5+Math.random()*7,c:col[Math.random()*col.length|0],star:Math.random()<.25}));
+  let t0=performance.now();
+  function f(t){
+    c.clearRect(0,0,W,H);
+    for(const p of P){p.x+=p.vx;p.y+=p.vy;p.r+=.08;c.save();c.translate(p.x,p.y);c.rotate(p.r);c.fillStyle=p.c;
+      if(p.star){c.font=p.s*2.4+'px serif';c.fillText('✦',0,0)}else c.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);c.restore()}
+    if(t-t0<5000)requestAnimationFrame(f);else c.clearRect(0,0,W,H);
+  }
+  requestAnimationFrame(f);
+}
+}
+</script>
+</body>
+</html>
