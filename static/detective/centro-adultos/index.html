@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El detective del Belén · Centro parroquial</title>
+<meta name="claude:search" content="Juego catequético para niños que recorren el Belén del Centro parroquial resolviendo adivinanzas. El Belén sigue a san Juan de la Cruz en tres noches: el desierto, el pueblo y la gruta. Al encontrar cada escena se descubre su sentido, y se coleccionan tres árboles y tres pájaros hasta llegar al Niño Jesús. Estilo de pergamino con cielo nocturno, como una caza del tesoro o gincana de Navidad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:ital,wght@0,500;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sky:#101f44;--sky2:#22366e;--paper:light-dark(#f8ecd0,#2a2115);--paper2:light-dark(#ead6a8,#3c2e1b);--ink:light-dark(#2b1d0e,#f6ead2);--soft:light-dark(#6b5434,#d4c09a);--red:light-dark(#b3261e,#ff8a7a);--navy:light-dark(#1d3566,#a9c4ff);--gold:#f2b632;--green:light-dark(#2e7d32,#8fd694);--bg:light-dark(#e9d6a8,#140f09)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Lilita One',Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0}
+img{display:block;max-width:100%}
+q,blockquote{font-style:italic;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:linear-gradient(180deg,var(--sky),var(--sky2) 70%,#3b3a6e);color:#fff;position:relative;overflow:hidden}
+header .in{max-width:1000px;margin:auto;padding:22px 16px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:end;position:relative;z-index:1}
+.sign{background:linear-gradient(#ecd095,#d3a862);color:#1d3566;border-radius:14px;padding:14px 18px 12px;box-shadow:0 6px 0 #9b6f32;transform:rotate(-1.5deg);margin-bottom:24px}
+.sign h1{font-size:clamp(36px,8vw,58px)}
+.sign p{margin:6px 0 0;font-weight:800;color:#5a3a12;font-size:clamp(16px,3.6vw,20px)}
+.kid{width:clamp(120px,28vw,220px);-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent);border-radius:50% 50% 0 0}
+header svg.land{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;z-index:0}
+.stars span{position:absolute;color:#fff;opacity:.8;font-size:11px}
+.stars .big{color:var(--gold);font-size:34px;opacity:1;text-shadow:0 0 18px #f2b632}
+</style>
+<header>
+  <div class="stars" aria-hidden="true">
+    <span style="left:5%;top:12px">✦</span><span style="left:38%;top:6px">✧</span><span style="left:55%;top:30px">✦</span><span style="left:20%;top:60px">✧</span><span class="big" style="right:6%;top:10px">✦</span>
+  </div>
+  <svg class="land" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 140 Q120 95 240 130 T480 120 T720 135 T1000 110 V200 H0Z" fill="#c9995a" opacity=".55"/>
+    <path d="M0 170 Q160 140 330 165 T650 160 T1000 150 V200 H0Z" fill="#a8763d" opacity=".7"/>
+  </svg>
+  <div class="in">
+    <div class="sign">
+      <h1>El detective<br>del Belén</h1>
+      <p>Una noche con san Juan de la Cruz</p>
+    </div>
+    <img class="kid" src="../detective.jpg" alt="Niño detective con lupa">
+  </div>
+</header>
+
+<style>
+main{max-width:1000px;margin:auto;padding:20px 16px 40px}
+.card{background:var(--paper);border-radius:18px;padding:18px 20px;box-shadow:0 2px 0 var(--paper2),0 8px 24px rgba(60,35,5,.15)}
+.intro h2{color:var(--red);font-size:30px;margin-bottom:8px}
+.intro p{margin:0 0 10px}
+.intro blockquote{margin:12px 0;padding:10px 16px;border-left:5px solid var(--gold);background:color-mix(in srgb,var(--paper2) 50%,transparent);border-radius:0 12px 12px 0;white-space:pre-line}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.how div{background:color-mix(in srgb,var(--paper2) 55%,transparent);border-radius:12px;padding:10px 12px;font-size:15px}
+.how b{display:block;font-family:'Lilita One';font-weight:400;font-size:19px;color:var(--navy)}
+@media(max-width:640px){.how{grid-template-columns:1fr}}
+</style>
+<main>
+  <section class="card intro">
+    <h2>¡Atención, detectives!</h2>
+    <p>Este Belén es un camino. Empieza de noche, en el desierto, con un sueño… y termina en la cueva donde ha nacido Jesús. Para recorrerlo nos acompaña un santo poeta, <b>san Juan de la Cruz</b>, que escribió sobre un alma enamorada que sale de casa en plena noche a buscar a su Amado:</p>
+    <blockquote>«En una noche oscura,
+con ansias, en amores inflamada,
+¡oh dichosa ventura!,
+salí sin ser notada,
+estando ya mi casa sosegada».</blockquote>
+    <p><b>Tu misión:</b> resolver cada adivinanza buscando la escena en el Belén. Cuando la encuentres, pulsa la tarjeta y descubrirás qué significa.</p>
+    <div class="how">
+      <div><b>1. Lee la pista</b>Es una adivinanza: no dice el nombre de lo que buscas.</div>
+      <div><b>2. Búscala</b>Mira despacio, en los rincones más escondidos.</div>
+      <div><b>3. ¡Descúbrela!</b>Pulsa «¡Lo encontré!» y lee su secreto.</div>
+    </div>
+  </section>
+
+<style>
+.progress{position:sticky;top:0;z-index:5;margin:18px -16px 0;padding:10px 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px)}
+.progress .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:800}
+.progress .n{font-family:'Lilita One';font-size:24px;color:var(--navy)}
+.bar{height:14px;border-radius:99px;background:var(--paper2);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e9a21e,var(--gold));border-radius:99px;transition:width .4s}
+.coll{display:flex;gap:6px;align-items:center}
+.coll svg{width:26px;height:26px;opacity:.25;transition:opacity .3s,transform .3s}
+.coll svg.on{opacity:1;transform:scale(1.1)}
+.coll small{font-size:13px;color:var(--soft);margin-right:2px}
+</style>
+  <div class="progress" aria-live="polite">
+    <div class="row">
+      <span class="n" id="count">0 / 21</span>
+      <span class="coll" id="coll"></span>
+    </div>
+    <div class="bar"><i id="fill"></i></div>
+  </div>
+
+<style>
+.stage{margin-top:26px;border-radius:22px;padding:18px 16px 16px;color:#fff}
+.stage>header{background:none;overflow:visible}
+.stage .k{font-weight:800;font-size:14px;opacity:.85}
+.stage h2{font-size:clamp(28px,6vw,40px);margin:2px 0 6px}
+.stage .lead{margin:0 0 14px;max-width:62ch;opacity:.95}
+.s1{background:linear-gradient(170deg,#1a2350,#4a3d6e 55%,#a5703a)}
+.s2{background:linear-gradient(170deg,#5a1f1a,#a4421c 55%,#c98a2c)}
+.s3{background:radial-gradient(circle at 50% 0,#f7d27a 0,#c88a2e 35%,#5b3512 100%)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.clue{background:var(--paper);color:var(--ink);border-radius:16px;padding:14px 16px;box-shadow:0 4px 0 rgba(0,0,0,.18);display:flex;flex-direction:column;gap:8px}
+.clue .q{display:flex;gap:10px;align-items:flex-start}
+.clue .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--paper);display:grid;place-items:center;font-family:'Lilita One';font-size:18px}
+.clue .riddle{font-weight:700;font-size:17px}
+.clue button.find{align-self:flex-start;font:800 16px Nunito,sans-serif;background:var(--red);color:#fff;border:0;border-radius:99px;padding:10px 18px;min-height:44px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.clue button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.clue .ans{display:none}
+.clue.found .ans{display:block;animation:open .45s ease-out}
+.clue.found button.find{display:none}
+.clue.found .num{background:var(--green)}
+.clue.found .num::after{content:'✓'}
+.clue.found .num span{display:none}
+.ans h3{font-size:22px;color:var(--red);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ans h3 .tag{font:800 12px Nunito,sans-serif;color:#5a3a12;background:var(--gold);border-radius:99px;padding:3px 9px}
+.ans p{margin:6px 0 0}
+.ans blockquote{margin:8px 0 0;padding:6px 12px;border-left:4px solid var(--gold);color:var(--soft)}
+.ans .undo{margin-top:8px;font:700 13px Nunito,sans-serif;color:var(--soft);background:none;border:0;text-decoration:underline;cursor:pointer;padding:8px 0;min-height:36px}
+@keyframes open{from{opacity:0;transform:translateY(-6px)}}
+</style>
+  <section class="stage s1"><div class="k">Primera noche</div><h2>El desierto: la noche del deseo y la búsqueda</h2><p class="lead">En el desierto reina el silencio. Es la noche de los sueños y de la sed: el alma enamorada ya no puede estar quieta y sale a buscar a su Amado.</p><div class="grid" id="g1"></div></section>
+  <section class="stage s2"><div class="k">Segunda noche</div><h2>El pueblo: la noche de la purificación</h2><p class="lead">El camino nos lleva a un pueblo en fiestas. Hay ruido, música y mucha gente. ¿Seremos capaces de escuchar la voz de Dios entre tanto bullicio?</p><div class="grid" id="g2"></div></section>
+  <section class="stage s3"><div class="k">Tercera noche</div><h2>La gruta: la noche de la unión</h2><p class="lead">Por fin llegamos a la cueva de Belén. La noche se convierte en tiempo de encuentro, de intimidad y de amor.</p><div class="grid" id="g3"></div></section>
+
+<style>
+.final{margin-top:26px;text-align:center}
+.final p{margin:6px auto;max-width:60ch}
+.final h2{color:var(--red);font-size:clamp(28px,6vw,40px);margin-top:10px}
+.reset{margin-top:14px;font:800 15px Nunito,sans-serif;color:var(--soft);background:none;border:2px solid var(--paper2);border-radius:99px;padding:10px 18px;min-height:44px;cursor:pointer}
+footer{text-align:center;font-size:14px;color:var(--soft);padding:0 16px 30px}
+</style>
+  <section class="card final">
+    <p>Recuerda: el mejor detective no es el que encuentra más deprisa, sino el que sabe mirar con más atención… ¡y con el corazón!</p>
+    <h2>¡Buena búsqueda, detective!</h2>
+    <button class="reset" id="reset" type="button">Volver a empezar</button>
+  </section>
+</main>
+<footer>Belén del Centro parroquial · Parroquia San Sebastián Mártir</footer>
+
+<style>
+.modal{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:16px;background:rgba(10,20,45,.75);overflow-y:auto}
+.modal.on{display:grid;animation:fade .3s}
+.win{max-width:520px;width:100%;background:var(--paper);border-radius:22px;padding:22px 20px;text-align:center;box-shadow:0 0 0 6px var(--gold),0 20px 60px rgba(0,0,0,.4);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.win h2{color:var(--red);font-size:38px}
+.win h3{font-size:21px;color:var(--navy);margin:6px 0 10px}
+.win p{margin:8px 0}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.trio div{background:color-mix(in srgb,var(--paper2) 60%,transparent);border-radius:12px;padding:8px 4px;font-size:13px;font-weight:700;line-height:1.25}
+.trio svg{width:34px;height:34px;display:block;margin:0 auto 4px}
+.win .jesus{font-size:18px}
+.win .jesus b{color:var(--red)}
+.win .ofrece{font-weight:800;color:var(--navy)}
+.win button{margin-top:10px;font:400 22px 'Lilita One',sans-serif;background:var(--red);color:#fff;border:0;border-radius:99px;padding:12px 28px;min-height:48px;cursor:pointer;box-shadow:0 4px 0 #7a1712}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:30;width:100%;height:100%}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@keyframes fade{from{opacity:0}}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="wt">
+  <div class="win">
+    <h2 id="wt">¡Misión cumplida!</h2>
+    <h3>Has recorrido las tres noches del Belén</h3>
+    <p>Tres árboles han marcado tu camino:</p>
+    <div class="trio" id="trees"></div>
+    <p>Y como tres pájaros has volado:</p>
+    <div class="trio" id="birds"></div>
+    <p>Una noche de deseo, de purificación y de unión. El árbol de la vida ha florecido y el alma ha encontrado a su Amado.</p>
+    <p class="jesus">Ese Amado tiene un nombre y un rostro: <b>Jesús, el Niño de Belén</b>. En Él, Dios ha venido a buscarnos para que nosotros podamos encontrarle.</p>
+    <p class="ofrece">Los Magos le trajeron regalos… ¿y tú, qué puedes ofrecerle?</p>
+    <p><b>¡Venid, adorémosle!</b></p>
+    <button id="close" type="button">¡Amén!</button>
+  </div>
+</div>
+<canvas id="fx"></canvas>
+
+<script>
+{
+const ICON={
+ dry:'<svg viewBox="0 0 32 32"><path d="M16 30V14M16 18l-6-6M16 15l5-6M10 12l-3 1M21 9l1-4M16 22l5-3" stroke="#7a5230" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>',
+ cross:'<svg viewBox="0 0 32 32"><path d="M16 3v27M8 10h16" stroke="#7a3b1c" stroke-width="3.4" stroke-linecap="round"/></svg>',
+ bloom:'<svg viewBox="0 0 32 32"><path d="M16 30V16" stroke="#7a5230" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="11" r="9" fill="#5a9e3a"/><circle cx="11" cy="9" r="2.2" fill="#fff"/><circle cx="19" cy="7" r="2.2" fill="#f7a8c0"/><circle cx="20" cy="14" r="2.2" fill="#fff"/><circle cx="13" cy="15" r="2.2" fill="#f7a8c0"/></svg>',
+ eagle:'<svg viewBox="0 0 32 32"><path d="M2 12q7-1 12 5l2-3 2 3q5-6 12-5-6 3-10 9l-4 6-4-6q-4-6-10-9z" fill="#6b4a2a"/><circle cx="16" cy="12" r="2.6" fill="#fff"/></svg>',
+ lone:'<svg viewBox="0 0 32 32"><path d="M3 16q6-6 12 0 6-8 14-4-7 1-10 8-3 4-8 2-3-1-8-6z" fill="#3a5a8a"/></svg>',
+ dove:'<svg viewBox="0 0 32 32"><path d="M4 18q4-8 12-6 3-7 10-6-4 3-4 7 6 1 7 5-6-1-9 2-6 5-13 2 3-2 3-4z" fill="#fff" stroke="#9aa" stroke-width="1"/></svg>'
+};
+const C=[
+// stage, id, riddle, answer, explanation, quote, collectible
+[1,'jose-pozo','Alguien duerme y sueña junto a un agua escondida en mitad del desierto. ¿Quién es?','San José dormido junto al pozo','Todo empieza con un sueño. El desierto parece vacío, pero esconde un pozo. También dentro de ti hay una fuente escondida: Dios, que te da vida aunque a veces no le veas.','«¡Qué bien sé yo la fuente que mana y corre, aunque es de noche!»'],
+[1,'herodes','Un edificio oscuro que parece una cárcel… pero alguien ha dejado una salida secreta. ¿La encuentras?','El castillo de Herodes y su escala secreta','El alma enamorada no quiere quedarse encerrada. Busca una puerta escondida, una escalera secreta, para escapar y ponerse en camino hacia el Amado. ¿Has encontrado la escala?','«A oscuras y segura, por la secreta escala, disfrazada…»'],
+[1,'fieras','Quien de verdad ama no tiene miedo. Busca tres peligros del desierto: uno ruge, otro vuela esperando y el tercero se arrastra.','El león, el buitre y las serpientes','En el camino hacia Dios hay montañas, valles y peligros. Pero cuando amamos de verdad, nada nos detiene.','«Ni cogeré las flores, ni temeré las fieras, y pasaré los fuertes y fronteras».'],
+[1,'arbol-seco','Debería tener hojas, flores y frutos… pero se ha quedado sin vida. ¿Qué le habrá pasado?','El árbol seco','Este árbol nos recuerda el árbol del Paraíso: por el pecado, la vida se perdió. Pero no todo está perdido. Dios está cerca y el Amor está a punto de nacer. ¡Acuérdate de este árbol, que volverás a verlo!','','dry'],
+[1,'ciervo','Alguien veloz se escapa y se esconde entre las rocas. ¿Lo has visto?','El ciervo','Así describe san Juan de la Cruz al Amado: a veces Dios parece esconderse… ¡para que le busquemos con más ganas!','«¿Adónde te escondiste, Amado, y me dejaste con gemido? Como el ciervo huiste…»'],
+[1,'aguila','Mira hacia arriba: hay alguien que vuela más alto que nadie.','El águila','El alma que busca a Dios se eleva como un águila, cada vez más alta, hasta alcanzar lo que desea. Es el primero de tres pájaros que vas a encontrar.','«Volé tan alto, tan alto, que le di a la caza alcance».','eagle'],
+[2,'sanse','Este pueblo te suena mucho… ¡y está en fiestas, con toros corriendo por la calle!','¡Nuestro Sanse en fiestas, con sus encierros!','Aquí la noche ya no es silenciosa: hay música, celebraciones y mucha gente. Todas las cosas hablan de Dios, pero ¿somos capaces de escuchar su voz entre tanto ruido?','«¡Oh bosques y espesuras, plantadas por la mano del Amado… decid si por vosotros ha pasado!»'],
+[2,'mercado','Entre puestos y tenderetes se esconden tres trampas: querer tener cada vez más, buscar solo pasarlo bien y querer ser el que manda. ¿Dónde están?','Los puestos del mercado','En el mercado podemos descubrir algunas tentaciones. Para caminar hacia el Amor hay que aprender a desprenderse de lo que nos ata.',''],
+[2,'anunciacion','Una joven recibe una visita del cielo… y responde «sí». ¿Quiénes son?','La Anunciación: el ángel Gabriel y María','María no mira muchas cosas fuera: busca dentro, en su corazón. Con humildad, dice sí a lo que Dios le pide.','«Hágase en mí según tu palabra».'],
+[2,'posada','Alguien llama a las puertas buscando un sitio para dormir… y nadie le abre.','José y María buscando posada','José se contenta con la pobreza. No necesita grandes cosas: le basta con Dios.',''],
+[2,'lavanderas','Junto a una fuente, unas mujeres dejan la ropa limpia y blanca. ¿Las encuentras?','Las lavanderas','Nos recuerdan la pureza del corazón: un corazón limpio es capaz de ver a Dios.',''],
+[2,'cruz','En el centro del pueblo hay otro árbol muy especial: no tiene hojas, sino unos brazos abiertos.','El árbol de la Cruz: el Santísimo Cristo de los Remedios','Es el segundo árbol del camino. Nos recuerda que el camino hacia el Amor pasa por la entrega y el sacrificio. No hay unión con el Amado sin pasar por la Cruz.','«Esta me guiaba más cierto que la luz del mediodía…»','cross'],
+[2,'pajaro-solitario','Alguien vuela solo, libre, sin nada que lo ate. ¿Lo ves?','El pájaro solitario','Es el segundo pájaro. Vuela libre, sin ataduras. ¿Y a ti, qué te impide levantar el vuelo?','','lone'],
+[2,'pastores','Unos hombres oyen una música que viene del cielo… y salen corriendo hacia Belén.','Los pastores y el anuncio de los ángeles','La alegría llena la noche. San Juan de la Cruz habla de una música que no hace ruido y que se escucha en el silencio del corazón.','«La música callada, la soledad sonora, la cena que recrea y enamora».'],
+[2,'estrella','Una luz brilla en la noche y enseña el camino. ¿Dónde está?','La estrella de Belén','La estrella ilumina el camino a los pastores… ¡y también a nosotros, hasta el portal!',''],
+[3,'arbol-florido','Este árbol ya lo has visto antes… ¡pero ha cambiado muchísimo! ¿Lo reconoces?','El árbol florido','¡El árbol que estaba seco en el desierto ahora ha florecido! Es el tercer árbol. Allí donde parecía que todo estaba perdido, ha brotado la vida nueva.','«Debajo del manzano, allí conmigo fuiste desposada, allí te di la mano y fuiste reparada».','bloom'],
+[3,'paloma','En los huecos de la roca, entre flores, un ave ha encontrado su casa y descansa.','La paloma en su nido','Es el tercer pájaro. Ya no tiene que volar más: ha encontrado su nido junto al Amado, que le dice: «Paloma mía, en las oquedades de la roca… déjame escuchar tu voz».','','dove'],
+[3,'candil','Dentro de la cueva, alguien sostiene una pequeña luz para que todo se vea.','San José con su candil','José ilumina la gruta. Dios es como una lámpara de fuego que da luz y calor a lo más profundo de nuestro corazón.','«¡Oh lámparas de fuego, en cuyos resplandores las profundas cavernas del sentido…!»'],
+[3,'maria','Mira a la Madre con atención: su pecho está lleno de flores. ¿Para quién lo guarda?','María, con su pecho florido','El corazón de María está entero para el Niño. Así quiere Dios nuestro corazón: lleno de flores y guardado para Él.','«En mi pecho florido, que entero para él solo se guardaba, allí quedó dormido…»'],
+[3,'magos','Unos viajeros han venido desde muy lejos y traen regalos para un Rey.','Los Reyes Magos','Vienen a adorar al Niño y le ofrecen oro, incienso y mirra. ¿Y tú, qué puedes ofrecerle?',''],
+[3,'nino','El final de todo el camino. El que todos buscaban. ¿Dónde está?','¡El Niño Jesús en el pesebre!','El alma enamorada ha encontrado por fin a su Amado, su Amigo. Solo queda descansar en Él. ¡Venid, adorémosle!','«Quedeme y olvideme, el rostro recliné sobre el Amado…»']
+];
+const TAGS={dry:'Árbol 1 de 3',cross:'Árbol 2 de 3',bloom:'Árbol 3 de 3',eagle:'Pájaro 1 de 3',lone:'Pájaro 2 de 3',dove:'Pájaro 3 de 3'};
+const KEY='detective-belen-centro-v1';
+let found=new Set(),done=false;
+const card=([s,id,r,a,e,q,col],i)=>`<article class="clue" id="c-${id}">
+ <div class="q"><span class="num"><span>${i+1}</span></span><span class="riddle">${r}</span></div>
+ <button class="find" type="button" data-id="${id}">¡Lo encontré!</button>
+ <div class="ans"><h3>${col?ICON[col].replace('<svg','<svg width="30" height="30"'):''}${a}${col?`<span class="tag">${TAGS[col]}</span>`:''}</h3><p>${e}</p>${q?`<blockquote>${q}</blockquote>`:''}<button class="undo" type="button" data-id="${id}">Desmarcar</button></div>
+</article>`;
+[1,2,3].forEach(s=>{document.getElementById('g'+s).innerHTML=C.map((c,i)=>c[0]===s?card(c,i):'').join('')});
+document.getElementById('coll').innerHTML=['dry','cross','bloom'].map(k=>ICON[k].replace('<svg',`<svg data-c="${k}"`)).join('')+'<small>·</small>'+['eagle','lone','dove'].map(k=>ICON[k].replace('<svg',`<svg data-c="${k}"`)).join('');
+const trio=ks=>ks.map(([k,t])=>`<div>${ICON[k]}${t}</div>`).join('');
+document.getElementById('trees').innerHTML=trio([['dry','El árbol seco del pecado'],['cross','El árbol de la Cruz'],['bloom','El árbol florido de la vida nueva']]);
+document.getElementById('birds').innerHTML=trio([['eagle','El águila que se eleva'],['lone','El pájaro solitario y libre'],['dove','La paloma en su nido']]);
+const modal=document.getElementById('modal');
+function save(){try{localStorage.setItem(KEY,JSON.stringify([...found]))}catch(e){}}
+function render(celebrate){
+  C.forEach(c=>document.getElementById('c-'+c[1]).classList.toggle('found',found.has(c[1])));
+  const n=found.size;
+  document.getElementById('count').textContent=n+' / '+C.length+' pistas';
+  document.getElementById('fill').style.width=(n/C.length*100)+'%';
+  C.forEach(c=>{if(c[6])document.querySelector(`#coll [data-c="${c[6]}"]`).classList.toggle('on',found.has(c[1]))});
+  if(n===C.length&&!done&&celebrate){done=true;modal.classList.add('on');document.getElementById('close').focus();confetti()}
+  if(n<C.length)done=false;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-id]');if(!b)return;
+  const id=b.dataset.id;
+  if(b.classList.contains('find'))found.add(id);else found.delete(id);
+  save();render(true);
+});
+function start(d){
+  let s=d&&d.found;
+  if(!s){try{s=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){s=[]}}
+  found=new Set(s.filter(id=>C.some(c=>c[1]===id)));
+  done=found.size===C.length;render(false);
+}
+document.getElementById('close').addEventListener('click',()=>modal.classList.remove('on'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('on')});
+const rb=document.getElementById('reset');let armed=false;
+rb.addEventListener('click',()=>{
+  if(!armed){armed=true;rb.textContent='¿Seguro? Pulsa otra vez para borrar';setTimeout(()=>{armed=false;rb.textContent='Volver a empezar'},3000);return}
+  armed=false;rb.textContent='Volver a empezar';found.clear();save();render(false);scrollTo({top:0,behavior:'smooth'});
+});
+window.claude?.hot?.snapshot(()=>({found:[...found]}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const cv=document.getElementById('fx'),c=cv.getContext('2d'),dpr=devicePixelRatio||1,W=innerWidth,H=innerHeight;
+  cv.width=W*dpr;cv.height=H*dpr;c.setTransform(dpr,0,0,dpr,0,0);
+  const col=['#f2b632','#b3261e','#1d3566','#2e7d32','#ffffff','#f7a8c0'];
+  const P=Array.from({length:170},()=>({x:Math.random()*W,y:-20-Math.random()*H*.6,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,r:Math.random()*6,s:5+Math.random()*7,c:col[Math.random()*col.length|0],star:Math.random()<.3}));
+  const t0=performance.now();
+  function f(t){c.clearRect(0,0,W,H);
+    for(const p of P){p.x+=p.vx;p.y+=p.vy;p.r+=.08;c.save();c.translate(p.x,p.y);c.rotate(p.r);c.fillStyle=p.c;
+      if(p.star){c.font=p.s*2.4+'px serif';c.fillText('✦',0,0)}else c.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);c.restore()}
+    if(t-t0<5500)requestAnimationFrame(f);else c.clearRect(0,0,W,H)}
+  requestAnimationFrame(f);
+}
+}
+</script>
+</body>
+</html>
