@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pantalla de la entrada · Parroquia San Sebastián Mártir</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<style>
+/* Lienzo vertical de 1080×1920. El script lo gira y lo ajusta al tamaño de la tele. */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;cursor:none}
+#lienzo{position:absolute;left:50%;top:50%;width:1080px;height:1920px;margin:-960px 0 0 -540px;overflow:hidden;
+  background:#faf8f6;color:#1d1a1a;font-family:Roboto,"Helvetica Neue",Arial,sans-serif}
+.serif,h1,h2,.hora,.reloj{font-family:"Noto Serif","Iowan Old Style",Palatino,Georgia,serif}
+.cab{position:absolute;left:0;top:0;width:1080px;height:200px;padding:0 64px;background:#7a0006;color:#fff;display:flex;align-items:center;z-index:3}
+.cab .logo{width:128px;height:128px;border-radius:50%;background:#fff;flex:none}
+.cab .nombre{flex:1;margin-left:30px;font-size:42px;line-height:1.15;font-weight:600}
+.cab .cuando{text-align:right;flex:none}
+.reloj{font-size:80px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+.fecha{font-size:30px;margin-top:10px;opacity:.9}
+.lam{position:absolute;left:0;top:200px;width:1080px;height:1720px;opacity:0;transition:opacity .8s;background:#faf8f6}
+.lam.on{opacity:1;z-index:2}
+.pad{padding:80px 64px 64px;height:100%;display:flex;flex-direction:column}
+.ante{font-size:38px;color:#7a0006;font-weight:500}
+h1{font-size:128px;line-height:1.02;font-weight:600;letter-spacing:-.02em;color:#7a0006;margin-top:6px}
+h1.medio{font-size:92px;line-height:1.08}
+h2{font-size:50px;line-height:1.15;font-weight:600}
+/* agenda */
+.actos{margin-top:48px;flex:1}
+.acto{display:flex;padding:32px 0;border-top:3px solid #e3dad5}
+.acto .d{width:170px;flex:none;color:#7a0006}
+.acto .d b{display:block;font-size:104px;line-height:.9;font-weight:600}
+.acto .d span{font-size:36px}
+.acto .t{flex:1}
+.acto p{font-size:38px;line-height:1.35;margin-top:10px;color:#433c3c}
+/* horario */
+.turno{margin-top:64px;border-top:3px solid #e3dad5;padding-top:36px}
+.turno h2{font-size:54px}
+.horas{display:flex;flex-wrap:wrap;margin-top:12px}
+.hora{width:50%;font-size:148px;line-height:1.22;font-weight:600;color:#7a0006;font-variant-numeric:tabular-nums}
+.nota{margin-top:auto;background:#7a0006;color:#fff;font-size:42px;line-height:1.35;padding:40px 44px;border-radius:20px}
+/* lista */
+.bloque{margin-top:52px;border-top:3px solid #e3dad5;padding-top:32px}
+.lin{display:flex;justify-content:space-between;font-size:54px;line-height:1.3;margin-top:20px}
+.bloque h2{font-size:56px}
+.lin b{color:#7a0006;font-weight:600;font-variant-numeric:tabular-nums}
+/* aviso */
+.aviso{color:#fff;height:100%;display:flex;flex-direction:column}
+.aviso .img{width:1080px;height:583px;flex:none;object-fit:cover;display:block}
+.aviso .cu{flex:1;padding:44px 64px 72px;display:flex;flex-direction:column}
+.aviso h1{color:#fff;font-size:104px;margin:0}
+.aviso p{font-size:62px;line-height:1.35;margin-top:36px}
+.qr{margin-top:auto;display:flex;align-items:center}
+.qr img{width:330px;height:330px;border-radius:20px;background:#fff;flex:none}
+.qr span{font-size:54px;line-height:1.2;font-weight:600;margin-left:44px}
+/* foto (con cabecera o a pantalla completa) */
+.l-foto,.entera{background:#000;overflow:hidden}
+.l-foto .fondo,.entera .fondo{position:absolute;left:-60px;top:-60px;width:1200px;height:2040px;object-fit:cover;filter:blur(40px) brightness(.6)}
+.l-foto .cont,.entera .cont{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain}
+.entera{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:5}
+.entera iframe{width:1080px;height:1920px;border:0;background:#fff}
+</style>
+</head>
+<body>
+<div id="lienzo">
+  <div class="cab">
+    <img class="logo" src="/img/logo-512.png" alt="">
+    <div class="nombre serif">Parroquia<br>San Sebastián Mártir</div>
+    <div class="cuando"><div class="reloj" id="reloj"></div><div class="fecha" id="fecha"></div></div>
+  </div>
+  <div id="laminas"></div>
+  <div id="todo"></div>
+</div>
+<script>
+/* Tablón de la entrada. El contenido está en pantalla.json: la página lo vuelve a leer
+   cada 2 minutos, así que basta con cambiar ese archivo (no hay que tocar la tele). */
+(function(){
+  "use strict";
+  var DATOS="/pantalla/pantalla.json", CADA=120000;
+  var q=location.search, prueba=(q.match(/[?&]ahora=([^&]+)/)||[])[1], giroUrl=(q.match(/[?&]giro=(\w+)/)||[])[1];
+  var lienzo=document.getElementById("lienzo"), zona=document.getElementById("laminas"), todo=document.getElementById("todo");
+  var datos=null, texto="", firma="", lista=[], i=-1, reloj=null, cargada=Date.now();
+
+  function ahora(){return prueba?new Date(decodeURIComponent(prueba)):new Date();}
+  function vigente(x){
+    var n=ahora();
+    return !(x.desde&&n<new Date(x.desde))&&!(x.hasta&&n>=new Date(x.hasta));
+  }
+  function temporada(){var m=ahora().getMonth()+1;return m===7||m===8?"verano":"invierno";}
+  function e(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+
+  /* La tele es apaisada para el Stick: se gira el lienzo. Si la pantalla ya es vertical, no. */
+  function ajustar(){
+    var w=window.innerWidth,h=window.innerHeight,g=giroUrl||(datos&&datos.giro)||"derecha",r=0;
+    if(w>h&&g!=="no")r=g==="izquierda"?-90:90;
+    var s=r?Math.min(w/1920,h/1080):Math.min(w/1080,h/1920);
+    lienzo.style.transform="rotate("+r+"deg) scale("+s+")";
+  }
+  function hora(){
+    var n=ahora(),m=n.getMinutes();
+    document.getElementById("reloj").textContent=n.getHours()+":"+(m<10?"0":"")+m;
+    var D=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"],M=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+    document.getElementById("fecha").textContent=D[n.getDay()]+", "+n.getDate()+" de "+M[n.getMonth()];
+  }
+  function titulos(l,c){return '<div class="ante">'+e(l.antetitulo)+'</div><h1 class="'+(c||"")+'">'+e(l.titulo)+"</h1>";}
+  function foto(src){return '<img class="fondo" src="'+e(src)+'" alt=""><img class="cont" src="'+e(src)+'" alt="">';}
+  // de las notas de una lámina se muestra la primera que esté vigente
+  function nota(l){var n=(l.notas||[]).filter(vigente)[0];return n?'<div class="nota">'+e(n.texto)+"</div>":"";}
+  var pinta={
+    agenda:function(l){
+      var a=(l.actos||[]).filter(vigente).slice(0,5);
+      if(!a.length)return "";
+      return '<div class="pad">'+titulos(l)+'<div class="actos">'+a.map(function(x){
+        return '<div class="acto"><div class="d serif"><b>'+e(x.dia)+"</b><span>"+e(x.mes)+'</span></div><div class="t"><h2>'+e(x.titulo)+"</h2><p>"+e(x.texto)+"</p></div></div>";}).join("")+"</div></div>";
+    },
+    horario:function(l){
+      return '<div class="pad">'+titulos(l)+(l[temporada()]||l.invierno||[]).map(function(t){
+        return '<div class="turno"><h2>'+e(t.dia)+'</h2><div class="horas">'+t.horas.map(function(h){return '<div class="hora">'+e(h)+"</div>";}).join("")+"</div></div>";}).join("")+
+        nota(l)+"</div>";
+    },
+    lista:function(l){
+      return '<div class="pad">'+titulos(l,"medio")+l.bloques.filter(function(b){return !b.temporada||b.temporada===temporada();}).map(function(b){
+        return '<div class="bloque"><h2>'+e(b.titulo)+"</h2>"+b.lineas.map(function(x){return '<div class="lin"><span>'+e(x[0])+"</span><b>"+e(x[1])+"</b></div>";}).join("")+"</div>";}).join("")+nota(l)+"</div>";
+    },
+    aviso:function(l){
+      return '<div class="aviso" style="background:'+e(l.color||"#7a0006")+'">'+(l.imagen?'<img class="img" src="'+e(l.imagen)+'" alt="">':"")+
+        '<div class="cu"><h1>'+e(l.titulo)+"</h1><p>"+e(l.texto)+"</p>"+(l.qr?'<div class="qr"><img src="'+e(l.qr)+'" alt=""><span>'+e(l.qrtexto)+"</span></div>":"")+"</div></div>";
+    },
+    foto:function(l){return foto(l.imagen);}
+  };
+
+  function montar(){
+    if(!datos)return;
+    ajustar();
+    var fija="";
+    if(datos.modo==="foto"&&datos.foto&&datos.foto.imagen&&vigente(datos.foto))fija='<div class="entera">'+foto(datos.foto.imagen)+"</div>";
+    if(datos.modo==="web"&&datos.web)fija='<div class="entera"><iframe src="'+e(datos.web)+'"></iframe></div>';
+    var htmls=fija?[]:(datos.laminas||[]).filter(vigente).map(function(l){
+      return {t:l.tipo,s:l.segundos||datos.segundos||14,h:pinta[l.tipo]?pinta[l.tipo](l):""};}).filter(function(x){return x.h;});
+    var f=fija+JSON.stringify(htmls);
+    if(f===firma)return;              // nada ha cambiado: no se interrumpe
+    firma=f; clearTimeout(reloj);
+    todo.innerHTML=fija;
+    zona.innerHTML=htmls.map(function(x){return '<section class="lam l-'+x.t+'">'+x.h+"</section>";}).join("");
+    lista=htmls; i=-1; if(lista.length)pasar();
+  }
+  function pasar(){
+    clearTimeout(reloj);
+    var s=zona.children; if(!s.length)return;
+    if(i>=0&&s[i])s[i].classList.remove("on");
+    i=(i+1)%s.length; s[i].classList.add("on");
+    if(s.length>1)reloj=setTimeout(pasar,lista[i].s*1000);
+  }
+  function usar(t){try{datos=JSON.parse(t);texto=t;return true;}catch(x){return false;}}
+  function leer(){
+    var x=new XMLHttpRequest();
+    x.open("GET",DATOS+"?t="+Date.now()); x.timeout=20000;
+    x.onload=function(){
+      if(x.status===200&&usar(x.responseText)){
+        try{localStorage.setItem("pantalla",x.responseText);}catch(z){}
+        montar();
+        // con conexión, una recarga completa cada madrugada para coger cambios de diseño
+        if(new Date().getHours()===4&&Date.now()-cargada>7200000)location.reload();
+      }
+    };
+    x.send();                          // sin conexión se queda lo último que hubiera
+  }
+  try{var g=localStorage.getItem("pantalla");if(g&&usar(g))montar();}catch(z){}
+  ajustar(); hora(); leer();
+  window.addEventListener("resize",ajustar);
+  setInterval(hora,1000); setInterval(leer,CADA); setInterval(montar,30000);
+  window.__pasar=pasar;
+})();
+</script>
+</body>
+</html>

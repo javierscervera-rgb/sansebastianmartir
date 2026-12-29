@@ -1,0 +1,67 @@
+{
+  "giro": "derecha",
+  "modo": "tablon",
+  "segundos": 14,
+  "foto": { "imagen": "", "hasta": "" },
+  "web": "",
+  "laminas": [
+    {
+      "tipo": "agenda",
+      "hasta": "2027-01-06T21:00",
+      "antetitulo": "Próximas celebraciones",
+      "titulo": "Navidad",
+      "segundos": 20,
+      "actos": [
+        { "hasta": "2026-12-31T21:00", "dia": "31", "mes": "Dic", "titulo": "Nochevieja", "texto": "Misas a las 9:00 y 19:30 (víspera). No hay Adoración Eucarística." },
+        { "hasta": "2027-01-01T01:30", "dia": "31", "mes": "Dic", "titulo": "Adoración de Año Nuevo", "texto": "Adoración y alabanza a las 0:30, la noche del 31." },
+        { "hasta": "2027-01-01T21:30", "dia": "1", "mes": "Ene", "titulo": "Santa María, Madre de Dios", "texto": "Misas a las 11:00, 12:30 y 19:30. No hay Misa de 9:30. Adoración de Navidad a las 20:30." },
+        { "hasta": "2027-01-05T20:30", "dia": "5", "mes": "Ene", "titulo": "Víspera de la Epifanía", "texto": "Misa de vísperas a las 19:30." },
+        { "hasta": "2027-01-06T21:00", "dia": "6", "mes": "Ene", "titulo": "Epifanía del Señor", "texto": "Misas a las 9:30, 11:00, 12:30 y 19:30." }
+      ]
+    },
+    {
+      "tipo": "horario",
+      "antetitulo": "Horario habitual",
+      "titulo": "Santa Misa",
+      "invierno": [
+        { "dia": "Lunes a sábado", "horas": ["9:00", "19:30"] },
+        { "dia": "Domingos y festivos", "horas": ["9:30", "11:00", "12:30", "19:30"] }
+      ],
+      "verano": [
+        { "dia": "Lunes a sábado", "horas": ["9:00", "20:00"] },
+        { "dia": "Domingos y festivos", "horas": ["9:30", "11:00", "20:00"] }
+      ],
+      "notas": [
+        { "hasta": "2027-01-01T21:00", "texto": "El 1 de enero no hay Misa de 9:30. Confesiones antes y durante las misas." },
+        { "texto": "Confesiones antes y durante las misas, y siempre que se solicite." }
+      ]
+    },
+    {
+      "tipo": "lista",
+      "antetitulo": "Ven a rezar",
+      "titulo": "Adoración y despacho",
+      "bloques": [
+        { "titulo": "Adoración cantada y meditada", "lineas": [["Jueves", "20:00 – 21:15"]] },
+        { "titulo": "Exposición del Santísimo", "lineas": [["Jueves", "17:00 – 19:30"], ["Domingo", "18:30 – 19:30"]] },
+        { "titulo": "Despacho parroquial", "temporada": "invierno", "lineas": [["Lunes y jueves", "10:15 – 12:00"], ["Martes y viernes", "10:15 – 12:00"], ["", "17:00 – 19:00"]] },
+        { "titulo": "Despacho parroquial", "temporada": "verano", "lineas": [["Martes y viernes", "10:15 – 12:00"], ["", "18:00 – 19:30"]] }
+      ],
+      "notas": [ { "hasta": "2026-12-31T21:30", "texto": "El jueves 31 de diciembre no hay Adoración Eucarística." } ]
+    },
+    {
+      "tipo": "aviso",
+      "hasta": "2027-01-12T21:00",
+      "color": "#fe0000",
+      "imagen": "/pantalla/fotos/alpha.jpg",
+      "titulo": "¿Y si te haces grandes preguntas?",
+      "texto": "Curso Alpha. Comienza el martes 12 de enero a las 21:00.",
+      "qr": "/pantalla/qr-alpha.svg",
+      "qrtexto": "Apúntate con el móvil"
+    },
+    {
+      "tipo": "foto",
+      "hasta": "2027-06-14T00:00",
+      "imagen": "/peregrinacion-roma/cartel.jpg"
+    }
+  ]
+}

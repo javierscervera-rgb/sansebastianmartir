@@ -12,6 +12,7 @@ Web estática de [sansebastianmartir.es](https://www.sansebastianmartir.es), mig
 | `content/pages/*.json` | El contenido de cada página importado de la web antigua (HTML en el campo `html`) |
 | `assets/media/` | Imágenes y documentos descargados de la web antigua |
 | `static/` | CSS, JS, favicon |
+| `static/pantalla/` | Tablón vertical de la tele de la entrada (`/pantalla`, oculta). El contenido se cambia en `pantalla.json`; las fotos van en `fotos/` |
 | `tools/build.py` | Genera la web en `_site/` |
 | `templates/extra/` | Páginas ocultas hechas a mano (p. ej. `/nuevos-vecinos`) |
 | `apps-script/` | Scripts de Google Sheets (ver `apps-script/LEEME.md`) |
