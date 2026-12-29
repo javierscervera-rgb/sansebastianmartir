@@ -34,6 +34,19 @@ h2{font-size:50px;line-height:1.15;font-weight:600}
 .acto .d span{font-size:36px}
 .acto .t{flex:1}
 .acto p{font-size:38px;line-height:1.35;margin-top:10px;color:#433c3c}
+/* pie de la agenda: banner + QR */
+.conpie .actos{margin-top:32px}
+.conpie .acto{padding:24px 0}
+.conpie.pad{padding-top:56px;padding-bottom:48px}
+.pie{display:flex;height:290px;flex:none}
+.pie .ban{flex:1;position:relative;border-radius:20px;overflow:hidden;background:#7a0006;color:#fff;display:flex}
+.pie .ban img{width:270px;height:290px;object-fit:cover;flex:none}
+.pie .ban div{flex:1;padding:0 28px;align-self:center}
+.pie .ban h2{font-size:52px;line-height:1.08}
+.pie .ban p{font-size:34px;line-height:1.25;margin-top:14px}
+.pie .web{width:236px;margin-left:28px;flex:none;text-align:center}
+.pie .web img{width:236px;height:236px;display:block;border-radius:16px;background:#fff}
+.pie .web span{display:block;font-size:27px;line-height:1.2;font-weight:600;color:#7a0006;margin-top:16px;white-space:nowrap}
 /* horario */
 .turno{margin-top:64px;border-top:3px solid #e3dad5;padding-top:36px}
 .turno h2{font-size:54px}
@@ -77,7 +90,7 @@ h2{font-size:50px;line-height:1.15;font-weight:600}
    cada 2 minutos, así que basta con cambiar ese archivo (no hay que tocar la tele). */
 (function(){
   "use strict";
-  var DATOS="/pantalla/pantalla.json", CADA=120000;
+  var DATOS="/pantalla/pantalla.json", CADA=120000, DISENO=2;   // si cambias este archivo, sube DISENO y "diseno" en pantalla.json
   var q=location.search, prueba=(q.match(/[?&]ahora=([^&]+)/)||[])[1], giroUrl=(q.match(/[?&]giro=(\w+)/)||[])[1];
   var lienzo=document.getElementById("lienzo"), zona=document.getElementById("laminas"), todo=document.getElementById("todo");
   var datos=null, texto="", firma="", lista=[], i=-1, reloj=null, cargada=Date.now();
@@ -111,8 +124,9 @@ h2{font-size:50px;line-height:1.15;font-weight:600}
     agenda:function(l){
       var a=(l.actos||[]).filter(vigente).slice(0,5);
       if(!a.length)return "";
-      return '<div class="pad">'+titulos(l)+'<div class="actos">'+a.map(function(x){
-        return '<div class="acto"><div class="d serif"><b>'+e(x.dia)+"</b><span>"+e(x.mes)+'</span></div><div class="t"><h2>'+e(x.titulo)+"</h2><p>"+e(x.texto)+"</p></div></div>";}).join("")+"</div></div>";
+      var p=l.pie&&vigente(l.pie)?l.pie:null;
+      return '<div class="pad'+(p?" conpie":"")+'">'+titulos(l)+'<div class="actos">'+a.map(function(x){
+        return '<div class="acto"><div class="d serif"><b>'+e(x.dia)+"</b><span>"+e(x.mes)+'</span></div><div class="t"><h2>'+e(x.titulo)+"</h2><p>"+e(x.texto)+"</p></div></div>";}).join("")+"</div>"+(p?'<div class="pie"><div class="ban"><img src="'+e(p.imagen)+'" alt=""><div><h2>'+e(p.titulo)+"</h2><p>"+e(p.texto)+'</p></div></div><div class="web"><img src="'+e(p.qr)+'" alt=""><span>'+e(p.qrtexto)+"</span></div></div>":"")+"</div>";
     },
     horario:function(l){
       return '<div class="pad">'+titulos(l)+(l[temporada()]||l.invierno||[]).map(function(t){
@@ -160,6 +174,8 @@ h2{font-size:50px;line-height:1.15;font-weight:600}
       if(x.status===200&&usar(x.responseText)){
         try{localStorage.setItem("pantalla",x.responseText);}catch(z){}
         montar();
+        // diseño nuevo publicado: se recarga la página (como mucho cada 5 minutos)
+        if(datos.diseno&&datos.diseno!==DISENO&&Date.now()-cargada>300000)location.reload();
         // con conexión, una recarga completa cada madrugada para coger cambios de diseño
         if(new Date().getHours()===4&&Date.now()-cargada>7200000)location.reload();
       }
