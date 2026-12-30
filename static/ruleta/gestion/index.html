@@ -96,6 +96,40 @@ td input:focus,td select:focus,td textarea:focus{border-color:var(--gold)}
 }
 </style>
   <div id="app" hidden>
+<style>
+.orden{margin-bottom:16px;padding:0;overflow:hidden}
+.orden summary{cursor:pointer;padding:16px 22px;font:400 22px/1.1 Rye,Georgia,serif;list-style:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.orden summary::-webkit-details-marker{display:none}
+.orden summary small{font:700 14px/1.3 Nunito,sans-serif;color:var(--muted)}
+.obody{padding:0 22px 20px}
+.sw{display:flex;align-items:center;gap:10px;font-weight:800;margin:4px 0 6px;cursor:pointer}
+.sw input{width:22px;height:22px;accent-color:#b3122a}
+.onote{margin:0 0 12px;color:var(--muted);font-size:14px}
+.olist{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px;counter-reset:o}
+.olist li{display:grid;grid-template-columns:2.2em 40px minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 8px;border:2px solid var(--line);border-radius:12px;background:var(--soft)}
+.olist .pos{font-weight:900;color:#b3122a;text-align:right}
+.olist .mini{width:40px;height:40px;border-radius:50%;overflow:hidden;border:2px solid var(--gold)}
+.olist .mini img,.olist .mini svg{width:100%;height:100%;object-fit:cover;display:block}
+.olist .nm{font-weight:800;overflow-wrap:anywhere}.olist .nm small{color:var(--muted);font-weight:600}
+.obts{display:flex;gap:4px}
+.obts button{width:40px;height:40px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:inherit;font-weight:900;font-size:16px}
+.obts button:disabled{opacity:.35}
+.oadd{display:flex;gap:8px;flex-wrap:wrap}
+.oadd select{flex:1 1 220px;font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:inherit}
+.oadd button{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:inherit;font-weight:800}
+.oadd .pri{background:var(--gold);border-color:var(--gold);color:#4a0410}
+.oempty{color:var(--muted);margin:0 0 12px}
+</style>
+    <details class="panel orden" id="ordenBox">
+      <summary>Orden de salida <small id="oresumen"></small></summary>
+      <div class="obody">
+        <label class="sw"><input type="checkbox" id="oact"> Usar este orden en la ruleta</label>
+        <p class="onote">La ruleta sigue girando igual, pero se para en el primero de esta lista que no haya salido todavía. Cuando se acaba la lista, vuelve a salir al azar. Los cambios valen al momento, aunque la ruleta esté abierta en otro aparato.</p>
+        <ol class="olist" id="olist"></ol>
+        <p class="oempty" id="oempty">Todavía no hay nadie en la lista.</p>
+        <div class="oadd"><select id="osel" aria-label="Persona para añadir"></select><button class="pri" id="oaddb">Añadir</button><button id="otodos">Añadir todos los que faltan</button><button id="ovaciar">Vaciar</button></div>
+      </div>
+    </details>
     <div class="tabla">
       <table>
         <thead><tr id="cab"></tr></thead>
@@ -163,7 +197,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const est=t=>{$('estado').textContent=t};
 let clave='';try{clave=sessionStorage.getItem('ruleta-clave')||''}catch(e){}
-const abiertos=new Set();
+const abiertos=new Set(),ORD={activo:false,orden:[]};
 let P=[],ET=['Título','Autor','Letra o texto','Duración','Notas'];
 
 function api(o){o.clave=clave;return fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(r=>r.json())}
@@ -177,7 +211,8 @@ async function entrar(){
     try{sessionStorage.setItem('ruleta-clave',clave)}catch(e){}
     P=(j.personas||[]).map(p=>({n:+p.n,nombre:p.nombre||'',cara:okCara(p.cara),audio:!!p.audio,tipo:p.tipo||'',campos:[p.campo2,p.campo3,p.campo4,p.campo5,p.campo6].map(x=>x||'')}));
     if(Array.isArray(j.etiquetas)&&j.etiquetas.length===5)ET=j.etiquetas;
-    pintar();mostrar('app');est('Todo guardado.');
+    if(j.orden){ORD.activo=!!j.orden.activo;ORD.orden=(j.orden.orden||[]).map(Number)}
+    pintar();pintarOrden();mostrar('app');est('Todo guardado.');
   }catch(e){est('No se puede conectar con la hoja. Revisa la conexión y recarga.');mostrar('login')}
 }
 
@@ -198,7 +233,7 @@ function pintar(){
 function crece(t){t.style.height='auto';t.style.height=Math.max(42,t.scrollHeight+4)+'px'}
 
 const pend={},enCurso={};
-function programar(p,ms){clearTimeout(pend[p.n]);$('d'+p.n).textContent='Sin guardar…';pend[p.n]=setTimeout(()=>guardar(p),ms)}
+function programar(p,ms){if(ORD.orden.includes(p.n))pintarOrden();clearTimeout(pend[p.n]);$('d'+p.n).textContent='Sin guardar…';pend[p.n]=setTimeout(()=>guardar(p),ms)}
 async function guardar(p){
   if(enCurso[p.n]){programar(p,600);return}
   enCurso[p.n]=true;est('Guardando…');$('d'+p.n).textContent='Guardando…';
@@ -264,6 +299,34 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('crop').hidden)c
 $('filas').addEventListener('click',e=>{const b=e.target.closest('[data-tg]');if(!b)return;const n=+b.dataset.tg,tr=b.closest('tr');
   if(abiertos.has(n))abiertos.delete(n);else abiertos.add(n);const o=abiertos.has(n);tr.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?'Ocultar datos ▴':'Ver más datos ▾';
   if(o)tr.querySelectorAll('textarea').forEach(crece)});
+
+/* ---- orden de salida ---- */
+const nomDe=n=>{const p=P[n-1];return p&&p.nombre.trim()?p.nombre.trim():'Nº '+n};
+const mini=p=>p&&p.cara?`<img src="${esc(src(p.cara))}" alt="">`:`<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#f5b700"/><text x="20" y="26" text-anchor="middle" font-size="15" font-weight="900" fill="#7a0518">${esc(String(p?p.n:''))}</text></svg>`;
+function pintarOrden(){
+  const L=ORD.orden;$('oact').checked=ORD.activo;
+  $('oresumen').textContent=(ORD.activo?'Activado':'Desactivado')+' · '+L.length+(L.length===1?' persona':' personas');
+  $('olist').innerHTML=L.map((n,i)=>`<li><span class="pos">${i+1}</span><span class="mini">${mini(P[n-1])}</span><span class="nm">${esc(nomDe(n))} <small>· Nº ${n}</small></span>
+    <span class="obts"><button data-ou="${i}" ${i?'':'disabled'} aria-label="Subir a ${esc(nomDe(n))}">↑</button><button data-od="${i}" ${i<L.length-1?'':'disabled'} aria-label="Bajar a ${esc(nomDe(n))}">↓</button><button data-ox="${i}" aria-label="Quitar a ${esc(nomDe(n))}">✕</button></span></li>`).join('');
+  $('oempty').hidden=L.length>0;
+  const fuera=P.filter(p=>!L.includes(p.n));
+  $('osel').innerHTML=fuera.length?fuera.map(p=>`<option value="${p.n}">${p.n} · ${esc(nomDe(p.n))}</option>`).join(''):'<option value="">Ya están todos</option>';
+  $('oaddb').disabled=$('otodos').disabled=!fuera.length;
+}
+let otm=0;
+function guardaOrden(){pintarOrden();clearTimeout(otm);est('Guardando el orden…');otm=setTimeout(async()=>{
+  try{const j=await api({op:'orden',orden:ORD.orden,activo:ORD.activo});est(j.ok?'Orden guardado.':(j.error||'No se ha podido guardar el orden'))}
+  catch(e){est('No se ha podido guardar el orden. Revisa la conexión.')}},500)}
+$('olist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const L=ORD.orden;
+  if(b.dataset.ou){const i=+b.dataset.ou;[L[i-1],L[i]]=[L[i],L[i-1]]}
+  else if(b.dataset.od){const i=+b.dataset.od;[L[i+1],L[i]]=[L[i],L[i+1]]}
+  else if(b.dataset.ox){L.splice(+b.dataset.ox,1)}
+  guardaOrden();const f=$('olist').querySelector(`[data-${b.dataset.ou?'ou':b.dataset.od?'od':'ox'}="${b.dataset.ou?+b.dataset.ou-1:b.dataset.od?+b.dataset.od+1:Math.max(0,+b.dataset.ox-1)}"]`);if(f&&!f.disabled)f.focus()});
+$('oaddb').addEventListener('click',()=>{const n=+$('osel').value;if(n&&!ORD.orden.includes(n)){ORD.orden.push(n);guardaOrden();$('osel').focus()}});
+$('otodos').addEventListener('click',()=>{P.forEach(p=>{if(!ORD.orden.includes(p.n))ORD.orden.push(p.n)});guardaOrden()});
+$('ovaciar').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='¿Seguro? Pulsa otra vez';setTimeout(()=>{b.dataset.ok='';b.textContent='Vaciar'},4000);return}
+  b.dataset.ok='';b.textContent='Vaciar';ORD.orden=[];guardaOrden()});
+$('oact').addEventListener('change',e=>{ORD.activo=e.target.checked;guardaOrden()});
 
 /* ---- audios ---- */
 let sonando=null;

@@ -189,11 +189,20 @@ function aguja(now){
   requestAnimationFrame(aguja);
 }
 requestAnimationFrame(aguja);
-function girar(){
+/* ---- orden de salida: si en la gestión está activado, sale el primero de la lista que quede ---- */
+async function elegir(L){
+  const ep=window.RULETA_ENDPOINT||'';
+  if(ep){try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),3500);
+    const j=await fetch(ep+'?op=orden',{cache:'no-store',signal:ctl.signal}).then(r=>r.json());clearTimeout(t);
+    if(j&&j.ok&&j.orden&&j.orden.activo)for(const n of j.orden.orden){const p=L.find(x=>x.n===Number(n));if(p)return p}}catch(e){}}
+  return L[Math.floor(Math.random()*L.length)];
+}
+async function girar(){
   const L=restantes();if(!L.length)return;
   try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){}
-  const p=L[Math.floor(Math.random()*L.length)],i=p.n-1;
-  pendiente=p.n;fase='spinning';ui();
+  fase='spinning';ui();
+  const p=await elegir(L),i=p.n-1;
+  pendiente=p.n;
   const T=Math.PI*2,base=-(i+.5)*SEG-W_PEG*(.25+Math.random()*.5);
   const delta=(((base-rot)%T)+T)%T,from=rot,to=rot+T*(5+Math.floor(Math.random()*2))+delta;
   const dur=matchMedia('(prefers-reduced-motion: reduce)').matches?600:6000,t0=performance.now();

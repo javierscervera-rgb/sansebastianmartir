@@ -133,6 +133,17 @@ function borraAudio_(n) {
   hoja_().getRange(n + 1, COL_AUDIO).setValue('');
 }
 
+/* ------------------------------------------------------------------ orden de salida (Ajustes B10:B11) */
+function orden_() {
+  var a = ajustes_();
+  if (a.getLastRow() < 11) return { activo: false, orden: [] };
+  var v = a.getRange('B10:B11').getDisplayValues();
+  var vistos = {}, orden = String(v[0][0] || '').split(',').map(Number).filter(function (n) {
+    if (!(n >= 1 && n <= N) || vistos[n]) return false; vistos[n] = true; return true;
+  });
+  return { activo: String(v[1][0]).toLowerCase() === 'sí' || String(v[1][0]).toLowerCase() === 'si', orden: orden };
+}
+
 function leeAudio_(n) {
   var id = audioId_(n);
   if (!id) return json_({ ok: false, error: 'Sin audio' });
@@ -148,6 +159,7 @@ function autorizarDrive() {
 /* ------------------------------------------------------------------ web */
 function doGet(e) {
   var q = (e && e.parameter) || {};
+  if (q.op === 'orden') return json_({ ok: true, orden: orden_() });
   if (q.op === 'audio') {
     var na = Number(q.n);
     if (!(na >= 1 && na <= N)) return json_({ ok: false, error: 'Número no válido' });
@@ -164,7 +176,7 @@ function doPost(e) {
   var clave = PropertiesService.getScriptProperties().getProperty('CLAVE_RULETA') || '';
   if (!clave || String(d.clave || '') !== clave) return json_({ ok: false, error: 'Clave incorrecta' });
 
-  if (d.op === 'leer') return json_({ ok: true, personas: personas_(), etiquetas: etiquetas_(), tipos: TIPOS });
+  if (d.op === 'leer') return json_({ ok: true, personas: personas_(), etiquetas: etiquetas_(), tipos: TIPOS, orden: orden_() });
 
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -196,6 +208,16 @@ function doPost(e) {
       var f = carpeta_().createFile(Utilities.newBlob(bytes, mime, nom));
       hoja_().getRange(na + 1, COL_AUDIO).setValue(f.getId());
       return json_({ ok: true });
+    }
+    if (d.op === 'orden') {
+      var vis = {}, lista = (Array.isArray(d.orden) ? d.orden : []).map(Number).filter(function (n) {
+        if (!(n >= 1 && n <= N) || vis[n]) return false; vis[n] = true; return true;
+      });
+      ajustes_().getRange('A10:B11').setNumberFormat('@').setValues([
+        ['Orden de salida', lista.join(',')],
+        ['Usar el orden', d.activo ? 'sí' : 'no']
+      ]);
+      return json_({ ok: true, orden: orden_() });
     }
     if (d.op === 'etiquetas') {
       var et = (Array.isArray(d.etiquetas) ? d.etiquetas : []).slice(0, 5);
