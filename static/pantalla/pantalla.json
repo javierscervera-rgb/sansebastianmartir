@@ -1,5 +1,5 @@
 {
-  "diseno": 2,
+  "diseno": 3,
   "giro": "izquierda",
   "modo": "tablon",
   "segundos": 14,
@@ -62,9 +62,21 @@
       }
     },
     {
+      "tipo": "invitacion",
+      "hasta": "2027-01-01T01:00",
+      "segundos": 18,
+      "antetitulo": "Nochevieja en la parroquia",
+      "titulo": "Empieza el año con el Señor",
+      "que": "Adoración y alabanza",
+      "hora": "0:30",
+      "dia": "La noche del jueves 31, recién estrenado el año",
+      "pie": "Antes, Misa de víspera a las 19:30"
+    },
+    {
       "tipo": "foto",
       "hasta": "2027-06-14T00:00",
-      "imagen": "/peregrinacion-roma/cartel.jpg"
+      "imagen": "/peregrinacion-roma/cartel.jpg",
+      "desde": "2027-01-01T01:00"
     }
   ],
   "guardadas": [

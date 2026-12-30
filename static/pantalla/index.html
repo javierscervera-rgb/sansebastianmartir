@@ -67,6 +67,14 @@ h2{font-size:50px;line-height:1.15;font-weight:600}
 .qr{margin-top:auto;display:flex;align-items:center}
 .qr img{width:330px;height:330px;border-radius:20px;background:#fff;flex:none}
 .qr span{font-size:54px;line-height:1.2;font-weight:600;margin-left:44px}
+/* invitación (noche) */
+.noche{height:100%;padding:96px 64px 80px;text-align:center;color:#fff;background:#0b1530 center/cover no-repeat;display:flex;flex-direction:column;align-items:center}
+.noche .ante{color:#ffdf94;font-size:48px}
+.noche h1{color:#fff;font-size:124px;margin-top:20px}
+.noche .que{font-size:66px;font-weight:600;line-height:1.2;margin-top:auto}
+.noche .gran{font-size:350px;line-height:1.05;font-weight:600;color:#ffdf94;letter-spacing:-.02em}
+.noche .dia{font-size:54px;line-height:1.3}
+.noche .fin{margin-top:auto;font-size:44px;line-height:1.4;padding-top:36px;border-top:3px solid rgba(255,223,148,.5);width:100%}
 /* foto (con cabecera o a pantalla completa) */
 .l-foto,.entera{background:#000;overflow:hidden}
 .l-foto .fondo,.entera .fondo{position:absolute;left:-60px;top:-60px;width:1200px;height:2040px;object-fit:cover;filter:blur(40px) brightness(.6)}
@@ -90,7 +98,7 @@ h2{font-size:50px;line-height:1.15;font-weight:600}
    cada 2 minutos, así que basta con cambiar ese archivo (no hay que tocar la tele). */
 (function(){
   "use strict";
-  var DATOS="/pantalla/pantalla.json", CADA=120000, DISENO=2;   // si cambias este archivo, sube DISENO y "diseno" en pantalla.json
+  var DATOS="/pantalla/pantalla.json", CADA=120000, DISENO=3;   // si cambias este archivo, sube DISENO y "diseno" en pantalla.json
   var q=location.search, prueba=(q.match(/[?&]ahora=([^&]+)/)||[])[1], giroUrl=(q.match(/[?&]giro=(\w+)/)||[])[1];
   var lienzo=document.getElementById("lienzo"), zona=document.getElementById("laminas"), todo=document.getElementById("todo");
   var datos=null, texto="", firma="", lista=[], i=-1, reloj=null, cargada=Date.now();
@@ -140,6 +148,10 @@ h2{font-size:50px;line-height:1.15;font-weight:600}
     aviso:function(l){
       return '<div class="aviso" style="background:'+e(l.color||"#7a0006")+'">'+(l.imagen?'<img class="img" src="'+e(l.imagen)+'" alt="">':"")+
         '<div class="cu"><h1>'+e(l.titulo)+"</h1><p>"+e(l.texto)+"</p>"+(l.qr?'<div class="qr"><img src="'+e(l.qr)+'" alt=""><span>'+e(l.qrtexto)+"</span></div>":"")+"</div></div>";
+    },
+    invitacion:function(l){
+      return '<div class="noche" style="background-image:url('+e(l.fondo||"/pantalla/noche.svg")+')"><div class="ante">'+e(l.antetitulo)+"</div><h1>"+e(l.titulo)+'</h1><div class="que">'+e(l.que)+
+        '</div><div class="gran serif">'+e(l.hora)+'</div><div class="dia">'+e(l.dia)+"</div>"+(l.pie?'<div class="fin">'+e(l.pie)+"</div>":'<div class="fin"></div>')+"</div>";
     },
     foto:function(l){return foto(l.imagen);}
   };
