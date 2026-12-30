@@ -42,7 +42,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <div class="head">
     <div>
       <h1>Gestión de la ruleta</h1>
-      <p>Nombre, cara y los datos de cada uno. Todo se guarda solo.</p>
+      <p>Nombre, cara y los datos de cada uno. Para poner una foto, toca la cara o arrastra la foto encima. Todo se guarda solo.</p>
       <div class="estado" id="estado" role="status"></div>
     </div>
     <div class="acts"><a class="btn" href="../">Ir a la ruleta</a><button class="btn alt" id="salir" hidden>Salir</button></div>
@@ -71,7 +71,8 @@ thead input{width:100%;font:inherit;font-size:14px;font-weight:800;color:var(--i
 tbody tr:nth-child(even){background:var(--soft)}
 td.k{font-weight:900;color:#b3122a;text-align:right;width:3ch;padding-top:22px}
 .fb{width:56px;height:56px;border-radius:50%;padding:0;border:3px solid var(--gold);overflow:hidden;background:var(--line);display:grid;place-items:center;color:var(--muted);font-size:11px;font-weight:800;line-height:1.1}
-.fb img{width:100%;height:100%;object-fit:cover;display:block}
+.fb img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.fb.sobre{outline:4px dashed #c8102e;outline-offset:3px;transform:scale(1.15);transition:transform .15s}
 td input,td select,td textarea{width:100%;font:inherit;font-size:16px;min-height:42px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:inherit}
 td textarea{resize:vertical;min-height:42px;height:42px;line-height:1.35}
 td input:focus,td select:focus,td textarea:focus{border-color:var(--gold)}
@@ -161,7 +162,7 @@ td input:focus,td select:focus,td textarea:focus{border-color:var(--gold)}
     <h2 id="ptitle">Elegir cara</h2>
     <p id="psub"></p>
     <div class="faces" id="faces"></div>
-    <div class="pfoot"><label class="up">Subir una foto…<input type="file" id="file" accept="image/*" hidden></label><button id="pnone">Quitar la cara</button><button id="pclose">Cerrar</button></div>
+    <div class="pfoot"><label class="up">Subir una foto… <small style="font-weight:600;opacity:.75">(o arrástrala aquí)</small><input type="file" id="file" accept="image/*" hidden></label><button id="pnone">Quitar la cara</button><button id="pclose">Cerrar</button></div>
   </div>
 </div>
 
@@ -176,7 +177,7 @@ td input:focus,td select:focus,td textarea:focus{border-color:var(--gold)}
 <div class="pick crop" id="crop" hidden role="dialog" aria-modal="true" aria-labelledby="ctitle">
   <div class="pbox">
     <h2 id="ctitle">Centrar la cara</h2>
-    <p>Arrastra la foto para dejar la cara dentro del círculo y usa la barra para acercar o alejar.</p>
+    <p>Mueve la foto para dejar la cara dentro del círculo y usa la barra para acercar o alejar.</p>
     <div class="stage" id="cstage"><canvas id="ccv"></canvas></div>
     <div class="zoom"><span aria-hidden="true">−</span><input type="range" id="czoom" min="1" max="6" step="0.01" value="1" aria-label="Zoom"><span aria-hidden="true">+</span></div>
     <p class="hint" id="cerr"></p>
@@ -274,12 +275,36 @@ function cdraw(){if(!im)return;const d=window.devicePixelRatio||1;S=stage.client
   cx.save();cx.fillStyle='rgba(0,0,0,.55)';cx.beginPath();cx.arc(S/2,S/2,S/2-4,0,Math.PI*2);cx.rect(S,0,-S,S);cx.fill();
   cx.strokeStyle='#f5b700';cx.lineWidth=3;cx.beginPath();cx.arc(S/2,S/2,S/2-4,0,Math.PI*2);cx.stroke();cx.restore()}
 function zoomA(nv,px,py){const k0=base*sc;sc=Math.min(6,Math.max(1,nv));const k1=base*sc;px??=S/2;py??=S/2;ox=px-(px-ox)*k1/k0;oy=py-(py-oy)*k1/k0;zm.value=sc;cdraw()}
-$('file').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+$('file').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)abrirFoto(f)});
+function abrirFoto(f){
+  if(f.type&&!f.type.startsWith('image/')){est('Eso no es una imagen. Prueba con una foto JPG o PNG.');return}
   const url=URL.createObjectURL(f),i=new Image();
   i.onload=()=>{im=i;$('pick').hidden=true;$('crop').hidden=false;$('cerr').textContent='';S=stage.clientWidth;base=S/Math.min(i.width,i.height);sc=1;zm.value=1;
     ox=(S-i.width*base)/2;oy=(S-i.height*base)/2;cdraw();$('cok').focus()};
   i.onerror=()=>{URL.revokeObjectURL(url);est('No se puede abrir esa imagen. Prueba con una foto JPG o PNG.')};
-  i.src=url});
+  i.src=url}
+
+/* ---- arrastrar y soltar una foto sobre la cara de una ficha (o sobre la ventana de caras) ---- */
+async function soltar(e,n){
+  e.preventDefault();document.querySelectorAll('.fb.sobre').forEach(b=>b.classList.remove('sobre'));
+  if(!n)return;editando=n;const dt=e.dataTransfer;
+  const f=[...(dt.files||[])].find(x=>!x.type||x.type.startsWith('image/'));
+  if(f){abrirFoto(f);return}
+  // imagen arrastrada desde otra página: se intenta traer por su dirección
+  const u=(dt.getData('text/uri-list')||dt.getData('text/plain')||'').split('\n').map(x=>x.trim()).find(x=>/^(https?:|data:image\/)/.test(x));
+  if(!u){est('Suelta aquí un archivo de imagen.');return}
+  try{const r=await fetch(u);if(!r.ok)throw 0;const b=await r.blob();if(!b.type.startsWith('image/'))throw 0;abrirFoto(b)}
+  catch(x){est('No se puede coger la imagen directamente de esa página. Guárdala primero en el ordenador (botón derecho → Guardar imagen) y arrástrala desde ahí.')}
+}
+const sobreFicha=e=>e.target.closest&&e.target.closest('.fb');
+$('filas').addEventListener('dragover',e=>{const b=sobreFicha(e);if(!b)return;e.preventDefault();e.dataTransfer.dropEffect='copy';b.classList.add('sobre')});
+$('filas').addEventListener('dragleave',e=>{const b=sobreFicha(e);if(b&&!b.contains(e.relatedTarget))b.classList.remove('sobre')});
+$('filas').addEventListener('drop',e=>{const b=sobreFicha(e);if(b)soltar(e,+b.dataset.f)});
+$('pick').addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='copy'});
+$('pick').addEventListener('drop',e=>soltar(e,editando));
+// que soltar fuera de una cara no abra la foto en la pestaña
+addEventListener('dragover',e=>{if(!sobreFicha(e)&&$('pick').hidden)e.preventDefault()});
+addEventListener('drop',e=>{if(!sobreFicha(e)&&$('pick').hidden){e.preventDefault();if(e.dataTransfer&&e.dataTransfer.types.includes('Files'))est('Suelta la foto encima de la cara de la ficha que quieras.')}});
 let drag=null;
 stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,ox,oy};stage.setPointerCapture(e.pointerId)});
 stage.addEventListener('pointermove',e=>{if(!drag)return;ox=drag.ox+e.clientX-drag.x;oy=drag.oy+e.clientY-drag.y;cdraw()});
