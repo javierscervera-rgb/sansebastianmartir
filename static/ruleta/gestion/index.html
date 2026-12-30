@@ -154,7 +154,7 @@ td input:focus,td select:focus,td textarea:focus{border-color:var(--gold)}
 <script src="../ajustes.js"></script>
 <script>
 {
-const EP=window.RULETA_ENDPOINT||'',NC=window.RULETA_CARAS||22,N=40;
+const EP=window.RULETA_ENDPOINT||'',NC=window.RULETA_CARAS||22,N=window.RULETA_N||40;
 const CARAS=Array.from({length:NC},(_,i)=>`caras/cara${String(i+1).padStart(2,'0')}.jpg`);
 const TIPOS=['Poesía','Canción','Adivinanza'];
 const okCara=c=>(CARAS.includes(c)||/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(c||''))?c:'';

@@ -95,7 +95,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-
 <script src="ajustes.js"></script>
 <script>
 {
-const N=40,NCARAS=window.RULETA_CARAS||22;
+const N=window.RULETA_N||40,NCARAS=window.RULETA_CARAS||22;
 const CARAS=Array.from({length:NCARAS},(_,i)=>`caras/cara${String(i+1).padStart(2,'0')}.jpg`);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

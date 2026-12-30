@@ -6,12 +6,12 @@
  },
  {
   "n": 2,
-  "nombre": "",
+  "nombre": "Tebi",
   "cara": "caras/cara02.jpg"
  },
  {
   "n": 3,
-  "nombre": "",
+  "nombre": "Juan",
   "cara": "caras/cara03.jpg"
  },
  {
@@ -26,12 +26,12 @@
  },
  {
   "n": 6,
-  "nombre": "Manuel",
+  "nombre": "Manolo",
   "cara": "caras/cara06.jpg"
  },
  {
   "n": 7,
-  "nombre": "",
+  "nombre": "Edicson René Acosta",
   "cara": ""
  },
  {
@@ -51,12 +51,12 @@
  },
  {
   "n": 11,
-  "nombre": "",
+  "nombre": "Chechu",
   "cara": "caras/cara11.jpg"
  },
  {
   "n": 12,
-  "nombre": "",
+  "nombre": "Álvaro",
   "cara": "caras/cara12.jpg"
  },
  {
@@ -91,12 +91,12 @@
  },
  {
   "n": 19,
-  "nombre": "",
+  "nombre": "Juan",
   "cara": "caras/cara19.jpg"
  },
  {
   "n": 20,
-  "nombre": "Fernando Rey",
+  "nombre": "Fernando",
   "cara": "caras/cara20.jpg"
  },
  {
@@ -111,92 +111,142 @@
  },
  {
   "n": 23,
-  "nombre": "",
+  "nombre": "Roberto",
   "cara": ""
  },
  {
   "n": 24,
-  "nombre": "",
+  "nombre": "Raimundo",
   "cara": ""
  },
  {
   "n": 25,
-  "nombre": "",
+  "nombre": "Ignacio Amorós",
   "cara": ""
  },
  {
   "n": 26,
-  "nombre": "",
+  "nombre": "Ignacio Andreu",
   "cara": ""
  },
  {
   "n": 27,
-  "nombre": "",
+  "nombre": "Bogdan Vasile Buda",
   "cara": ""
  },
  {
   "n": 28,
-  "nombre": "",
+  "nombre": "Pedro Pablo Cano",
   "cara": ""
  },
  {
   "n": 29,
-  "nombre": "",
+  "nombre": "Miguel Domingo",
   "cara": ""
  },
  {
   "n": 30,
-  "nombre": "",
+  "nombre": "Javier García Toledano",
   "cara": ""
  },
  {
   "n": 31,
-  "nombre": "",
+  "nombre": "Luis García-Nieto",
   "cara": ""
  },
  {
   "n": 32,
-  "nombre": "",
+  "nombre": "Jesús Higueras",
   "cara": ""
  },
  {
   "n": 33,
-  "nombre": "",
+  "nombre": "Francisco de Borja Lizarraga",
   "cara": ""
  },
  {
   "n": 34,
-  "nombre": "",
+  "nombre": "Miguel Luna",
   "cara": ""
  },
  {
   "n": 35,
-  "nombre": "",
+  "nombre": "Jesús Mateos",
   "cara": ""
  },
  {
   "n": 36,
-  "nombre": "",
+  "nombre": "Francisco Javier Pastor",
   "cara": ""
  },
  {
   "n": 37,
-  "nombre": "",
+  "nombre": "Francisco Javier Peño",
   "cara": ""
  },
  {
   "n": 38,
-  "nombre": "",
+  "nombre": "Francisco Pérez",
   "cara": ""
  },
  {
   "n": 39,
-  "nombre": "",
+  "nombre": "Miguel Prados",
   "cara": ""
  },
  {
   "n": 40,
-  "nombre": "",
+  "nombre": "José Luis Retegui",
+  "cara": ""
+ },
+ {
+  "n": 41,
+  "nombre": "Miguel Antonio Ruiz",
+  "cara": ""
+ },
+ {
+  "n": 42,
+  "nombre": "Próspero Sánchez",
+  "cara": ""
+ },
+ {
+  "n": 43,
+  "nombre": "Javier Sánchez-Cervera",
+  "cara": ""
+ },
+ {
+  "n": 44,
+  "nombre": "Ignacio Sansón",
+  "cara": ""
+ },
+ {
+  "n": 45,
+  "nombre": "Miguel Ángel Toledo",
+  "cara": ""
+ },
+ {
+  "n": 46,
+  "nombre": "Pablo Yepes",
+  "cara": ""
+ },
+ {
+  "n": 47,
+  "nombre": "Jacobo Hernández",
+  "cara": ""
+ },
+ {
+  "n": 48,
+  "nombre": "Luis Poveda",
+  "cara": ""
+ },
+ {
+  "n": 49,
+  "nombre": "Javier Láinez",
+  "cara": ""
+ },
+ {
+  "n": 50,
+  "nombre": "José Gorgas",
   "cara": ""
  }
 ]
