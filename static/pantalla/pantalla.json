@@ -1,5 +1,5 @@
 {
-  "diseno": 4,
+  "diseno": 5,
   "giro": "izquierda",
   "modo": "tablon",
   "segundos": 14,
@@ -78,7 +78,8 @@
           "12:30",
           "19:30"
         ],
-        "nota": "No hay Misa de 9:30"
+        "nota": "No hay Misa de 9:30",
+        "extra": "Adoración de Navidad a las 20:30 h"
       }
     },
     {
