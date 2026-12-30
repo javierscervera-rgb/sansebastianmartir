@@ -1,5 +1,5 @@
 {
-  "diseno": 3,
+  "diseno": 4,
   "giro": "izquierda",
   "modo": "tablon",
   "segundos": 14,
@@ -70,7 +70,16 @@
       "que": "Adoración y alabanza",
       "hora": "0:30",
       "dia": "La noche del jueves 31, recién estrenado el año",
-      "pie": "Antes, Misa de víspera a las 19:30"
+      "pie": "Antes, el 31, Misa de víspera a las 19:30",
+      "misas": {
+        "titulo": "Misas del viernes 1 de enero",
+        "horas": [
+          "11:00",
+          "12:30",
+          "19:30"
+        ],
+        "nota": "No hay Misa de 9:30"
+      }
     },
     {
       "tipo": "foto",
