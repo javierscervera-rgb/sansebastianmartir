@@ -1,5 +1,5 @@
 {
-  "diseno": 6,
+  "diseno": 7,
   "giro": "izquierda",
   "modo": "tablon",
   "segundos": 14,
@@ -10,28 +10,6 @@
   "web": "",
   "laminas": [
     {
-      "tipo": "fiesta",
-      "hasta": "2027-01-01T21:00",
-      "saludo": "Feliz año",
-      "ano": "2027",
-      "fiesta": "1 de enero · Santa María, Madre de Dios",
-      "imagen": "/pantalla/virgen.webp",
-      "cuando": "Esta tarde",
-      "hora": "20:30",
-      "acto": "Adoración de Navidad",
-      "detalle": "con el rezo del",
-      "destacado": "Te Deum",
-      "misas": {
-        "titulo": "Santa Misa",
-        "horas": [
-          "11:00",
-          "12:30",
-          "19:30"
-        ],
-        "nota": "Hoy no hay Misa de 9:30"
-      }
-    },
-    {
       "tipo": "agenda",
       "hasta": "2027-01-06T21:00",
       "antetitulo": "Próximas celebraciones",
@@ -39,39 +17,29 @@
       "segundos": 20,
       "actos": [
         {
-          "hasta": "2026-12-31T21:00",
-          "dia": "31",
-          "mes": "Dic",
-          "titulo": "Nochevieja",
-          "texto": "Misas a las 9:00 y 19:30 (víspera). No hay Adoración Eucarística."
-        },
-        {
-          "hasta": "2027-01-01T01:30",
-          "dia": "31",
-          "mes": "Dic",
-          "titulo": "Adoración de Año Nuevo",
-          "texto": "Adoración y alabanza a las 0:30 (noche del 31)."
-        },
-        {
-          "hasta": "2027-01-01T21:30",
-          "dia": "1",
-          "mes": "Ene",
-          "titulo": "Santa María, Madre de Dios",
-          "texto": "Misas a las 11:00, 12:30 y 19:30. No hay Misa de 9:30. Adoración de Navidad a las 20:30."
-        },
-        {
           "hasta": "2027-01-05T20:30",
+          "semana": "Martes",
           "dia": "5",
           "mes": "Ene",
           "titulo": "Víspera de la Epifanía",
-          "texto": "Misa de vísperas a las 19:30."
+          "texto": "Misa de vísperas",
+          "horas": [
+            "19:30"
+          ]
         },
         {
           "hasta": "2027-01-06T21:00",
+          "semana": "Miércoles",
           "dia": "6",
           "mes": "Ene",
           "titulo": "Epifanía del Señor",
-          "texto": "Misas a las 9:30, 11:00, 12:30 y 19:30."
+          "texto": "Fiesta de precepto. Santa Misa",
+          "horas": [
+            "9:30",
+            "11:00",
+            "12:30",
+            "19:30"
+          ]
         }
       ],
       "pie": {
@@ -81,14 +49,12 @@
         "texto": "Del 14 al 16 de junio de 2027",
         "qr": "/pantalla/qr-web.svg",
         "qrtexto": "Visita nuestra web"
-      },
-      "desde": "2027-01-02T00:00"
+      }
     },
     {
       "tipo": "foto",
       "hasta": "2027-06-14T00:00",
-      "imagen": "/peregrinacion-roma/cartel.jpg",
-      "desde": "2027-01-02T00:00"
+      "imagen": "/peregrinacion-roma/cartel.jpg"
     }
   ],
   "guardadas": [

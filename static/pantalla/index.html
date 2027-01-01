@@ -34,6 +34,17 @@ h2{font-size:50px;line-height:1.15;font-weight:600}
 .acto .d span{font-size:36px}
 .acto .t{flex:1}
 .acto p{font-size:38px;line-height:1.35;margin-top:10px;color:#433c3c}
+/* agenda con una o dos celebraciones: todo más grande */
+.pocos .actos{display:flex;flex-direction:column;justify-content:space-evenly}
+.pocos .acto{padding:44px 0 0}
+.pocos .acto .d{width:220px}
+.pocos .acto .d i{display:block;font-style:normal;font-size:38px;margin-bottom:14px}
+.pocos .acto .d b{font-size:150px}
+.pocos .acto .d span{font-size:48px}
+.pocos .acto h2{font-size:66px}
+.pocos .acto p{font-size:46px}
+.acto .hh{display:flex;flex-wrap:wrap;margin-top:14px;color:#7a0006}
+.acto .hh span{width:50%;font-size:116px;line-height:1.25;font-weight:600;font-variant-numeric:tabular-nums}
 /* pie de la agenda: banner + QR */
 .conpie .actos{margin-top:32px}
 .conpie .acto{padding:24px 0}
@@ -140,7 +151,7 @@ h2{font-size:50px;line-height:1.15;font-weight:600}
    cada 2 minutos, así que basta con cambiar ese archivo (no hay que tocar la tele). */
 (function(){
   "use strict";
-  var DATOS="/pantalla/pantalla.json", CADA=120000, DISENO=6;   // si cambias este archivo, sube DISENO y "diseno" en pantalla.json
+  var DATOS="/pantalla/pantalla.json", CADA=120000, DISENO=7;   // si cambias este archivo, sube DISENO y "diseno" en pantalla.json
   var q=location.search, prueba=(q.match(/[?&]ahora=([^&]+)/)||[])[1], giroUrl=(q.match(/[?&]giro=(\w+)/)||[])[1];
   var lienzo=document.getElementById("lienzo"), zona=document.getElementById("laminas"), todo=document.getElementById("todo");
   var datos=null, texto="", firma="", lista=[], i=-1, reloj=null, cargada=Date.now();
@@ -175,8 +186,8 @@ h2{font-size:50px;line-height:1.15;font-weight:600}
       var a=(l.actos||[]).filter(vigente).slice(0,5);
       if(!a.length)return "";
       var p=l.pie&&vigente(l.pie)?l.pie:null;
-      return '<div class="pad'+(p?" conpie":"")+'">'+titulos(l)+'<div class="actos">'+a.map(function(x){
-        return '<div class="acto"><div class="d serif"><b>'+e(x.dia)+"</b><span>"+e(x.mes)+'</span></div><div class="t"><h2>'+e(x.titulo)+"</h2><p>"+e(x.texto)+"</p></div></div>";}).join("")+"</div>"+(p?'<div class="pie"><div class="ban"><img src="'+e(p.imagen)+'" alt=""><div><h2>'+e(p.titulo)+"</h2><p>"+e(p.texto)+'</p></div></div><div class="web"><img src="'+e(p.qr)+'" alt=""><span>'+e(p.qrtexto)+"</span></div></div>":"")+"</div>";
+      return '<div class="pad'+(p?" conpie":"")+(a.length<3?" pocos":"")+'">'+titulos(l)+'<div class="actos">'+a.map(function(x){
+        return '<div class="acto"><div class="d serif">'+(x.semana&&a.length<3?"<i>"+e(x.semana)+"</i>":"")+"<b>"+e(x.dia)+"</b><span>"+e(x.mes)+'</span></div><div class="t"><h2>'+e(x.titulo)+"</h2><p>"+e(x.texto)+"</p>"+(x.horas?'<div class="hh serif">'+x.horas.map(function(h){return "<span>"+e(h)+"</span>";}).join("")+"</div>":"")+"</div></div>";}).join("")+"</div>"+(p?'<div class="pie"><div class="ban"><img src="'+e(p.imagen)+'" alt=""><div><h2>'+e(p.titulo)+"</h2><p>"+e(p.texto)+'</p></div></div><div class="web"><img src="'+e(p.qr)+'" alt=""><span>'+e(p.qrtexto)+"</span></div></div>":"")+"</div>";
     },
     horario:function(l){
       return '<div class="pad">'+titulos(l)+(l[temporada()]||l.invierno||[]).map(function(t){
