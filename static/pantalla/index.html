@@ -79,6 +79,44 @@ h2{font-size:50px;line-height:1.15;font-weight:600}
 .noche .mis b{font-weight:600;color:#ffdf94}
 .noche .mis small{display:block;font-size:36px;margin-top:10px;color:#ffdf94}
 .noche .hs{display:flex;justify-content:space-around;font-size:92px;line-height:1.3;font-weight:600}
+/* fiesta (lámina con movimiento: solo transform y opacity, para que el Stick vaya fluido) */
+.fiesta{position:relative;height:100%;overflow:hidden;background:#fdf8f2;color:#0b2450;text-align:center}
+.fiesta>*{position:absolute}
+.fiesta .rama{width:270px;top:14px;left:14px;transform-origin:0 0;animation:mece 7s ease-in-out infinite alternate}
+.fiesta .rd{left:auto;right:14px;width:270px;top:14px;transform:scaleX(-1)}
+.fiesta .rd img{position:static;display:block}
+.fiesta .fel{left:0;width:100%;top:40px;font-size:84px;line-height:1;font-style:italic;font-weight:600}
+.fiesta .ano{left:0;width:100%;top:118px;font-size:270px;line-height:1;font-weight:700;letter-spacing:-.02em;color:#b8862b}
+.fiesta .ano span{display:inline-block;animation:salta 9s ease-in-out infinite}
+.fiesta .sol{left:0;width:100%;top:412px;font-size:46px;line-height:1.2;font-weight:600}
+.fiesta .rayos{left:40px;top:270px;width:1000px;height:1000px;animation:gira 90s linear infinite}
+.fiesta .vir{left:165px;top:497px;width:750px;animation:flota 8s ease-in-out infinite alternate;transform-origin:50% 100%}
+.fiesta .ado{left:44px;width:992px;top:1040px;height:418px;border-radius:28px;background:#0b2450;border:6px solid #d6a63f;color:#fff;overflow:hidden}
+.fiesta .ado .cu{display:flex;height:100%;align-items:center;padding:0 30px;text-align:left}
+.fiesta .ado .h{flex:none;width:400px;text-align:center}
+.fiesta .ado .h i{display:block;font-style:normal;font-size:44px;font-weight:500}
+.fiesta .ado .h b{display:block;font-size:148px;line-height:1.15;font-weight:700;color:#ffdc8a;letter-spacing:-.03em;animation:late 3s ease-in-out infinite}
+.fiesta .ado .q{flex:1;padding-left:36px}
+.fiesta .ado h2{font-size:74px;line-height:1.02}
+.fiesta .ado p{font-size:48px;line-height:1.2;margin-top:20px}
+.fiesta .ado p b{display:block;font-size:72px;color:#ffdc8a;font-weight:700}
+.fiesta .brillo{position:absolute;left:0;top:-60px;width:170px;height:560px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.2),rgba(255,255,255,0));animation:barre 7s ease-in-out infinite}
+.fiesta .mi{left:44px;width:992px;top:1488px}
+.fiesta .mi div{display:flex;justify-content:space-between;align-items:baseline;padding:0 12px;font-size:72px;line-height:1.15;font-weight:600}
+.fiesta .mi div em{font-size:50px;font-style:normal;font-weight:600;color:#7a0006}
+.fiesta .mi p{font-size:42px;margin-top:8px;font-weight:500}
+.fiesta .ch{top:-40px;width:22px;height:22px;opacity:0;animation:cae 14s linear infinite}
+.fiesta .ch:before{content:"";display:block;width:100%;height:100%;background:#d6a63f;transform:rotate(45deg) scale(.7)}
+@keyframes mece{from{transform:rotate(-1.5deg)}to{transform:rotate(2.5deg)}}
+@keyframes flota{from{transform:scale(1)}to{transform:scale(1.035)}}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes late{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes salta{0%,12%,100%{transform:translateY(0)}6%{transform:translateY(-26px)}}
+@keyframes barre{0%,35%{transform:translateX(-260px) skewX(-18deg)}80%,100%{transform:translateX(1150px) skewX(-18deg)}}
+@keyframes cae{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}6%{opacity:.9}55%{opacity:.8}70%,100%{transform:translate3d(50px,1020px,0) rotate(540deg);opacity:0}}
+/* reposo: cuando no hay ninguna lámina vigente */
+.reposo{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.reposo img{width:620px;border-radius:50%}
 /* foto (con cabecera o a pantalla completa) */
 .l-foto,.entera{background:#000;overflow:hidden}
 .l-foto .fondo,.entera .fondo{position:absolute;left:-60px;top:-60px;width:1200px;height:2040px;object-fit:cover;filter:blur(40px) brightness(.6)}
@@ -102,7 +140,7 @@ h2{font-size:50px;line-height:1.15;font-weight:600}
    cada 2 minutos, así que basta con cambiar ese archivo (no hay que tocar la tele). */
 (function(){
   "use strict";
-  var DATOS="/pantalla/pantalla.json", CADA=120000, DISENO=5;   // si cambias este archivo, sube DISENO y "diseno" en pantalla.json
+  var DATOS="/pantalla/pantalla.json", CADA=120000, DISENO=6;   // si cambias este archivo, sube DISENO y "diseno" en pantalla.json
   var q=location.search, prueba=(q.match(/[?&]ahora=([^&]+)/)||[])[1], giroUrl=(q.match(/[?&]giro=(\w+)/)||[])[1];
   var lienzo=document.getElementById("lienzo"), zona=document.getElementById("laminas"), todo=document.getElementById("todo");
   var datos=null, texto="", firma="", lista=[], i=-1, reloj=null, cargada=Date.now();
@@ -157,6 +195,16 @@ h2{font-size:50px;line-height:1.15;font-weight:600}
       return '<div class="noche" style="background-image:url('+e(l.fondo||"/pantalla/noche.svg")+')"><div class="ante">'+e(l.antetitulo)+"</div><h1>"+e(l.titulo)+'</h1><div class="que">'+e(l.que)+
         '</div><div class="gran serif">'+e(l.hora)+'</div><div class="dia">'+e(l.dia)+"</div>"+'<div class="fin">'+e(l.pie||"")+(l.misas?'<div class="mis"><b>'+e(l.misas.titulo)+'</b><div class="hs serif">'+l.misas.horas.map(function(h){return "<span>"+e(h)+"</span>";}).join("")+"</div>"+e(l.misas.nota)+(l.misas.extra?"<small>"+e(l.misas.extra)+"</small>":"")+"</div>":"")+"</div></div>";
     },
+    fiesta:function(l){
+      var c="",k;
+      for(k=0;k<14;k++)c+='<i class="ch" style="left:'+(40+(k*379)%1000)+"px;animation-delay:-"+(k*3.7%14).toFixed(1)+"s;animation-duration:"+(12+k%5)+'s"></i>';
+      return '<div class="fiesta"><img class="rayos" src="/pantalla/rayos.svg" alt="">'+c+'<img class="rama" src="/pantalla/rama.webp" alt=""><div class="rd"><img class="rama" src="/pantalla/rama.webp" alt=""></div>'+
+        '<div class="fel serif">'+e(l.saludo)+'</div><div class="ano serif">'+String(l.ano).split("").map(function(d,j){return '<span style="animation-delay:'+(j*.18).toFixed(2)+'s">'+e(d)+"</span>";}).join("")+"</div>"+
+        '<div class="sol serif">'+e(l.fiesta)+'</div><img class="vir" src="'+e(l.imagen)+'" alt="">'+
+        '<div class="ado"><div class="cu"><div class="h serif"><i>'+e(l.cuando)+"</i><b>"+e(l.hora)+'</b></div><div class="q"><h2>'+e(l.acto)+"</h2><p>"+e(l.detalle)+" <b>"+e(l.destacado)+'</b></p></div></div><div class="brillo"></div></div>'+
+        '<div class="mi"><div class="serif"><em>'+e(l.misas.titulo)+"</em>"+l.misas.horas.map(function(h){return "<span>"+e(h)+"</span>";}).join("")+"</div><p>"+e(l.misas.nota)+"</p></div></div>";
+    },
+    reposo:function(){return '<div class="reposo"><img src="/img/logo-512.png" alt=""></div>';},
     foto:function(l){return foto(l.imagen);}
   };
 
@@ -168,6 +216,7 @@ h2{font-size:50px;line-height:1.15;font-weight:600}
     if(datos.modo==="web"&&datos.web)fija='<div class="entera"><iframe src="'+e(datos.web)+'"></iframe></div>';
     var htmls=fija?[]:(datos.laminas||[]).filter(vigente).map(function(l){
       return {t:l.tipo,s:l.segundos||datos.segundos||14,h:pinta[l.tipo]?pinta[l.tipo](l):""};}).filter(function(x){return x.h;});
+    if(!fija&&!htmls.length)htmls=[{t:"reposo",s:60,h:pinta.reposo()}];
     var f=fija+JSON.stringify(htmls);
     if(f===firma)return;              // nada ha cambiado: no se interrumpe
     firma=f; clearTimeout(reloj);
